@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Biodata - MR Website</title>
+
+    <link rel="stylesheet" href="style.css">
+
+<style>
+/* =====================================================
+FUTURE UPDATE — SOFT LOVE FOOTER
+===================================================== */
+
+.future-update{
+margin:24px 4px 8px;
+padding:13px 16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+
+text-align:center;
+
+border-radius:16px;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(255,225,236,.72),
+        rgba(245,235,255,.68),
+        rgba(231,241,255,.65)
+    );
+
+border:1px solid
+    rgba(244,114,182,.18);
+
+box-shadow:
+    0 6px 18px
+    rgba(168,85,247,.07);
+
+color:#9d5b86;
+
+font-size:11px;
+font-weight:600;
+letter-spacing:.15px;
+
+}
+
+.future-heart{
+font-size:15px;
+color:#ec6fae;
+line-height:1;
+}
+/* =====================================================
+   BIODATA — PREMIUM LOVE GLASS VIBE
+   Colorful • Romantic • Lightweight • Lagless
+===================================================== */
+
+.biodata-page{
+    position:relative;
+    animation:bioPageIn .32s ease both;
+}
+
+@keyframes bioPageIn{
+    from{
+        opacity:0;
+        transform:translateY(6px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =====================================================
+   PAGE BACKGROUND
+===================================================== */
+
+body{
+    background:
+        radial-gradient(
+            circle at 8% 8%,
+            rgba(244,114,182,.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 92% 12%,
+            rgba(168,85,247,.16),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 88%,
+            rgba(59,130,246,.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 88% 92%,
+            rgba(236,72,153,.13),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #fff1f7,
+            #f5efff 48%,
+            #edf5ff
+        );
+
+    background-attachment:fixed;
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-button{
+    transition:
+        transform .13s ease,
+        opacity .13s ease;
+}
+
+.back-button:hover{
+    transform:translateY(-2px);
+}
+
+.back-button:active{
+    transform:scale(.94);
+    opacity:.8;
+}
+
+
+/* =====================================================
+   PROFILE PHOTO
+===================================================== */
+
+.biodata-photo{
+    animation:profileFloat 4s ease-in-out infinite;
+}
+
+@keyframes profileFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-3px);
+    }
+}
+
+
+/* =====================================================
+   NAME
+===================================================== */
+
+.biodata-name{
+    animation:nameIn .45s ease .04s both;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ec4899,
+            #a855f7,
+            #6366f1
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+@keyframes nameIn{
+    from{
+        opacity:0;
+        transform:translateY(6px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =====================================================
+   VERIFIED BADGE
+===================================================== */
+
+.name-badge{
+    animation:badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.045);
+    }
+}
+
+
+/* =====================================================
+   SUBTITLE
+===================================================== */
+
+.biodata-header > p{
+    animation:subtitleIn .4s ease .1s both;
+}
+
+@keyframes subtitleIn{
+    from{
+        opacity:0;
+        transform:translateY(4px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =====================================================
+   MAIN BIO SECTIONS
+===================================================== */
+
+.bio-section{
+    position:relative;
+    overflow:hidden;
+
+    animation:sectionIn .38s ease both;
+
+    border:1px solid
+        rgba(255,255,255,.78);
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+}
+
+
+/* Soft corner glow */
+
+.bio-section::after{
+    content:"";
+
+    position:absolute;
+
+    width:95px;
+    height:95px;
+
+    right:-48px;
+    top:-48px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.28);
+
+    pointer-events:none;
+}
+
+@keyframes sectionIn{
+    from{
+        opacity:0;
+        transform:translateY(7px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.bio-section:nth-of-type(2){
+    animation-delay:.04s;
+}
+
+.bio-section:nth-of-type(3){
+    animation-delay:.08s;
+}
+
+.bio-section:nth-of-type(4){
+    animation-delay:.12s;
+}
+
+.bio-section:nth-of-type(5){
+    animation-delay:.16s;
+}
+
+.bio-section:nth-of-type(6){
+    animation-delay:.20s;
+}
+
+
+/* =====================================================
+   EACH MAIN SECTION — DIFFERENT LOVE COLOR
+===================================================== */
+
+/* 💗 LOVE PINK */
+
+.bio-section:nth-of-type(1){
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,228,239,.94),
+            rgba(255,241,247,.88),
+            rgba(253,230,245,.92)
+        );
+
+    border-color:
+        rgba(244,114,182,.22);
+
+    box-shadow:
+        0 7px 22px
+        rgba(236,72,153,.08);
+}
+
+
+/* 💜 PURPLE */
+
+.bio-section:nth-of-type(2){
+    background:
+        linear-gradient(
+            135deg,
+            rgba(237,233,254,.94),
+            rgba(248,243,255,.88),
+            rgba(243,232,255,.92)
+        );
+
+    border-color:
+        rgba(168,85,247,.20);
+
+    box-shadow:
+        0 7px 22px
+        rgba(139,92,246,.07);
+}
+
+
+/* 💙 BLUE */
+
+.bio-section:nth-of-type(3){
+    background:
+        linear-gradient(
+            135deg,
+            rgba(219,234,254,.94),
+            rgba(239,246,255,.90),
+            rgba(224,242,254,.92)
+        );
+
+    border-color:
+        rgba(96,165,250,.22);
+
+    box-shadow:
+        0 7px 22px
+        rgba(59,130,246,.07);
+}
+
+
+/* 💜 VIOLET */
+
+.bio-section:nth-of-type(4){
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,232,255,.94),
+            rgba(250,245,255,.90),
+            rgba(238,230,255,.92)
+        );
+
+    border-color:
+        rgba(192,132,252,.22);
+
+    box-shadow:
+        0 7px 22px
+        rgba(168,85,247,.07);
+}
+
+
+/* 🌸 ROSE */
+
+.bio-section:nth-of-type(5){
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,228,235,.94),
+            rgba(255,244,247,.90),
+            rgba(254,226,238,.92)
+        );
+
+    border-color:
+        rgba(251,113,133,.21);
+
+    box-shadow:
+        0 7px 22px
+        rgba(244,63,94,.065);
+}
+
+
+/* =====================================================
+   DESKTOP HOVER
+===================================================== */
+
+@media(hover:hover){
+
+    .bio-section:hover{
+        transform:translateY(-2px);
+
+        box-shadow:
+            0 10px 26px
+            rgba(168,85,247,.10);
+    }
+
+}
+
+
+/* =====================================================
+   SECTION ICON
+===================================================== */
+
+.section-icon{
+    display:inline-flex;
+
+    transition:
+        transform .14s ease;
+}
+
+.bio-section:hover .section-icon{
+    transform:
+        scale(1.06)
+        rotate(-3deg);
+}
+
+
+/* =====================================================
+   INFO ROW
+===================================================== */
+
+.info-row{
+    transition:
+        transform .12s ease,
+        background-color .12s ease;
+}
+
+@media(hover:hover){
+
+    .info-row:hover{
+        transform:translateX(3px);
+
+        background:
+            rgba(255,255,255,.35);
+    }
+
+}
+
+.info-row:active{
+    transform:scale(.995);
+}
+
+
+/* =====================================================
+   TAGS
+===================================================== */
+
+.tags span{
+    display:inline-block;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.72),
+            rgba(251,207,232,.58)
+        );
+
+    border:
+        1px solid
+        rgba(244,114,182,.16);
+
+    box-shadow:
+        0 3px 9px
+        rgba(236,72,153,.06);
+
+    transition:
+        transform .13s ease,
+        box-shadow .13s ease;
+}
+
+@media(hover:hover){
+
+    .tags span:hover{
+        transform:
+            translateY(-2px)
+            scale(1.015);
+
+        box-shadow:
+            0 5px 13px
+            rgba(236,72,153,.10);
+    }
+
+}
+
+.tags span:active{
+    transform:scale(.97);
+}
+
+
+/* =====================================================
+   EDUCATION
+===================================================== */
+
+.education-card{
+    margin-top:18px;
+    padding:15px;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf2ff,
+            #f1eaff,
+            #fceaf4
+        );
+
+    border:
+        1px solid
+        rgba(167,139,250,.20);
+
+    box-shadow:
+        0 7px 20px
+        rgba(139,92,246,.07);
+}
+
+.education-card h3{
+    margin:0 0 12px;
+    font-size:16px;
+
+    color:#7c3aed;
+}
+
+.education-item{
+    padding:13px;
+    margin-top:12px;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.66),
+            rgba(237,233,254,.58)
+        );
+
+    border:
+        1px solid
+        rgba(139,92,246,.12);
+}
+
+.education-item h4{
+    margin:0 0 8px;
+    font-size:15px;
+
+    color:#8b5cf6;
+}
+
+.education-item .info-row{
+    margin-top:4px;
+}
+
+
+/* =====================================================
+   FAVORITE — COLORFUL LOVE
+===================================================== */
+
+.favorite-category{
+    position:relative;
+    overflow:hidden;
+
+    margin-top:15px;
+    padding:11px;
+
+    border-radius:17px;
+
+    border:1px solid
+        rgba(255,255,255,.72);
+
+    box-shadow:
+        0 6px 18px
+        rgba(168,85,247,.055);
+}
+
+
+/* 💗 LOVE */
+
+.favorite-category:nth-of-type(1){
+    background:
+        linear-gradient(
+            135deg,
+            #ffe1ec,
+            #fff0f6,
+            #fce7f3
+        );
+
+    border-color:
+        rgba(244,114,182,.24);
+}
+
+
+/* 💙 SPORTS */
+
+.favorite-category:nth-of-type(2){
+    background:
+        linear-gradient(
+            135deg,
+            #dcecff,
+            #edf6ff,
+            #e0f2fe
+        );
+
+    border-color:
+        rgba(59,130,246,.20);
+}
+
+
+/* 🍊 FOOD */
+
+.favorite-category:nth-of-type(3){
+    background:
+        linear-gradient(
+            135deg,
+            #fff0d9,
+            #fff7e8,
+            #ffedd5
+        );
+
+    border-color:
+        rgba(251,146,60,.22);
+}
+
+
+/* 💜 CREATIVE */
+
+.favorite-category:nth-of-type(4){
+    background:
+        linear-gradient(
+            135deg,
+            #eee3ff,
+            #f7efff,
+            #ede9fe
+        );
+
+    border-color:
+        rgba(168,85,247,.22);
+}
+
+
+/* 💚 LIFESTYLE */
+
+.favorite-category:nth-of-type(5){
+    background:
+        linear-gradient(
+            135deg,
+            #dff9ef,
+            #ecfdf5,
+            #dcfce7
+        );
+
+    border-color:
+        rgba(52,211,153,.20);
+}
+
+
+/* =====================================================
+   CATEGORY TITLE
+===================================================== */
+
+.favorite-category-title{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    margin-bottom:10px;
+    padding-bottom:7px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.60);
+
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.15px;
+}
+
+
+/* Individual title colors */
+
+.favorite-category:nth-of-type(1)
+.favorite-category-title{
+    color:#db2777;
+}
+
+.favorite-category:nth-of-type(2)
+.favorite-category-title{
+    color:#2563eb;
+}
+
+.favorite-category:nth-of-type(3)
+.favorite-category-title{
+    color:#ea580c;
+}
+
+.favorite-category:nth-of-type(4)
+.favorite-category-title{
+    color:#9333ea;
+}
+
+.favorite-category:nth-of-type(5)
+.favorite-category-title{
+    color:#059669;
+}
+
+
+/* =====================================================
+   FAVORITE GRID
+===================================================== */
+
+.favorite-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:7px;
+}
+
+
+/* =====================================================
+   FAVORITE CARD
+===================================================== */
+
+.favorite-card{
+    display:flex;
+    align-items:center;
+
+    gap:7px;
+    min-width:0;
+
+    padding:7px 8px;
+
+    border-radius:11px;
+
+    background:
+        rgba(255,255,255,.58);
+
+    border:
+        1px solid
+        rgba(255,255,255,.70);
+
+    transition:
+        transform .12s ease,
+        background-color .12s ease,
+        box-shadow .12s ease;
+}
+
+
+/* =====================================================
+   FAVORITE ICON
+===================================================== */
+
+.favorite-icon{
+    width:28px;
+    height:28px;
+    min-width:28px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+
+    background:
+        rgba(255,255,255,.68);
+
+    font-size:14px;
+
+    box-shadow:
+        0 2px 7px
+        rgba(168,85,247,.07);
+}
+
+
+/* =====================================================
+   FAVORITE TEXT
+===================================================== */
+
+.favorite-info{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    min-width:0;
+}
+
+.favorite-info small{
+    font-size:7px;
+    opacity:.55;
+    line-height:1;
+}
+
+.favorite-info strong{
+    font-size:10px;
+    font-weight:700;
+    line-height:1.2;
+    word-break:break-word;
+}
+
+
+/* =====================================================
+   FAVORITE HOVER
+===================================================== */
+
+@media(hover:hover){
+
+    .favorite-card:hover{
+        transform:translateY(-2px);
+
+        background:
+            rgba(255,255,255,.82);
+
+        box-shadow:
+            0 5px 12px
+            rgba(168,85,247,.08);
+    }
+
+}
+
+.favorite-card:active{
+    transform:scale(.98);
+}
+
+
+/* =====================================================
+   ABOUT ME
+   ORIGINAL LOVE COLOR PRESERVED
+===================================================== */
+
+.about-text{
+    position:relative;
+    overflow:hidden;
+
+    margin-top:15px;
+    padding:15px 16px;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,105,135,.12),
+            rgba(255,182,193,.065),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid
+        rgba(255,105,135,.16);
+
+    border-left:
+        3px solid
+        rgba(255,105,135,.55);
+
+    box-shadow:
+        0 7px 20px
+        rgba(255,105,135,.075);
+
+    font-size:13px;
+    line-height:1.7;
+    letter-spacing:.1px;
+}
+
+
+/* Big heart */
+
+.about-text::after{
+    content:"♥";
+
+    position:absolute;
+
+    right:12px;
+    top:4px;
+
+    font-size:42px;
+
+    color:
+        rgba(255,105,135,.09);
+
+    transform:rotate(-12deg);
+
+    pointer-events:none;
+}
+
+
+/* Small heart */
+
+.about-text::before{
+    content:"♡";
+
+    display:inline-block;
+
+    margin-right:7px;
+
+    color:
+        rgba(255,105,135,.72);
+
+    font-size:13px;
+}
+
+
+/* About hover */
+
+@media(hover:hover){
+
+    .about-text{
+        transition:
+            transform .14s ease,
+            box-shadow .14s ease;
+    }
+
+    .about-text:hover{
+        transform:translateY(-2px);
+
+        box-shadow:
+            0 10px 24px
+            rgba(255,105,135,.10);
+    }
+}
+
+
+/* =====================================================
+   BASIC INFORMATION — ROMANTIC PINK
+===================================================== */
+
+.basic-info-love{
+    position:relative;
+    overflow:hidden;
+
+    margin-top:14px;
+    padding:13px;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe1ec,
+            #fff0f6,
+            #fce7f3
+        );
+
+    border:
+        1px solid
+        rgba(244,114,182,.20);
+
+    box-shadow:
+        0 7px 20px
+        rgba(236,72,153,.075);
+}
+
+
+/* Big decorative heart */
+
+.basic-info-love::before{
+    content:"♥";
+
+    position:absolute;
+
+    right:4px;
+    top:-17px;
+
+    font-size:67px;
+
+    color:
+        rgba(244,114,182,.09);
+
+    transform:rotate(12deg);
+
+    pointer-events:none;
+}
+
+
+/* Small decorative heart */
+
+.basic-info-love::after{
+    content:"♡";
+
+    position:absolute;
+
+    left:6px;
+    bottom:-18px;
+
+    font-size:51px;
+
+    color:
+        rgba(244,114,182,.075);
+
+    transform:rotate(-15deg);
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   BASIC INFO ROW
+===================================================== */
+
+.basic-info-love .info-row{
+    position:relative;
+    z-index:1;
+
+    margin-top:6px;
+    padding:8px 10px;
+
+    border-radius:11px;
+
+    background:
+        rgba(255,255,255,.48);
+
+    border:
+        1px solid
+        rgba(255,255,255,.68);
+
+    transition:
+        transform .12s ease,
+        background-color .12s ease;
+}
+
+.basic-info-love .info-row span{
+    opacity:.58;
+}
+
+.basic-info-love .info-row strong{
+    color:#db2777;
+}
+
+
+/* Tiny heart */
+
+.basic-info-love .info-row::after{
+    content:"♡";
+
+    position:absolute;
+
+    right:7px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:9px;
+
+    color:
+        rgba(236,72,153,.35);
+}
+
+
+@media(hover:hover){
+
+    .basic-info-love .info-row:hover{
+        transform:translateX(3px);
+
+        background:
+            rgba(255,255,255,.72);
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:500px){
+
+    .favorite-category{
+        padding:9px;
+        margin-top:12px;
+        border-radius:15px;
+    }
+
+    .favorite-grid{
+        grid-template-columns:repeat(3,1fr);
+        gap:5px;
+    }
+
+    .favorite-card{
+        gap:5px;
+        padding:6px;
+        border-radius:9px;
+    }
+
+    .favorite-icon{
+        width:25px;
+        height:25px;
+        min-width:25px;
+        font-size:13px;
+    }
+
+    .favorite-info small{
+        font-size:6.5px;
+    }
+
+    .favorite-info strong{
+        font-size:9px;
+    }
+
+    .favorite-category-title{
+        font-size:10px;
+    }
+
+    .about-text{
+        padding:13px 14px;
+        font-size:12px;
+        line-height:1.65;
+    }
+
+    .about-text::after{
+        font-size:34px;
+        right:9px;
+    }
+
+    .basic-info-love{
+        padding:11px;
+        border-radius:15px;
+    }
+}
+
+
+/* =====================================================
+   VERY SMALL SCREEN
+===================================================== */
+
+@media(max-width:350px){
+
+    .favorite-category{
+        padding:8px;
+    }
+
+    .favorite-grid{
+        gap:4px;
+    }
+
+    .favorite-card{
+        padding:5px;
+        gap:4px;
+    }
+
+    .favorite-icon{
+        width:23px;
+        height:23px;
+        min-width:23px;
+        font-size:12px;
+    }
+
+    .favorite-info strong{
+        font-size:8px;
+    }
+
+    .favorite-category-title{
+        font-size:9px;
+    }
+}
+
+
+/* =====================================================
+   REDUCE MOTION
+===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    .biodata-page,
+    .biodata-photo,
+    .biodata-name,
+    .name-badge,
+    .biodata-header > p,
+    .bio-section{
+        animation:none !important;
+    }
+
+    .back-button,
+    .bio-section,
+    .section-icon,
+    .info-row,
+    .tags span,
+    .favorite-card,
+    .about-text,
+    .basic-info-love .info-row{
+        transition:none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="biodata-page">
+
+
+    <!-- BACK BUTTON -->
+
+    <button
+        class="back-button"
+        onclick="goBack()">
+
+        ‹
+        <span>Back</span>
+
+    </button>
+
+
+    <!-- HEADER -->
+
+    <section class="biodata-header">
+
+        <div class="biodata-photo">
+
+            <img
+                src="https://i.ibb.co.com/k2FMVTRT/Picsart-26-08-12-20-00-46-782.png"
+                alt="Profile">
+
+        </div>
+
+        <h1 class="biodata-name">
+
+    MR RIFAT AHMED
+
+    <svg
+        class="name-badge"
+        viewBox="0 0 24 24"
+        aria-label="Verified"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <path
+            fill="#1877F2"
+            d="
+            M12 1.2
+            L14.15 2.45
+            L16.65 2.35
+            L17.95 4.55
+            L20.25 5.55
+            L20.35 8.05
+            L22 10
+            L20.35 12
+            L20.45 14.5
+            L18.15 15.5
+            L16.9 17.7
+            L14.4 17.6
+            L12 19
+            L9.85 17.75
+            L7.35 17.85
+            L6.05 15.65
+            L3.75 14.65
+            L3.65 12.15
+            L2 10
+            L3.65 8
+            L3.55 5.5
+            L5.85 4.5
+            L7.1 2.3
+            L9.6 2.4
+            Z
+            " />
+
+        <path
+            fill="#ffffff"
+            d="
+            M9.55 14.25
+            L6.55 11.25
+            L8.05 9.75
+            L9.55 11.25
+            L15.95 4.85
+            L17.45 6.35
+            Z
+            " />
+
+    </svg>
+
+</h1>
+
+        <p>Personal Information</p>
+
+    </section>
+
+<!-- ABOUT ME -->
+
+    <section class="bio-section">
+
+        <div class="section-title">
+
+            <span class="section-icon">
+                ✨
+            </span>
+
+            <h2>About Me</h2>
+
+        </div>
+
+
+        <p class="about-text">
+
+            I’m Rifat—simple by nature,but different by choice.
+I love creating,exploring and making memories.
+No show-off,no extra drama—just me, being me. 🖤✨
+
+        </p>
+
+    </section>
+
+    <!-- BASIC INFORMATION -->
+
+    <section class="bio-section">
+
+        <div class="section-title">
+
+            <span class="section-icon">
+                👤
+            </span>
+
+            <h2>Basic Information</h2>
+
+        </div>
+
+
+        <div class="info-list">
+
+            <div class="info-row">
+
+                <span>Full Name</span>
+
+                <strong>MR Rifat Ahmed</strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Nickname</span>
+
+                <strong>CAPTAIN</strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Date of Birth</span>
+
+                <strong>5 May</strong>
+
+            </div>
+
+             <div class="info-row">
+
+                <span>Religion </span>
+
+                <strong>Islam</strong>
+
+            </div>
+          
+            <div class="info-row">
+
+                <span>Nationality</span>
+
+                <strong>Bangladeshi</strong>
+
+            </div>
+
+ <div class="info-row">
+
+                <span>Division</span>
+
+                <strong>Rajshahi</strong>
+
+            </div>
+
+ <div class="info-row">
+
+                <span>Permanent address  </span>
+
+                <strong>Singra,Natore</strong>
+
+            </div>
+ <di class="info-row">
+
+                <span>Present address </span>
+
+                <strong>Savar,Dhaka</strong>
+
+                
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+<section class="bio-section">
+
+    <div class="section-title">
+        <span class="section-icon">🎓</span>
+        <h2>Education</h2>
+    </div>
+
+
+    <!-- CURRENT EDUCATION -->
+
+    <div class="education-card">
+
+        <h3>🎓 Current Education</h3>
+
+        <div class="info-list">
+
+            <div class="info-row">
+                <span>College Name</span>
+                <strong>AAMDC-DHAKA</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Group</span>
+                <strong>Humanities</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Class</span>
+                <strong>Class 12</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PREVIOUS EDUCATION -->
+
+    <div class="education-card">
+
+        <h3>📚 Previous Education</h3>
+
+
+        <!-- SSC -->
+
+        <div class="education-item">
+
+            <h4>SSC</h4>
+
+            <div class="info-row">
+                <span>Exam Name</span>
+                <strong>SSC</strong>
+            </div>
+
+            <div class="info-row">
+                <span>School Name</span>
+                <strong>Biash High School</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Passing Year</span>
+                <strong>2025</strong>
+            </div>
+
+        </div>
+
+
+        <!-- JSC -->
+
+        <div class="education-item">
+
+            <h4>JSC</h4>
+
+            <div class="info-row">
+                <span>Exam Name</span>
+                <strong>JSC</strong>
+            </div>
+
+            <div class="info-row">
+                <span>School Name</span>
+                <strong>Biash High School</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Passing Year</span>
+                <strong>2022</strong>
+            </div>
+
+        </div>
+
+
+        <!-- PSC -->
+
+        <div class="education-item">
+
+            <h4>PSC</h4>
+
+            <div class="info-row">
+                <span>Exam Name</span>
+                <strong>PSC</strong>
+            </div>
+
+            <div class="info-row">
+                <span>School Name</span>
+                <strong>Mission School and College</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Passing Year</span>
+                <strong>2019</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =====================================================
+     FAVORITE
+===================================================== -->
+
+<section class="bio-section favorite-section">
+
+    <div class="section-title">
+
+        <span class="section-icon">
+            ⭐
+        </span>
+
+        <h2>Favorite</h2>
+
+    </div>
+
+
+    <!-- LOVE & SPECIAL -->
+
+    <div class="favorite-category">
+
+        <div class="favorite-category-title">
+            ❤️ Love & Special
+        </div>
+
+
+        <div class="favorite-grid">
+
+            <div class="favorite-card">
+                <div class="favorite-icon">💬</div>
+                <div class="favorite-info">
+                    <small>Love</small>
+                    <strong>Talking With Her</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">⏳</div>
+                <div class="favorite-info">
+                    <small>Love</small>
+                    <strong>Spending Time With Her</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">👀</div>
+                <div class="favorite-info">
+                    <small>Love</small>
+                    <strong>Seeing Her</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">❤️</div>
+                <div class="favorite-info">
+                    <small>Special</small>
+                    <strong>Looking Into Her Eyes</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SPORTS & GAMES -->
+
+    <div class="favorite-category">
+
+        <div class="favorite-category-title">
+            🏆 Sports & Games
+        </div>
+
+
+        <div class="favorite-grid">
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🏏</div>
+                <div class="favorite-info">
+                    <small>Sport</small>
+                    <strong>Cricket</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">⚽</div>
+                <div class="favorite-info">
+                    <small>Sport</small>
+                    <strong>Football</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🎮</div>
+                <div class="favorite-info">
+                    <small>Online Game</small>
+                    <strong>Free Fire</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🎯</div>
+                <div class="favorite-info">
+                    <small>Activity</small>
+                    <strong>Playing</strong>
+                </div>
+            </div>
+
+<div class="favorite-card">
+    <div class="favorite-icon">⚽</div>
+    <div class="favorite-info">
+        <small>Online Game</small>
+        <strong>DLS</strong>
+    </div>
+</div>
+
+<div class="favorite-card">
+    <div class="favorite-icon">⚽</div>
+    <div class="favorite-info">
+        <small>Online Game</small>
+        <strong>E-Football</strong>
+    </div>
+</div>
+
+<div class="favorite-card">
+    <div class="favorite-icon">🏏</div>
+    <div class="favorite-info">
+        <small>Online Game</small>
+        <strong>Real life Cricket</strong>
+    </div>
+</div>
+
+<div class="favorite-card">
+    <div class="favorite-icon">🃏</div>
+    <div class="favorite-info">
+        <small>Online Game</small>
+        <strong>UNO</strong>
+    </div>
+</div>
+
+<div class="favorite-card">
+    <div class="favorite-icon">♟️</div>
+    <div class="favorite-info">
+        <small>Online Game</small>
+        <strong>Chess</strong>
+    </div>
+</div>
+
+          
+        </div>
+
+    </div>
+
+
+    <!-- FOOD & DRINKS -->
+
+    <div class="favorite-category">
+
+        <div class="favorite-category-title">
+            🍽️ Foods & Drinks
+        </div>
+
+
+        <div class="favorite-grid">
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🍜</div>
+                <div class="favorite-info">
+                    <small>Food</small>
+                    <strong>Noodles</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🍦</div>
+                <div class="favorite-info">
+                    <small>Food</small>
+                    <strong>Ice-Cream</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🍫</div>
+                <div class="favorite-info">
+                    <small>Sweet</small>
+                    <strong>Chocolate</strong>
+                </div>
+            </div>
+<div class="favorite-card">
+    <div class="favorite-icon">🍬</div>
+    <div class="favorite-info">
+        <small>Sweet</small>
+        <strong>Sweet</strong>
+    </div>
+</div>
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🥤</div>
+                <div class="favorite-info">
+                    <small>Drink</small>
+                    <strong>Can Cola</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">⚡</div>
+                <div class="favorite-info">
+                    <small>Drink</small>
+                    <strong>Speed</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🥤</div>
+                <div class="favorite-info">
+                    <small>Drink</small>
+                    <strong>Drinko</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🧃</div>
+                <div class="favorite-info">
+                    <small>Drink</small>
+                    <strong>Juice</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🍟</div>
+                <div class="favorite-info">
+                    <small>Snack</small>
+                    <strong>Chips</strong>
+                </div>
+            </div>
+<div class="favorite-card">
+    <div class="favorite-icon">🍎</div>
+    <div class="favorite-info">
+        <small>Food</small>
+        <strong>All Fruits</strong>
+    </div>
+</div>
+        </div>
+
+    </div>
+
+
+    <!-- CREATIVE -->
+
+    <div class="favorite-category">
+
+        <div class="favorite-category-title">
+            🎬 Creative
+        </div>
+
+
+        <div class="favorite-grid">
+
+            <div class="favorite-card">
+                <div class="favorite-icon">🎥</div>
+                <div class="favorite-info">
+                    <small>Creative</small>
+                    <strong>Content Creation</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">📹</div>
+                <div class="favorite-info">
+                    <small>Creative</small>
+                    <strong>Vlogging</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIFESTYLE & ACTIVITIES -->
+
+    <div class="favorite-category">
+
+        <div class="favorite-category-title">
+            🌍 Lifestyle & Activities
+        </div>
+
+
+        <div class="favorite-grid">
+
+            <div class="favorite-card">
+                <div class="favorite-icon">✈️</div>
+                <div class="favorite-info">
+                    <small>Lifestyle</small>
+                    <strong>Travelling</strong>
+                </div>
+            </div>
+
+
+            <div class="favorite-card">
+                <div class="favorite-icon">📖</div>
+                <div class="favorite-info">
+                    <small>Activity</small>
+                    <strong>Reading</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+<!-- COLORS -->
+
+<div class="favorite-category">
+
+    <div class="favorite-category-title">
+        🎨 Colors
+    </div>
+
+    <div class="favorite-grid">
+
+        <div class="favorite-card">
+            <div class="favorite-icon">🤍</div>
+            <div class="favorite-info">
+                <small>Special Color</small>
+                <strong>White ⭐</strong>
+            </div>
+        </div>
+
+        <div class="favorite-card">
+            <div class="favorite-icon">🖤</div>
+            <div class="favorite-info">
+                <small>Special Color</small>
+                <strong>Black ⭐</strong>
+            </div>
+        </div>
+
+        <div class="favorite-card">
+            <div class="favorite-icon">❤️</div>
+            <div class="favorite-info">
+                <small>Color</small>
+                <strong>Red</strong>
+            </div>
+        </div>
+
+        <div class="favorite-card">
+            <div class="favorite-icon">💗</div>
+            <div class="favorite-info">
+                <small>Color</small>
+                <strong>Pink</strong>
+            </div>
+        </div>
+
+        <div class="favorite-card">
+            <div class="favorite-icon">🎨</div>
+            <div class="favorite-info">
+                <small>Also</small>
+                <strong>Other Colors</strong>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+    <!-- SKILLS -->
+
+    <section class="bio-section">
+
+        <div class="section-title">
+
+            <span class="section-icon">
+                💡
+            </span>
+
+            <h2>Skills & Hobbies </h2>
+
+        </div>
+
+
+        <div class="tags">
+
+            <span>Vedio Editing</span>
+
+            <span>Freelancing</span>
+
+            <span>Learning Skill</span>
+
+            <span>Programming</span>
+
+            <span>Online Games</span>
+
+            <span>Offline Games</span>
+<span>content Creation</span>
+          <span>Pic Editing</span>
+          <span>Photographer</span>
+          <span>Camera man</span>
+          <span>Script writing </span>
+          <span>Director</span>
+          <span>thumbail designer</span>
+          <span>All Rounder</span>
+        </div>
+
+    </section>
+
+
+    <!-- INTERESTS -->
+
+    <section class="bio-section">
+
+        <div class="section-title">
+
+            <span class="section-icon">
+                ❤️
+            </span>
+
+            <h2>Interests</h2>
+
+        </div>
+
+
+        <div class="tags">
+ <span>📸 Making contents</span>
+            <span>💻 Programming</span>
+
+            <span>🏏 Cricket</span>
+<span>⚽ Football</span>
+            <span>🎮 Gaming</span>
+
+            <span>🎬 Video & Photo Editing</span>
+
+            <span>📱 Technology</span>
+       <span>🏆 Playing</span>
+          <span>📓 Reading</span>
+          <span>✨ To Creat New Thinks</span>
+          <span>🔥 To Creat Something big</span>
+          <span>♟️ Problem solving</span>
+          <span>🎥 To be a Director</span>
+          <span>🖋️ To be a Script Writer</span>
+
+        </div>
+
+    </section>
+<!-- FUTURE UPDATE --><div class="future-update">
+    <span class="future-heart">♡</span>
+    <span>More items will be added after future updates.</span>
+</div>
+
+</main>
+
+
+<script src="script.js"></script>
+</body>
+</html>

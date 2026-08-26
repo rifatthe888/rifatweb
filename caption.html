@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>My Captions</title>
+  <style>
+    /* =====================================================
+FUTURE UPDATE — SOFT LOVE FOOTER
+===================================================== */
+
+.future-update{
+margin:24px 4px 8px;
+padding:13px 16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+
+text-align:center;
+
+border-radius:16px;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(255,225,236,.72),
+        rgba(245,235,255,.68),
+        rgba(231,241,255,.65)
+    );
+
+border:1px solid
+    rgba(244,114,182,.18);
+
+box-shadow:
+    0 6px 18px
+    rgba(168,85,247,.07);
+
+color:#9d5b86;
+
+font-size:11px;
+font-weight:600;
+letter-spacing:.15px;
+
+}
+
+.future-heart{
+font-size:15px;
+color:#ec6fae;
+line-height:1;
+}
+    *{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#fffafb;
+    color:#0f172a;
+    overflow-x:hidden;
+}
+
+.caption-page{
+    max-width:620px;
+    margin:auto;
+    padding:18px 15px 60px;
+}
+
+
+/* =========================
+   TYPE 1
+   PAGE / CATEGORY / LIST
+========================= */
+
+.page-enter{
+    animation:pageIn .28s cubic-bezier(.22,.75,.25,1) both;
+    will-change:transform,opacity;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(7px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-button{
+    border:0;
+    background:#fff;
+
+    padding:9px 14px;
+    border-radius:12px;
+
+    box-shadow:
+        0 4px 12px rgba(225,29,72,.07),
+        0 2px 5px rgba(15,23,42,.04);
+
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    font:inherit;
+    cursor:pointer;
+
+    transition:transform .10s ease;
+}
+
+.back-button:active{
+    transform:scale(.98);
+}
+
+.back-arrow{
+    font-size:25px;
+    line-height:1;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.caption-header{
+    text-align:center;
+    padding:25px 0;
+}
+
+.caption-header-icon{
+    width:62px;
+    height:62px;
+
+    margin:auto;
+
+    border-radius:20px;
+    background:#fff0f5;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:28px;
+
+    box-shadow:
+        0 5px 15px rgba(225,29,72,.07),
+        0 2px 6px rgba(15,23,42,.04);
+}
+
+.caption-header h1{
+    margin-top:12px;
+    font-size:26px;
+    color:#be185d;
+}
+
+.caption-header p{
+    margin-top:5px;
+    color:#9f6476;
+    font-size:13px;
+}
+
+
+/* =========================
+   CATEGORY GRID
+========================= */
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.category-card{
+    border:1px solid #fce7f3;
+    background:#fff;
+
+    border-radius:20px;
+    padding:20px 15px;
+
+    text-align:left;
+    cursor:pointer;
+
+    box-shadow:
+        0 5px 16px rgba(225,29,72,.07),
+        0 2px 6px rgba(15,23,42,.04);
+
+    animation:boxIn .26s cubic-bezier(.22,.75,.25,1) both;
+
+    will-change:transform,opacity;
+}
+
+.category-card:nth-child(1){
+    animation-delay:.01s;
+}
+
+.category-card:nth-child(2){
+    animation-delay:.02s;
+}
+
+.category-card:nth-child(3){
+    animation-delay:.03s;
+}
+
+.category-card:nth-child(4){
+    animation-delay:.04s;
+}
+
+.category-card:nth-child(5){
+    animation-delay:.05s;
+}
+
+.category-card:nth-child(6){
+    animation-delay:.06s;
+}
+
+@keyframes boxIn{
+    from{
+        opacity:0;
+        transform:translateY(7px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.category-card:active{
+    transform:scale(.987);
+}
+
+.category-icon{
+    width:52px;
+    height:52px;
+
+    border-radius:17px;
+    background:#fff0f5;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:25px;
+    margin-bottom:14px;
+
+    box-shadow:
+        0 4px 12px rgba(225,29,72,.06);
+}
+
+.category-card h2{
+    font-size:16px;
+    color:#0f172a;
+}
+
+.category-card p{
+    margin-top:5px;
+
+    color:#64748b;
+
+    font-size:11px;
+    line-height:1.5;
+}
+
+.category-count{
+    margin-top:13px;
+
+    color:#e11d48;
+
+    font-size:11px;
+    font-weight:700;
+}
+
+
+/* =========================
+   CATEGORY PAGE
+========================= */
+
+.category-page{
+    display:none;
+}
+
+.category-header{
+    text-align:center;
+    padding:20px 0;
+}
+
+.category-header-icon{
+    width:62px;
+    height:62px;
+
+    margin:auto;
+
+    border-radius:20px;
+    background:#fff0f5;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:28px;
+
+    box-shadow:
+        0 5px 15px rgba(225,29,72,.07),
+        0 2px 6px rgba(15,23,42,.04);
+}
+
+.category-header h1{
+    margin-top:11px;
+
+    font-size:24px;
+    color:#be185d;
+}
+
+.category-header p{
+    margin-top:5px;
+
+    color:#9f6476;
+    font-size:13px;
+}
+
+
+/* =========================
+   CAPTION LIST
+========================= */
+
+.caption-list{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+.caption-card{
+    border:1px solid #fce7f3;
+    background:#fff;
+
+    border-radius:18px;
+    padding:16px;
+
+    text-align:left;
+    cursor:pointer;
+
+    box-shadow:
+        0 5px 16px rgba(225,29,72,.07),
+        0 2px 6px rgba(15,23,42,.04);
+
+    animation:boxIn .26s cubic-bezier(.22,.75,.25,1) both;
+
+    will-change:transform,opacity;
+}
+
+.caption-card:nth-child(1){
+    animation-delay:.01s;
+}
+
+.caption-card:nth-child(2){
+    animation-delay:.02s;
+}
+
+.caption-card:nth-child(3){
+    animation-delay:.03s;
+}
+
+.caption-card:nth-child(4){
+    animation-delay:.04s;
+}
+
+.caption-card:nth-child(5){
+    animation-delay:.05s;
+}
+
+.caption-card:nth-child(6){
+    animation-delay:.06s;
+}
+
+.caption-card:nth-child(7){
+    animation-delay:.07s;
+}
+
+.caption-card:nth-child(8){
+    animation-delay:.08s;
+}
+
+.caption-card:active{
+    transform:scale(.992);
+}
+
+.caption-card-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.caption-card-title{
+    font-size:15px;
+    font-weight:700;
+    color:#9d174d;
+}
+
+.caption-date{
+    color:#94a3b8;
+
+    font-size:9px;
+    white-space:nowrap;
+}
+
+.caption-preview{
+    margin-top:9px;
+
+    color:#64748b;
+
+    font-size:12px;
+    line-height:1.6;
+
+    display:-webkit-box;
+
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+}
+
+.read-more{
+    margin-top:10px;
+
+    color:#e11d48;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+.caption-view{
+    display:none;
+}
+
+
+/* =========================
+   FULL CAPTION BOX
+   TYPE 2
+========================= */
+
+.caption-view-box{
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:22px 18px;
+    margin-top:18px;
+
+    border:1px solid #fce7f3;
+
+    box-shadow:
+        0 8px 24px rgba(225,29,72,.09),
+        0 3px 9px rgba(15,23,42,.06);
+
+    animation:captionIn .55s cubic-bezier(.22,.75,.25,1) both;
+
+    will-change:transform,opacity;
+}
+
+@keyframes captionIn{
+    from{
+        opacity:0;
+        transform:translateY(16px) scale(.975);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.caption-view-title{
+    font-size:22px;
+    line-height:1.4;
+    color:#9d174d;
+}
+
+.caption-view-date{
+    margin-top:6px;
+
+    color:#94a3b8;
+    font-size:10px;
+}
+
+
+/* =========================
+   TYPING TEXT BOX
+   TYPE 2
+========================= */
+
+.caption-view-text{
+    margin-top:20px;
+
+    padding:18px 16px;
+
+    background:#fff7fa;
+
+    border:1px solid #fce7f3;
+
+    border-radius:18px;
+
+    color:#4a2632;
+
+    font-size:14px;
+    line-height:1.9;
+
+    white-space:pre-line;
+
+    position:relative;
+    overflow:hidden;
+
+    box-shadow:
+        0 7px 20px rgba(225,29,72,.08),
+        0 3px 8px rgba(15,23,42,.05);
+
+    animation:textIn .62s cubic-bezier(.22,.75,.25,1) both;
+
+    will-change:transform,opacity;
+}
+
+@keyframes textIn{
+    from{
+        opacity:0;
+        transform:translateY(13px) scale(.985);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.caption-view-text::before{
+    content:"♥";
+
+    position:absolute;
+
+    top:8px;
+    right:10px;
+
+    color:#f9a8d4;
+
+    font-size:12px;
+}
+
+
+/* =========================
+   COPY BUTTON
+========================= */
+
+.copy-caption-btn{
+    width:100%;
+
+    border:0;
+    border-radius:12px;
+
+    padding:11px;
+    margin-top:18px;
+
+    background:#e11d48;
+    color:#fff;
+
+    font:inherit;
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 5px 14px rgba(225,29,72,.10),
+        0 2px 5px rgba(15,23,42,.04);
+
+    transition:transform .10s ease;
+}
+
+.copy-caption-btn:active{
+    transform:scale(.985);
+}
+
+.copy-caption-btn.copied{
+    animation:copyPop .12s ease-out;
+}
+
+@keyframes copyPop{
+    0%{
+        transform:scale(.985);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+
+/* =========================
+   EMPTY
+========================= */
+
+.empty-caption{
+    text-align:center;
+
+    padding:60px 20px;
+
+    color:#64748b;
+
+    font-size:13px;
+
+    animation:boxIn .26s cubic-bezier(.22,.75,.25,1) both;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:380px){
+
+    .category-card{
+        padding:17px 13px;
+    }
+
+    .caption-view-box{
+        padding:20px 15px;
+    }
+
+    .caption-view-text{
+        padding:16px 14px;
+        font-size:13px;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+    }
+}
+  </style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     CATEGORY PAGE
+========================= -->
+
+<main id="categoryPage" class="caption-page">
+
+    <button
+        class="back-button"
+        onclick="backToHome()">
+
+        <span class="back-arrow">‹</span>
+
+        <span>Back</span>
+
+    </button>
+
+
+    <header class="caption-header">
+
+        <div class="caption-header-icon">
+            ✍️
+        </div>
+
+        <h1>
+            My Captions
+        </h1>
+
+        <p>
+            Words from my mind
+        </p>
+
+    </header>
+
+
+    <section
+        id="categoryGrid"
+        class="category-grid">
+    </section>
+<!-- FUTURE UPDATE --><div class="future-update">
+    <span class="future-heart">♡</span>
+    <span>More captions will be added after future updates.</span>
+</div>
+</main>
+
+
+
+<!-- =========================
+     CAPTION LIST PAGE
+========================= -->
+
+<main
+    id="captionListPage"
+    class="caption-page category-page">
+
+    <button
+        class="back-button"
+        onclick="backToCategories()">
+
+        <span class="back-arrow">‹</span>
+
+        <span>Back</span>
+
+    </button>
+
+
+    <header class="category-header">
+
+        <div
+            id="categoryIcon"
+            class="category-header-icon">
+            ❤️
+        </div>
+
+        <h1 id="categoryTitle">
+            Feelings
+        </h1>
+
+        <p>
+            My thoughts & captions
+        </p>
+
+    </header>
+
+
+    <section
+        id="captionList"
+        class="caption-list">
+    </section>
+
+</main>
+
+
+
+<!-- =========================
+     FULL CAPTION
+========================= -->
+
+<main
+    id="captionViewPage"
+    class="caption-page category-page">
+
+    <button
+        class="back-button"
+        onclick="backToCaptionList()">
+
+        <span class="back-arrow">‹</span>
+
+        <span>Back</span>
+
+    </button>
+
+
+    <section
+        id="captionView"
+        class="caption-view-box page-enter">
+    </section>
+
+</main>
+
+<script>
+
+/* =====================================================
+   CATEGORY DATA
+===================================================== */
+
+const captionCategories = [
+{
+        id:"around-you-m",
+
+        name:"তোমায় ঘিরে আমার অনুভূতি",
+
+        icon:"💖",
+
+        description:
+            "তোমাকে ঘিরে আমার অনুভূতি ও কিছু কথা",
+
+        captions:[
+
+            {
+                title:"তোমায় ঘিরে",
+
+                text:
+`তোমাকে ঘিরে বলা কথাগুলো
+হয়তো খুব সাধারণ,
+
+কিন্তু অনুভূতিগুলো
+আমার কাছে সবসময়ই খুব বিশেষ।`
+            },
+
+            
+
+            {
+                title:"তোমার এক চাহনিই যথেষ্ট",
+
+                text:
+`আমার বুকের হৃৎস্পন্দনের গতি বাড়ানোর জন্য
+তোমার একটা চাহনিই যথেষ্ট..`
+            },
+
+            {
+                title:"অক্সিজেনের মতো",
+
+                text:
+`অক্সিজেনের মতো হয়ে গেছো তুমি!
+তোমার সাথে কথা না বললে দম বন্ধ হয়ে যায়.! পাখি`
+            },
+
+            {
+                title:"তুমিই সেরা",
+
+                text:
+`তোমার থেকে ভালো কাউকে আমার দরকার নেই,
+আমার কাছে তুমি'ই সেরা প্রিয়..!`
+            },
+
+            {
+                title:"ততটাই যত্নে",
+
+                text:
+`ঠিক যতটা যত্নে রাখলে মানুষ থেকে যায়,
+আমি তোমাকে তার থেকেও অনেক বেশি যত্নে রাখতে চাই "Pakhiiiii"`
+            },
+
+            {
+                title:"Hidden Gallery",
+
+                text:
+`When I miss you,
+I open my hidden gallery just to see your picture.
+
+I miss you.
+I miss your face.
+I miss your voice.
+I miss your everything :)`
+            },
+
+            {
+                title:"অপেক্ষা",
+
+                text:
+`তোমার সাথে একটু কথা বলার জন্য
+আমি পাগলের মতো অপেক্ষা করি Pakhiii!!`
+            },
+
+            {
+                title:"I Miss You",
+
+                text:
+`I can't explain how much I miss you.
+আমি তোমাকে কতটা মিস করি
+তা ভাষায় প্রকাশ করতে পারব না।`
+            },
+
+            {
+                title:"একটু কথা",
+
+                text:
+`তোমার সাথে কথা না বলে থাকাটা
+কোনো বিশ্ব যুদ্ধের চেয়ে কম না!`
+            },
+
+            {
+                title:"একটা প্রতিশ্রুতি",
+
+                text:
+`যদি তুমি বলো তোমার জন্য আমি কি করতে পারবো..?
+
+তাহলে বলবো....
+
+আমি অন্যদের মতো কখনোই বলবো না,
+তোমাকে চাঁদ সূর্য এনে দিবো।
+
+আমি তোমাকে একটা সুন্দর স্বাভাবিক জীবন
+দিতে পারবো—এই প্রতিশ্রুতি দিতে পারি।
+
+তোমার সাথে সারাজীবন থাকার
+প্রতিশ্রুতি দিতে পারি।`
+            },
+
+            {
+                title:"The Most Wonderful Line",
+
+                text:
+`It's The most wonderful line
+
+তুমি যেভাবে রাখবে,
+আমি সেভাবে থাকব!`
+            },
+
+            {
+                title:"আমার কাছে তুমি",
+
+                text:
+`আমার পকেট একেবারেই শূন্য!
+তাও আমি অনেক ধনী—কেন জানেন?
+
+কারণ আমার কাছে একজন বিশ্বস্ত মানুষ আছে,
+আমার কলিজা!
+
+আর সেটাই তুমি (M)`
+            },
+
+            {
+                title:"The Luckiest One",
+
+                text:
+`I'm the luckiest one in this world
+because I have you.!
+
+আমি এই পৃথিবীর সবচেয়ে ভাগ্যবান,
+কারণ তুমি আমার জীবনে আছো!`
+            },
+
+            {
+                title:"Best Part of My Life",
+
+                text:
+`You're the best part of my life.
+
+I can't explain how much I love you.
+
+তুমি আমার জীবনের সেরা অংশ।
+আমি তোমাকে কতটা ভালোবাসি
+তা ভাষায় প্রকাশ করতে পারব না।`
+            },
+
+            {
+                title:"কতটা ভাগ্যবান",
+
+                text:
+`যতবারই তোমাকে দেখি,
+আমি উপলব্ধি করি যে
+আমার জীবনে তোমাকে পেয়ে
+আমি কতটা ভাগ্যবান।`
+            },
+
+            {
+                title:"শ্রেষ্ঠ উপহার",
+
+                text:
+`তুমি আমার জীবনে পাওয়া
+এক শ্রেষ্ঠ উপহার..`
+            },
+
+            {
+                title:"Expensive Girl",
+
+                text:
+`You are The most Expensive Girl in The world;
+For me!
+
+তুমিই পৃথিবীর সবচেয়ে দামি মেয়ে;
+আমার কাছে!`
+            },
+
+            {
+                title:"Dream",
+
+                text:
+`Dream...??
+
+আমাদের একটা ফুটফুটে মেয়ে হবে—
+যে হবে একদম তোমার মতো;
+সুচরিত্রের অধিকারী এবং
+সুন্দর ব্যক্তিত্বের একজন মানুষ...!!`
+            },
+
+            {
+                title:"আমার অহংকার",
+
+                text:
+`এই যে সবাইকে উঁচু গলায় বলি
+সে আমাকে অনেক ভালোবাসে,
+কখনো ছেড়ে যাবে না।
+
+আমার এই অহংকারটা
+তুমি রক্ষা কইরো সব সময়.!`
+            },
+
+            {
+                title:"অধিকার",
+
+                text:
+`তুমি অধিকার দেখাও,
+আমি সব মানতে রাজি..!!`
+            },
+
+            {
+                title:"শান্তি",
+
+                text:
+`যতক্ষণ তুমি পাশে থাকো,
+তোমার সাথে কাটানো প্রতিটি মুহূর্তই
+আমাকে ভীষণ শান্তি দেয়..!`
+            },
+
+            {
+                title:"My Wiffyy",
+
+                text:
+`My Wiffyy
+My Queen
+My Sweetheart
+My Pookie
+My Heart Owner
+My Best Friend
+My Peace
+My Happiness
+My Dream Girl
+My Biggest Supporter
+My Jaan
+My Sona Pakhi
+My Koliza
+My Atta
+
+I Really Love You
+Umaaaaaaaaaah...`
+            },
+
+            {
+                title:"তুমি থাকলেই যথেষ্ট",
+
+                text:
+`তুমি আছো না আমাকে ভালোবাসার জন্য,
+এরপর যদি পুরো পৃথিবীও আমাকে ঘৃণা করে
+তাতেও আমার কিছু যায় আসে না।`
+            },
+
+            {
+                title:"সবচেয়ে দামি মানুষ",
+
+                text:
+`তুমি সব সময় সাবধানে থেকো।
+তুমি কিন্তু আমার সব থেকে দামি একজন মানুষ।`
+            },
+
+            {
+                title:"একদিন",
+
+                text:
+`কোনো একদিন তোমায়
+কাগজে-কলমে নিজের করে নেবো।
+
+অতঃপর তোমাকে সম্মান ও যত্নে
+জীবনের সঙ্গী করে রাখার স্বপ্ন দেখি।`
+            },
+
+            {
+                title:"আমি অপেক্ষা করি",
+
+                text:
+`চিন্তা করো না,
+তোমার অনুপস্থিতিতে আমি অন্য কাউকে খুঁজি না;
+বরং আমি তোমার জন্যই অপেক্ষা করি।`
+            },
+
+            {
+                title:"আমার শখের মানুষ",
+
+                text:
+`ইয়া মালিক,
+আমার শখের মানুষটিকে সর্বোচ্চ সম্মান দিয়ে
+আমার জীবনের সঙ্গী করার তৌফিক দিও। (M)`
+            },
+
+            {
+                title:"আমাদের স্বপ্ন",
+
+                text:
+`স্বপ্ন—
+
+তুমি আর আমি মিলে
+"আমরা হবো"
+
+এইটুকুই স্বপ্ন আমার।
+
+I wanna spend my whole life with you.
+
+আমি আমার সারা জীবন
+তোমার সাথে কাটাতে চাই।`
+            },
+
+            {
+                title:"শ্রেষ্ঠ অধ্যায়",
+
+                text:
+`আমার এই ক্ষুদ্র জীবনের
+শ্রেষ্ঠ অধ্যায় "তুমি"...!`
+            },
+
+            {
+                title:"তোমার হাসি",
+
+                text:
+`নিজের সৌন্দর্য লুকিয়ে রেখো শশী,
+তোমার হাসিতে অন্য কারো মুগ্ধতা
+আমার সহ্য হয় না :)`
+            },
+
+            {
+                title:"শুধুমাত্র তুমি",
+
+                text:
+`শুধুমাত্র একজনের শূন্যতায়
+আমার সবকিছু অন্ধকার লাগে.!
+
+আর সেটাই তুমি (M)`
+            },
+
+            {
+                title:"Amar Dream",
+
+                text:
+`Amar dream—
+
+গোসল করার পর আমার ভিজে থাকা চুল
+তোমার ওড়না দিয়ে মুছতে চাই।`
+            },
+
+            {
+                title:"Pakhiii",
+
+                text:
+`Pakhiii,
+অধিকার দেখাও,
+জোর খাটাও,
+শাসন করো—
+এটা আমার ভীষণ ভালো লাগে।`
+            },
+          {
+    title:"Jealous?",
+
+    text:
+`তোমাকে স্পর্শ করা বাতাসকেও আমি ঘৃণা করি।
+Love? তুমি যে পথ দিয়ে হাটো, আমি সেই রাস্তার ধুলোকেও আমি ভালোবাসি!`
+},
+
+{
+    title:"এক জনম",
+
+    text:
+`তোমার দিকে এক জনম তাকিয়ে থাকলেও
+আমার তোমাকে দেখার স্বাদ মিটবে না!`
+},
+
+{
+    title:"আপনি থাকলে",
+
+    text:
+`আপনি থাকলে আমার আর দুঃখ কই...`
+},
+
+{
+    title:"君は僕の心。",
+
+    text:
+`君は僕の心。
+Kimi wa boku no kokoro.
+You're my heart.
+তুমি আমার হৃদয়।`
+},
+
+{
+    title:"My Heart",
+
+    text:
+`You are not a girl,
+She is owner of my heart :)`
+},
+
+{
+    title:"প্রতিদিন ভাবি",
+
+    text:
+`প্রতিদিন ভাবি তোমাকে নিয়ে কী এমন লিখবো?
+যাতে তুমি পড়বে এবং ভাববে—
+"একটা মানুষ আমার জন্য কতটা পাগল..!"`
+},
+
+{
+    title:"উপহার",
+
+    text:
+`যদি তোমার কখনো
+আমাকে উপহার দিতে ইচ্ছে করে.?
+তাহলে দিও, তোমার মুচকি হাসি,
+ভালো ব্যবহার, নমনীয় কথা,
+স্নেহ আর একটু আদর—
+ব্যাস, এতেই খুশি আমি.!`
+},
+
+{
+    title:"তোমার চোখ",
+
+    text:
+`তোমার চোখের দিকে তাকালে
+আমি আজও সেই প্রথম দিনের মতো
+প্রেমে পড়ে যাই...!!`
+},
+
+{
+    title:"বিশ্বাস রেখো",
+
+    text:
+`তবে তুমি বিশ্বাস রেখো,
+তোমার এই প্রেমিক তুমি ব্যতীত
+আর কারো মায়ায় আবদ্ধ হবে না :)`
+},
+
+{
+    title:"অসম্ভব সুন্দর",
+
+    text:
+`তুমি শেষ বিকেলের বিষণ্ণ মেঘ জমা
+আকাশের মতোই অসম্ভব সুন্দর!`
+},
+
+{
+    title:"তোমার হাসি",
+
+    text:
+`জানো তোমার ওই হাসি
+আমি অনেক ভালোবাসি'`
+},
+
+{
+    title:"তোমার জন্য",
+
+    text:
+`আমার জন্য সহ্য করা তোমার
+প্রতিটা কষ্টের মুহূর্ত!!
+আমি তোমার স্বপ্নের মতো করে
+রাঙিয়ে তুলবো...
+ইন-শা-আল্লাহ্`
+},
+
+{
+    title:"君が恋しい",
+
+    text:
+`君が恋しい
+Kimi ga koishii
+I miss you.
+আমি তোমাকে মিস করছি।`
+},
+
+{
+    title:"তোমাকে দেখার আনন্দ",
+
+    text:
+`তোমাকে দেখার একটা আনন্দ আছে,
+যেটার কোনো ব্যাখ্যা নেই.!`
+},
+{
+        title:"সরল এবং বিশ্বাসী",
+
+        text:
+`আমার হতে হলে তোমায় মডার্ন বা স্মার্ট হতে হবে না সরল এবং বিশ্বাসী হলেই চলবে..!৷`
+    },
+
+    {
+        title:"A Butterfly",
+
+        text:
+`A butterfly has 6000 eyes. If I were a butterfly, all eyes would be on You`
+    },
+
+    {
+        title:"তোমার সাথে কথা বলা",
+
+        text:
+`তোমার সাথে কথা বলা ছাড়া ফোন টিপতেও বিরক্ত লাগে...!`
+    },
+
+    {
+        title:"ভীষণ মনে পড়ে",
+
+        text:
+`কাছে গিয়ে হয়তো বলা হবে না,, তাই দূর থেকেই বলছি, ভীষণ মনে পড়ে তোমায়।`
+    },
+{
+    title:"মন খুলে কথা",
+
+    text:
+`তোমার সাথে মন খুলে কথা বলতে পারলে,
+পৃথিবীর কোনো দুঃখকেই
+আর দুঃখ মনে হয় না.!!`
+}
+
+        ]
+
+    },
+  
+    {
+        id:"feelings",
+        name:"Feelings",
+        icon:"❤️",
+
+        description:
+            "মনের কথা, অনুভূতি ও emotions",
+
+        captions:[
+
+            {
+        title:"ভালোবাসার মধ্যে",
+
+        text:
+`হযরত আলী (রা) বলেছেন-//
+
+ভালোবাসার মধ্যে প্রতিদিন কথা বলা জরুরী নয়, বরং কাউকে নিজের আমানত মনে করে তার জন্য নিজেকে পবিত্র রাখাই হলো বড় আমানত.!`
+    },
+
+    {
+        title:"পুরুষের সবচেয়ে বড় প্রাপ্তি",
+
+        text:
+`পুরুষের সবচেয়ে বড় প্রাপ্তি হলো..?
+তার কথার মুল্য দেওয়া একজন মানুষ..)`
+
+    },
+
+    {
+        title:"Commitment",
+
+        text:
+`সম্পর্কের সবচেয়ে সুন্দরতম বৈশিষ্ট্য হলো-কমিটমেন্ট, কথা দিয়ে কথা রাখা..!!`
+    },
+
+    {
+        title:"নারী",
+
+        text:
+`নারী চাইলে পুরুষ কে ধ্বংস করে দিতে পারে আবার যত্ন সহকারে গড়ে তুলতে পারে`
+    },
+
+    {
+        title:"আমার GF বাদে",
+
+        text:
+`আমার gf বাদে... যতোই সুন্দর মেয়ে হোক আমি পোলা ইগনোর করার ক্ষমতা রাখি..!`
+    },
+
+    {
+        title:"মায়ের কথা",
+
+        text:
+`সেদিন মা হঠাৎ বলেছিলো..!
+
+শোন বাবা, কখনো যদি নিজের পছন্দে বিয়ে করিসও, তাহলে স্ত্রী হিসেবে একটা সুন্দর মুখের চেয়ে একটা হাসিমাখা মুখকে প্রাধান্য দিস।
+পরে যখন বসের বকা খেয়ে, বাজারে দর কষা-কষি করে, বাসে ঝুলে, ৩০ মিনিটের রাস্তা ২ ঘণ্টায় অতিক্রম করে বাড়ি ফিরবি, তখন দরজায় তোর সবচেয়ে বেশী প্রয়োজন হবে একজন হাসিমাখা মুখের নারীর, যে কিনা ওইসময় বিধ্বস্ত তোকে একজন বাচ্চার মতো আগলে নেবে।`
+    },
+
+    {
+        title:"রিজিক",
+
+        text:
+`যত্নশীল জীবনসঙ্গী পাওয়া এক ধরনের রিজিক যা পুরো জীবন জুড়ে শান্তি ছড়িয়ে দেয়!`
+    },
+
+    {
+        title:"Genuinely",
+
+        text:
+`একজন পুরুষ যাকে Genuinely চায়, তার জন্য সবকিছু করতে পারে- I repeat সবকিছু.`
+    },
+
+    {
+        title:"আমার পকেট",
+
+        text:
+`আমার পকেট একেবারেই শূন্য! তাও আমি অনেক ধনী-কেন জানেন? কারণ আমার কাছে একজন বিশ্বস্ত নারী আছে আমার কলিজা!`
+    },
+
+    {
+        title:"জামাই পাগল",
+
+        text:
+`নারী মানুষ জামাই পাগল হলে বুঝে নিবেন সেই নারী চরিত্রবান.!`
+    },
+
+    {
+        title:"ঝিনুকের মুক্তা",
+
+        text:
+`কেউ চায় তারপ্রিয়তমা'কে সারা দুনিয়া দেখুক, প্রশংসা করুক, আবার কেউ চায় সৈ ঝিনুকের ভেতরে মুক্তার মতো সুরক্ষিত থাকুক।`
+    },
+
+    {
+        title:"ভালোবাসা মানে",
+
+        text:
+`"ভালোবাসা মানে শুধু, "kiss" "Hugs" "Physical touch" নয়..!!
+কাউকে গোলাপ দিলে ভালোবাসা হয় না..!!
+
+ভালোবাসা মানে "Priority"
+"Care"
+"Loyalty"
+"Support"
+গোলাপের মতো করে রাখাটাই ভালোবাসা`
+    },
+
+    {
+        title:"ইয়া মালিক",
+
+        text:
+`ইয়া মালিক আমার শখের নারীকে সবোর্চ্চ সম্মান দিয়ে আমার ঘরের বউ বানানোর তৌফিক দিওঃ`
+    },
+
+    {
+        title:"একটা প্রজাপতি",
+
+        text:
+`আমি আমার সব loyalty দিয়ে একটা ফুলের-বাগান, বানাবো শুধু একটা প্রজাপতির জন্য...!!!!`
+    },
+
+    {
+        title:"মহাবিশ্বে এতো জায়গা",
+
+        text:
+`মহাবিশ্বে এতো জায়গা থাকতে, এক মায়াময় কিশোরী- ভালোবাসা আর বিশ্বাস রাখার উপযুক্ত স্থান হিসেবে নিবার্চন করলো আমার হৃদয়..! ভাবা যায়!
+Alhamdulillah`
+    },
+
+    {
+        title:"মুখ আর চোখ",
+
+        text:
+`তুমি  কি শুধু তার রূপের  কথা বলতাছো, আমি তো তার মুখের কথা আর চোখের চাহনি তেই মুগ্ধ...! রূপে গুনে মাসাল্লাহ`
+    },
+
+    {
+        title:"Loyalty",
+
+        text:
+`তুমি loyalty নিয়ে কথা বলো, রাস্তায় এক পাশে মেয়ে দেখলে সেই সাইড পরিবর্তন করা ছেলে আমি:)`
+    },
+
+    {
+        title:"অন্য পুরুষের কথা",
+
+        text:
+`তার মুখে অন্য পুরুষের কথা মানেই আমার বুকে পাহাড় সমান ব্যাথা!`
+    },
+
+    {
+        title:"Jealous?",
+
+        text:
+`Jealous?
+
+Tar oi mukhe onno karo nam, amr Ghum noshto koreh :)`
+    },
+
+    {
+        title:"ব্যক্তিগত অধিকার",
+
+        text:
+`যার প্রতি ব্যক্তিগত অধিকার জন্মায় তার উপর কারো নজর সহ্য হয় না!`
+    },
+
+    {
+        title:"সরলতা",
+
+        text:
+`আমি সরলতা পছন্দ করি, অতিরিক্ত স্মার্ট মানুষের সাথে আমাকে তেমন মানায় না!`
+    },
+
+    {
+        title:"নিজের সৌন্দর্য",
+
+        text:
+`নিজের সৌন্দর্য লুকিয়ে রেখো শষী"
+তোমার হাসিতে অন্য কারো মুগ্ধতা আমার সহ্য হয় না:)`
+    },
+
+    {
+        title:"আমার একটা চাঁদ",
+
+        text:
+`চাঁদ তুমি কী জানো? তোমার থেকেও সুন্দর আমার একটা চাঁদ আছে..!`
+    },
+
+    {
+        title:"একজনের শূন্যতা",
+
+        text:
+`শুধুমাত্র একজনের শূন্যতায় আমার সবকিছু অন্ধকার লাগে.`
+    },
+
+    {
+        title:"তালা চাবি",
+
+        text:
+`জীবনসঙ্গী হওয়া উচিত ঠিক তালা চাবির মত প্রয়োজনে বেঙ্গে যাবে তবুও অন্য চাবি দিয়ে খুলবে না.!`
+    },
+
+    {
+        title:"Owner of My Heart",
+
+        text:
+`She is not a girl
+She is owner of my heart :)`
+    },
+
+    {
+        title:"পুরুষ কীসে আটকায়?",
+
+        text:
+`পুরুষ কীসে আটকায় ?
+
+পুরুষের রাগের মাথায় বলা তিতা কথাতেও যে নারী শান্তি পায়, ওই নারীর কাছেই পুরুষ সারাজীবন থেকে যায়..!!`
+    },
+
+    {
+        title:"বিশ্বাস রেখো",
+
+        text:
+`তবে তুমি বিশ্বাস রেখো তোমার এই প্রেমিক তুমি ব্যতিত আর কারো মায়ায় আবদ্ধ হবে না:)`
+    },
+
+    {
+        title:"সবচেয়ে সুন্দর আবদার",
+
+        text:
+`পৃথিবীর সব থেকে সুন্দর আবদার «
+
+আরেকটু থাকো?
+
+* আরেকটু পরে যাও?
+
+আরেকটু দেখি?
+
+একটু কথা বলি?
+
+কল দিবা?`
+    },
+
+    {
+        title:"মোনালিসার থেকেও দামি",
+
+        text:
+`কেউ একজন আছে যার ছবি আমার কাছে মোনালিসার ছবির থেকেও দামি...!!`
+    },
+
+    {
+        title:"সৌন্দর্য ও মায়া",
+
+        text:
+`"সৌন্দর্যে আটকে গেলে মানুষ ক্ষনিকের জন্য থমকে যায়, কিন্তু মায়ায় আটকে গেলে মানুষ স্থির হয়ে যায়!`
+    },
+
+    {
+        title:"মায়াবী চোখ",
+
+        text:
+`মদ তো শুধু নামেই বদনাম গালিব, আসল নেশা তো লুকিয়ে আছে ওই এক জোড়া মায়াবী চোখের পাতায়।`
+    },
+
+    {
+        title:"ভাত কমান",
+
+        text:
+`ভাত কমান, আমি এত ভাত খাই না" এই লাইনটা বলতে বলতে আমার অর্ধেক জীবন কেটে গেলো!!`
+    },
+
+    {
+        title:"নিজেকে দূরে রাখতে",
+
+        text:
+`বেশি শিক্ষিত, ইগোওয়ালা, বেশি ফ্যাশনেবল টাকার গরম দেখানো উচ্চবিত্ত মানুষদের থেকে নিজেকে দূরে রাখতে স্বাচ্ছন্দ্য বোধ করি।`
+    },
+
+    {
+        title:"Loyalty..?",
+
+        text:
+`Loyalty..?
+ফেরাউনের পৃথিবীর সবচেয়ে জঘন্য পুরুষ হওয়ার পরেও তো কই আছিয়া (রা.) তাকে ছেড়ে যায়নি"`
+    },
+
+    {
+        title:"ঘুম জড়ানো কণ্ঠস্বর",
+
+        text:
+`তার ঘুম জড়ানো কণ্ঠস্বর উচ্চবিত্তের বিলাশবহুল অ্যালকহলকেও হার মানাতে সক্ষম`
+    },
+
+    {
+        title:"আলহামদুলিল্লাহ",
+
+        text:
+`আমার এমন একটা দিন আসুক যেদিন আমি আলহামদুলিল্লাহ বলতে বলতে কান্না করে দিবো..!!`
+    },
+
+    {
+        title:"সবচেয়ে বিশ্বস্ত",
+
+        text:
+`আমি হবো আমার জীবনসঙ্গীর সবচেয়ে বিশ্বস্ত মানুষ..!!`
+    },
+
+    {
+        title:"শখের নারী",
+
+        text:
+`একটা ছেলের খুব সাধারণ চাওয়া হলো তার শখের নারী কখনো অন্য ছেলের সাথে কথা বলবে না...!`
+    },
+
+    {
+        title:"One Right Person",
+
+        text:
+`One right person is enough to fulfill your life with happiness`
+    }
+
+
+          
+        ]
+    },
+
+
+    {
+        id:"mindset",
+        name:"Mindset",
+        icon:"🧠",
+
+        description:
+            "চিন্তাভাবনা, perspective ও life lessons",
+
+        captions:[
+
+
+    {
+        title:"ভালো ব্যবহার",
+
+        text:
+`ভালো ব্যবহার কখনো দুর্বলতার পরিচয় বহন করেনা এটা শিক্ষা আর ব্যক্তিত্বের পরিচয়..!)`
+    },
+
+    {
+        title:"উচ্চশিক্ষা আর সুশিক্ষা",
+
+        text:
+`উচ্চশিক্ষা আর সুশিক্ষা এক নয়, একটা জ্ঞান দেয় আর অন্যটা মনুষ্যত্ব!`
+    },
+
+    {
+        title:"নেতা / Idol",
+
+        text:
+`নেতা বলেন Idol বলেন যেটাই বলেন তিনি একজনই হযরত মুহাম্মদ সল্লাল্লাহু আলাইহি ওয়াসাল্লাম`
+    },
+
+    {
+        title:"আমার মা",
+
+        text:
+`আশে পাশে..!
+ছেলে-মেয়েদের দেখলে বোঝা যায়, আমার মা কম শিক্ষিত হলেও সঠিক শিক্ষা দিয়েছেন..!`
+    },
+
+    {
+        title:"জবানের দাম",
+
+        text:
+`যদি আপনি উচ্চবংশীয় হোন' তবে আপনি বুঝবেন যে টাকার চাইতেও জবানের দমি অনেক বেশি-`
+    },
+
+    {
+        title:"ফিরতে হবে একদিন",
+
+        text:
+`ফিরতে হবে একদিন ॥
+সকালে বিদ্যুৎ বিচ্ছিন্ন হয়ে যাবে আট ঘণ্টার জন্য। তাই সবাই ইলেকট্রনিক যন্ত্রপাতিগুলো চার্জ করে নিচ্ছে। অথচ একদিন রবের কাছে ফিরতে হবে। সেখান থেকে আর কখনো ফেরা হবে না। কৃতকর্মের জন্য শাস্তি ভোগ করতে হবে।
+কিন্তু এর জন্য কোনো প্রস্তুতি কারো দেখলাম না। কাউকে ব্যস্ত হতে দেখলাম না।
+কুরআন শরীফে লিখা আছে, 'কুল্লু নাফসিন জাইকাতুল মাউত।'`
+    },
+
+    {
+        title:"অহংকার",
+
+        text:
+`এতো অহংকার করার কিছুই নেই, আপনি আমি মারা গেলে মানুষ মাটি দিয়ে এসে; সাবান দিয়ে হাত ধুয়ে নিবে!`
+    },
+
+    {
+        title:"সবচেয়ে বড় Come Back",
+
+        text:
+`সবচেয়ে বড় Come Back হলো, গুণা ছেড়ে তওবা করে; মহান আল্লাহর রাস্তায় ফিরে আসা!`
+    },
+
+    {
+        title:"ফজরের জন্য",
+
+        text:
+`বিশ্বকাপের ম্যাচগুলো প্রমাণ করে যে মানুষ সহজেই ফজরের জন্য ঘুম ম থেকে উঠতে পারে কিন্তু উঠে না..!`
+    },
+
+    {
+        title:"শিক্ষিত মা",
+
+        text:
+`শিক্ষিত মায়ে'র ইংরেজি "bye" বলার চেয়ে অশিক্ষিত মায়ে'র সাবধানে যাস "বলা ভালো.!`
+    },
+
+    {
+        title:"পরবর্তী সময়",
+
+        text:
+`আর অবশ্যই তোমার জন্য পরবর্তী সময়, পূর্ববর্তী সময়ের চেয়ে উত্তম। (সূরা আদ-দুহা, আয়াত ৪)`
+    },
+
+    {
+        title:"অন্যায়কে অন্যায় বলুন",
+
+        text:
+`অন্যয়কে অন্যায় বলুন কারণ পৃথিবী বিদ্রাহীকে মনে রাখে কাপুরুষকে নয়..`
+    },
+
+    {
+        title:"বিপদের সময়",
+
+        text:
+`মানুষ যখন বিপদে থাকে তখন তাকে জ্ঞান নয় তার পাশে থাকা জরুরী ডুবে যাওয়া মানুষকে বাঁচানো হয় সাঁতার শেখানো হয় না`
+    },
+
+    {
+        title:"নামাজে আসক্ত",
+
+        text:
+`একবার নামাজে আসক্ত হয়ে দেখেন সব ঠিক হয়ে যাবে!!
+ইনশাল্লাহ`
+    },
+
+    {
+        title:"কঠিন সময়",
+
+        text:
+`কঠিন সময় যে জড়িয়ে ধরে, তার ঋণ শোধ করতে নেই..!`
+    },
+
+    {
+        title:"আমার ঘর",
+
+        text:
+`আমি ওই ঘরের পোলা যেই ঘরের মেয়েদের online platforme ছবি ছারার সাহস নাই..!`
+    },
+
+    {
+        title:"আমার রব",
+
+        text:
+`আমি বিশ্বাস করি...!
+আমার রব কখনো আমাকে নিরাশ করবেন না
+ভালো কিছুই দিয়ে দিবেন ইনশাআল্লাহ.`
+    },
+
+    {
+        title:"মা এতটাই দামী",
+
+        text:
+`মা এতটাই দামী যে~/
+
+আল্লাহ তায়ালা জান্নাত কেও মায়ের পায়ের নিচে রেখেছেন.!!`
+    },
+
+    {
+        title:"মা",
+
+        text:
+`[মা] তুমি দ্বীর্ঘ দিন বেঁচে থাকো দোয়া করি...`
+    },
+
+    {
+        title:"ভরসা",
+
+        text:
+`ভরসা আছে আমার আল্লাহর উপর ঠকবো না ইনশাআল্লাহ..!`
+    },
+
+    {
+        title:"রাগ ও খুশি",
+
+        text:
+`রাগের মাথায় সিদ্ধান্ত নিও না আর খুশির সময় ওয়াদা দিও না.!`
+    },
+
+    {
+        title:"ঋণ",
+
+        text:
+`টাকার ঋণ এক সময় পরিশোধ
+করা যায়, কিন্তু খারাপ সময় পাশে থাকা ব্যাক্তির ঋণ কখনো পরিশোধ করা যায় না..`
+    },
+
+    {
+        title:"আল্লাহর পরিকল্পনা",
+
+        text:
+`আমাদের পরিকল্পনা কেবল বালু কনা সমান আল্লাহ এর পরিকল্পনা সমুদ্রের সমান..!`
+    },
+
+    {
+        title:"প্রিয় মানুষকে পাওয়ার দোয়া",
+
+        text:
+`প্রিয় মানুষকে পাওয়ার দোয়া" আল্লাহুম্মা ইজমা' বাইনি ওয়া বাইনা (ব্যক্তির নাম) ফি খাইর".!`
+    }
+
+]
+    },
+
+
+{
+        id:"fan-enjoy",
+
+        name:"Fan and Enjoy",
+        icon:"🎉",
+
+        description:
+            "Fun, fandom, entertainment & good vibes",
+
+        captions:[
+{
+    title:"Brain vs Mouth",
+
+    text:
+`I don't know why? but my brain can speak English better than my mouth.! 🧠😂`
+},
+    {
+        title:"ঘুমের ওষুধ",
+
+        text:
+`রাতে ঘুম আসে না আসবে কি করে ঘুমানোর ওষুধ থাকে শ্বশুর বাড়িতে...! 😂🤣`
+    },
+
+    {
+        title:"বইয়ের পাতা",
+
+        text:
+`বইয়ের পাতা খুললেই চোখের পাতা বন্ধ হয়ে যায়..!! 😴😂`
+    },
+
+    {
+        title:"ধার দেওয়া",
+
+        text:
+`একদিন তুমিও আমাকে প্রচুর খুঁজবে বিশ্বাস না হলে ৫০০ টাকা ধার দিয়ে দেখো 💸😂`
+    },
+
+    {
+        title:"বইয়ের সাথে সম্পর্ক",
+
+        text:
+`বন্ধু: পড়াশোনা কেমন চলছে?
+আমি: বইয়ের সাথে সম্পর্কটা ভালোই, শুধু দেখা-সাক্ষাৎ কম..! 📚😂`
+    },
+
+    {
+        title:"রাতের ঔষুধ",
+
+        text:
+`রাতের ঔষুধ দিনে খেয়ে ফেলেছি, কারন ঔষুধ তো জানে না এখন দিন নাকি রাত...! 💊😂`
+    },
+
+    {
+        title:"ক্যামেরা",
+
+        text:
+`ছবিতে আমি যতটা সুন্দর, ক্যামেরা খুললেই বাস্তবতা ততটাই কঠিন..! 📸😂`
+    },
+
+    {
+        title:"ডাক্তার",
+
+        text:
+`ডাক্তার: ব্যাথা কোথায়..?
+
+আমি: টাকা তো পুরাই নিবেন, আপনি খুঁজে বের করুন..! 🩺😂`
+    },
+
+    {
+        title:"ছোট ভাই-বোন",
+
+        text:
+`আপনি যতই মেধাবী হোন না কেন, ছোট ভাই/বোনকে পড়ানো আপনার পক্ষে অসম্ভব-! 📚😂`
+    },
+
+    {
+        title:"Story গান",
+
+        text:
+`লাইফে ডিসিশন গুলো ভুল নিলেও "Story তে গান গুলো অনেক ভেবে-চিন্তে দেই..! 🎶😂`
+    },
+
+    {
+        title:"ঘুম থেকে ওঠা",
+
+        text:
+`ঘুম থেকে যারা দেরিতে উঠে তারাইতো আসল মানুষ" সকাল সকাল তো মুরগি উঠে--|| 🐔😂`
+    },
+
+    {
+        title:"দেশের অর্থনীতি",
+
+        text:
+`মা: এতক্ষণ ফোনে কী করিস?
+আমি: দেশের অর্থনীতি নিয়ে গবেষণা করি মা..! 📱😂`
+    },
+
+    {
+        title:"টাকার অহংকার",
+
+        text:
+`টাকা হাতে আসতেই আমি সাথে সাথে খরচ করে ফেলি! যাতে আমার মধ্যে "কখনও টাকার অহংকার না আসে..!! 💸😂`
+    },
+
+    {
+        title:"রং বদলানো",
+
+        text:
+`জানি না মানুষ কিভাবে রং বদলায়, আমি তো আগে কালো ছিলাম এখনো কালোই আছি..! 😎😂`
+    },
+
+    {
+        title:"বৃষ্টিতে ভেজা",
+
+        text:
+`বৃষ্টিতে ভিজলে নায়ক নায়িকার প্রেম হয়, আর আমি ভিজলে 102 ডিগ্রি জ্বর হয়.! 🌧️😂`
+    },
+
+    {
+        title:"ঝগড়া",
+
+        text:
+`ঝগড়ার মাঝখানে বুঝতে পারলাম দোষটা আমারই কিন্তু থামলে চলবে না আমাকে জিততে হবেই!! 😤😂`
+    },
+
+    {
+        title:"চুল",
+
+        text:
+`টেনশনে যদি চুল পড়ে যায় তাহলে খুশিতে চুল গজায় না কেন! 😂🤣`
+    },
+
+    {
+        title:"প্রতিবেশি",
+
+        text:
+`বাড়ির আশে পাশের সবাই কিন্তু প্রতিবেশি হয় না, কিছু হয় C'C ক্যামেরা, আর কিছু হয় CID.! 📹😂`
+    },
+
+    {
+        title:"CC TV",
+
+        text:
+`সবাই দোকানে গিয়ে জিনিস পত্র দেখে আর আমি দেখি CC TV তে আমাকে কেমন দেখা যায়.! 📹😂`
+    },
+
+    {
+        title:"ঘুমের প্ল্যান",
+
+        text:
+`প্রতিদিন তাড়াতাড়ি ঘুমিয়ে যাওয়ার প্ল্যান করি, প্ল্যান ঘুমিয়ে যায়, আমি জেগে থাকি..!! 😴😂`
+    },
+
+    {
+        title:"ফ্যান",
+
+        text:
+`কী পরিমাণ জাওরা হইলে ফ্যানের নিচে শুয়ে চিন্তা করি, যদি ফ্যান"টা ভেঙ্গে পরে যায় আমার উপরে:) 🌀😂`
+    },
+
+    {
+        title:"বিদ্যুৎ",
+
+        text:
+`রাতে বিদ্যুৎ নিয়ে ছিনিমিনি খেলবেন না, রাতে হাত দিয়ে বাতাস করা বউ এখনও শশুর বাড়িতেই আছে: 😅😂`
+    },
+
+    {
+        title:"মোবাইল",
+
+        text:
+`পাপে ছাড়েনা বাপেরে আর মোবাইল ছাড়ে না আমারে, 📱😂`
+    },
+
+    {
+        title:"ফোনের চার্জ",
+
+        text:
+`চার্জ ১% থাকলেও ফোন ছাড়ার কোনো ইচ্ছা থাকে না..! 😭😂`
+    },
+
+    {
+        title:"ঘুমের ফোন",
+
+        text:
+`ঘুমানোর আগে ফোনটা পাশে রাখি, তারপর ফোনই আমাকে ঘুমাতে দেয় না..! 📱😂`
+    },
+
+    {
+        title:"কাল থেকে পড়বো",
+
+        text:
+`কাল থেকে পড়বো—এই “কাল”টা আজও আসলো না..! 📚😂`
+    }
+
+]
+    },
+  
+    {
+        id:"english-thought",
+
+        name:"English Thought",
+        icon:"💭",
+
+        description:
+            "English thoughts, quotes & feelings",
+
+        captions:[
+
+            {
+        title:"Never Forget",
+
+        text:
+`Never forget who helped in your hardest time.`
+    },
+
+    {
+        title:"A Scam",
+
+        text:
+`-study for 20 years
+-Work for 40 years.
+-Free for 5-10 years.
+-Then you die.
+This is a scam, wake up bro`
+    },
+
+    {
+        title:"Hungry for Success",
+
+        text:
+`Be hungry for success, not for attention.`
+    },
+
+    {
+        title:"If You Start Today",
+
+        text:
+`If you start today...
+In 2 weeks,
+you'll feel stronger.
+In 1 month,
+you'll notice changes.
+In 2 months,
+your family and friends will notice.
+In 3-4 months,
+everyone will notice.
+In 5-6 months,
+everyone will ask, 'How?'`
+    }
+
+        ]
+    }
+
+
+    
+
+];
+
+
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let selectedCategory = null;
+let selectedCaption = null;
+
+let captionPageState = "categories";
+
+let categoryScrollPositions = {};
+
+let categoriesScrollPosition = 0;
+
+
+/* =========================
+   SCROLL RESTORATION
+========================= */
+
+if ("scrollRestoration" in history) {
+
+    history.scrollRestoration = "manual";
+
+}
+
+
+/* =====================================================
+   INITIAL HISTORY
+===================================================== */
+
+history.replaceState(
+    {
+        page:"caption-home",
+        scrollY:0
+    },
+    "",
+    window.location.href
+);
+
+
+/* =====================================================
+   SHOW CATEGORIES
+===================================================== */
+
+function showCategories(restoreScroll = false){
+
+    const categoryPage =
+        document.getElementById(
+            "categoryPage"
+        );
+
+    const captionListPage =
+        document.getElementById(
+            "captionListPage"
+        );
+
+    const captionViewPage =
+        document.getElementById(
+            "captionViewPage"
+        );
+
+
+    categoryPage.style.display = "block";
+
+    captionListPage.style.display = "none";
+
+    captionViewPage.style.display = "none";
+
+
+    const grid =
+        document.getElementById(
+            "categoryGrid"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    captionCategories.forEach(
+        category => {
+
+            const card =
+                document.createElement(
+                    "button"
+                );
+
+
+            card.className =
+                "category-card";
+
+
+            card.innerHTML = `
+
+                <div class="category-icon">
+                    ${category.icon}
+                </div>
+
+                <h2>
+                    ${category.name}
+                </h2>
+
+                <p>
+                    ${category.description}
+                </p>
+
+                <div class="category-count">
+                    ${category.captions.length}
+                    Captions →
+                </div>
+
+            `;
+
+
+            card.onclick = () => {
+
+                openCategory(
+                    category.id
+                );
+
+            };
+
+
+            grid.appendChild(card);
+
+        }
+    );
+
+
+    if(restoreScroll){
+
+        requestAnimationFrame(() => {
+
+            window.scrollTo({
+                top:
+                    categoriesScrollPosition,
+                left:0,
+                behavior:"auto"
+            });
+
+        });
+
+    }
+
+}
+
+
+/* =====================================================
+   OPEN CATEGORY
+===================================================== */
+
+function openCategory(id){
+
+    selectedCategory =
+        captionCategories.find(
+            category =>
+                category.id === id
+        );
+
+
+    if(!selectedCategory) return;
+
+
+    categoriesScrollPosition =
+        window.scrollY;
+
+
+    history.replaceState(
+        {
+            page:"caption-home",
+            scrollY:
+                categoriesScrollPosition
+        },
+        "",
+        window.location.href
+    );
+
+
+    captionPageState = "list";
+
+
+    const categoryPage =
+        document.getElementById(
+            "categoryPage"
+        );
+
+    const captionListPage =
+        document.getElementById(
+            "captionListPage"
+        );
+
+    const captionViewPage =
+        document.getElementById(
+            "captionViewPage"
+        );
+
+
+    categoryPage.style.display = "none";
+
+    captionViewPage.style.display = "none";
+
+    captionListPage.style.display = "block";
+
+
+    document
+        .getElementById(
+            "categoryIcon"
+        )
+        .textContent =
+            selectedCategory.icon;
+
+
+    document
+        .getElementById(
+            "categoryTitle"
+        )
+        .textContent =
+            selectedCategory.name;
+
+
+    renderCaptions();
+
+
+    history.pushState(
+        {
+            page:"caption-category",
+            category:id,
+            scrollY:0
+        },
+        "",
+        "#caption=" + id
+    );
+
+
+    requestAnimationFrame(() => {
+
+        window.scrollTo({
+            top:0,
+            left:0,
+            behavior:"auto"
+        });
+
+
+        captionListPage.classList.remove(
+            "page-enter"
+        );
+
+
+        void captionListPage.offsetWidth;
+
+
+        captionListPage.classList.add(
+            "page-enter"
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   RENDER CAPTIONS
+===================================================== */
+
+function renderCaptions(){
+
+    const list =
+        document.getElementById(
+            "captionList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    if(
+        !selectedCategory ||
+        selectedCategory.captions.length === 0
+    ){
+
+        list.innerHTML = `
+
+            <div class="empty-caption">
+
+                ✍️
+
+                <p>
+                    No captions available
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    selectedCategory.captions.forEach(
+        (caption,index) => {
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+
+            card.className =
+                "caption-card";
+
+
+            const captionNumber =
+                index + 1;
+
+
+            card.innerHTML = `
+
+                <div class="caption-card-top">
+
+                    <div class="caption-card-title">
+                        ${caption.title}
+                    </div>
+
+                    <div class="caption-date">
+                        Caption No. ${captionNumber}
+                    </div>
+
+                </div>
+
+
+                <div class="caption-preview">
+                    ${caption.text}
+                </div>
+
+
+                <div class="read-more">
+                    Read Caption →
+                </div>
+
+            `;
+
+
+            card.onclick = () => {
+
+                openCaption(index);
+
+            };
+
+
+            list.appendChild(card);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   OPEN FULL CAPTION
+===================================================== */
+
+function openCaption(index){
+
+    selectedCaption =
+        selectedCategory.captions[index];
+
+
+    if(!selectedCaption) return;
+
+
+    categoryScrollPositions[
+        selectedCategory.id
+    ] = window.scrollY;
+
+
+    const savedScroll =
+        window.scrollY;
+
+
+    captionPageState = "view";
+
+
+    const categoryPage =
+        document.getElementById(
+            "categoryPage"
+        );
+
+    const captionListPage =
+        document.getElementById(
+            "captionListPage"
+        );
+
+    const captionViewPage =
+        document.getElementById(
+            "captionViewPage"
+        );
+
+    const view =
+        document.getElementById(
+            "captionView"
+        );
+
+
+    categoryPage.style.display = "none";
+
+    captionListPage.style.display = "none";
+
+    captionViewPage.style.display = "block";
+
+
+    const captionNumber =
+        index + 1;
+
+
+    view.innerHTML = `
+
+        <div class="caption-view-title">
+            ${selectedCaption.title}
+        </div>
+
+
+        <div class="caption-view-date">
+            Caption No. ${captionNumber}
+        </div>
+
+
+        <div
+            id="typingCaption"
+            class="caption-view-text">
+        </div>
+
+
+        <button
+            class="copy-caption-btn"
+            onclick="copyCaption(this)">
+
+            Copy
+
+        </button>
+
+    `;
+
+
+    view.classList.remove(
+        "page-enter"
+    );
+
+
+    void view.offsetWidth;
+
+
+    view.classList.add(
+        "page-enter"
+    );
+
+
+    const typingElement =
+        document.getElementById(
+            "typingCaption"
+        );
+
+
+    /*
+       Height আগে calculate করা হচ্ছে।
+       এতে typing শুরু হওয়ার সময়
+       layout jump হবে না।
+    */
+
+    typingElement.textContent =
+        selectedCaption.text;
+
+
+    const finalHeight =
+        typingElement.scrollHeight;
+
+
+    typingElement.style.height =
+        finalHeight + "px";
+
+
+    typingElement.textContent = "";
+
+
+    requestAnimationFrame(() => {
+
+        typeCaption(
+            selectedCaption.text
+        );
+
+    });
+
+
+    history.pushState(
+        {
+            page:"caption-view",
+            category:
+                selectedCategory.id,
+            caption:index,
+            scrollY:savedScroll
+        },
+        "",
+        "#caption=" +
+        selectedCategory.id +
+        "&read=" +
+        index
+    );
+
+
+    requestAnimationFrame(() => {
+
+        window.scrollTo({
+            top:0,
+            left:0,
+            behavior:"auto"
+        });
+
+    });
+
+}
+
+
+/* =====================================================
+   TYPING SYSTEM
+===================================================== */
+
+function typeCaption(text){
+
+    const typingElement =
+        document.getElementById(
+            "typingCaption"
+        );
+
+
+    if(!typingElement) return;
+
+
+    typingElement.textContent = "";
+
+
+    let index = 0;
+
+    const typingSpeed = 25;
+
+
+    function type(){
+
+        if(index < text.length){
+
+            typingElement.textContent +=
+                text.charAt(index);
+
+            index++;
+
+
+            setTimeout(
+                type,
+                typingSpeed
+            );
+
+        }
+
+    }
+
+
+    type();
+
+}
+
+
+/* =====================================================
+   COPY CAPTION
+===================================================== */
+
+function copyCaption(button){
+
+    if(!selectedCaption) return;
+
+
+    const text =
+        selectedCaption.text;
+
+
+    navigator.clipboard
+        .writeText(text)
+        .then(function(){
+
+            button.textContent =
+                "Copied!";
+
+
+            button.classList.add(
+                "copied"
+            );
+
+
+            setTimeout(function(){
+
+                button.textContent =
+                    "Copy";
+
+
+                button.classList.remove(
+                    "copied"
+                );
+
+            },1200);
+
+        })
+        .catch(function(){
+
+            const textarea =
+                document.createElement(
+                    "textarea"
+                );
+
+
+            textarea.value = text;
+
+
+            document.body.appendChild(
+                textarea
+            );
+
+
+            textarea.select();
+
+
+            document.execCommand(
+                "copy"
+            );
+
+
+            textarea.remove();
+
+
+            button.textContent =
+                "Copied!";
+
+
+            button.classList.add(
+                "copied"
+            );
+
+
+            setTimeout(function(){
+
+                button.textContent =
+                    "Copy";
+
+
+                button.classList.remove(
+                    "copied"
+                );
+
+            },1200);
+
+        });
+
+}
+
+
+/* =====================================================
+   BACK TO CATEGORIES
+===================================================== */
+
+function backToCategories(){
+
+    if(
+        captionPageState === "list"
+    ){
+
+        history.back();
+
+    }
+
+}
+
+
+/* =====================================================
+   BACK TO CAPTION LIST
+===================================================== */
+
+function backToCaptionList(){
+
+    if(
+        captionPageState === "view"
+    ){
+
+        history.back();
+
+    }
+
+}
+
+
+/* =====================================================
+   BACK TO HOME
+===================================================== */
+
+function backToHome(){
+
+    history.back();
+
+}
+
+
+/* =====================================================
+   PHONE / BROWSER BACK
+===================================================== */
+
+window.addEventListener(
+    "popstate",
+    function(event){
+
+        const state =
+            event.state;
+
+
+        /* ==========================================
+           FULL CAPTION → CAPTION LIST
+        ========================================== */
+
+        if(
+            state &&
+            state.page === "caption-category"
+        ){
+
+            selectedCategory =
+                captionCategories.find(
+                    category =>
+                        category.id ===
+                        state.category
+                );
+
+
+            if(!selectedCategory){
+
+                showCategories(true);
+
+                return;
+
+            }
+
+
+            selectedCaption = null;
+
+
+            const categoryPage =
+                document.getElementById(
+                    "categoryPage"
+                );
+
+            const captionListPage =
+                document.getElementById(
+                    "captionListPage"
+                );
+
+            const captionViewPage =
+                document.getElementById(
+                    "captionViewPage"
+                );
+
+
+            categoryPage.style.display =
+                "none";
+
+
+            captionViewPage.style.display =
+                "none";
+
+
+            captionListPage.style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "categoryIcon"
+                )
+                .textContent =
+                    selectedCategory.icon;
+
+
+            document
+                .getElementById(
+                    "categoryTitle"
+                )
+                .textContent =
+                    selectedCategory.name;
+
+
+            renderCaptions();
+
+
+            captionPageState =
+                "list";
+
+
+            const restorePosition =
+                categoryScrollPositions[
+                    selectedCategory.id
+                ];
+
+
+            requestAnimationFrame(() => {
+
+                window.scrollTo({
+
+                    top:
+                        typeof restorePosition ===
+                        "number"
+                            ? restorePosition
+                            : 0,
+
+                    left:0,
+
+                    behavior:"auto"
+
+                });
+
+
+                captionListPage.classList.remove(
+                    "page-enter"
+                );
+
+
+                void captionListPage.offsetWidth;
+
+
+                captionListPage.classList.add(
+                    "page-enter"
+                );
+
+            });
+
+
+            return;
+
+        }
+
+
+        /* ==========================================
+           CATEGORY → CATEGORY HOME
+        ========================================== */
+
+        if(
+            state &&
+            state.page === "caption-home"
+        ){
+
+            selectedCategory = null;
+
+            selectedCaption = null;
+
+
+            captionPageState =
+                "categories";
+
+
+            if(
+                typeof state.scrollY ===
+                "number"
+            ){
+
+                categoriesScrollPosition =
+                    state.scrollY;
+
+            }
+
+
+            showCategories(true);
+
+
+            return;
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   START
+===================================================== */
+
+showCategories();
+
+
+window.scrollTo({
+
+    top:0,
+
+    left:0,
+
+    behavior:"auto"
+
+});
+</script>
+</body>
+</html>

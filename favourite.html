@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Favorite Things</title>
+
+  <style>
+/* =====================================================
+FUTURE UPDATE — SOFT LOVE FOOTER
+===================================================== */
+
+.future-update{
+margin:24px 4px 8px;
+padding:13px 16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+
+text-align:center;
+
+border-radius:16px;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(255,225,236,.72),
+        rgba(245,235,255,.68),
+        rgba(231,241,255,.65)
+    );
+
+border:1px solid
+    rgba(244,114,182,.18);
+
+box-shadow:
+    0 6px 18px
+    rgba(168,85,247,.07);
+
+color:#9d5b86;
+
+font-size:11px;
+font-weight:600;
+letter-spacing:.15px;
+
+}
+
+.future-heart{
+font-size:15px;
+color:#ec6fae;
+line-height:1;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:auto;
+}
+
+body{
+    min-height:100vh;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color:#31243a;
+
+    background:
+        radial-gradient(
+            circle at 8% 6%,
+            rgba(244,114,182,.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 92% 15%,
+            rgba(139,92,246,.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(96,165,250,.14),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #fff3f8 0%,
+            #f7f1ff 50%,
+            #eef7ff 100%
+        );
+}
+
+button{
+    font:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+
+/* =====================================================
+   MAIN PAGE
+===================================================== */
+
+.page{
+    width:100%;
+    max-width:620px;
+
+    margin:auto;
+
+    min-height:100vh;
+
+    padding:16px 15px 55px;
+
+    animation:
+        pageIn .22s ease-out;
+}
+
+@keyframes pageIn{
+
+    from{
+        opacity:0;
+        transform:translateY(4px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-btn,
+.detail-back{
+
+    display:flex;
+    align-items:center;
+
+    gap:5px;
+
+    border:none;
+
+    background:
+        rgba(255,255,255,.50);
+
+    color:#db2777;
+
+    padding:6px 9px;
+
+    border-radius:11px;
+
+    transition:
+        transform .14s ease,
+        opacity .14s ease;
+}
+
+.back-btn:active,
+.detail-back:active{
+
+    transform:scale(.95);
+    opacity:.7;
+}
+
+.back-btn span{
+
+    font-size:29px;
+    line-height:20px;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header{
+
+    text-align:center;
+
+    padding:17px 0 24px;
+}
+
+.header-icon{
+
+    width:58px;
+    height:58px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fbcfe8,
+            #ddd6fe,
+            #bfdbfe
+        );
+
+    border:1px solid
+        rgba(255,255,255,.88);
+
+    font-size:27px;
+
+    box-shadow:
+        0 6px 16px
+        rgba(219,39,119,.10);
+}
+
+.header h1{
+
+    margin-top:11px;
+
+    font-size:26px;
+    font-weight:800;
+
+    letter-spacing:-.4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #db2777,
+            #9333ea,
+            #4f46e5
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.header p{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:#806f82;
+}
+
+
+/* =====================================================
+   FAVORITE GRID
+===================================================== */
+
+.favorite-list{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:11px;
+}
+
+
+/* =====================================================
+   FAVORITE CARD
+===================================================== */
+
+.favorite-card{
+
+    width:100%;
+    min-height:180px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:14px 9px;
+
+    border:1px solid
+        rgba(255,255,255,.82);
+
+    border-radius:20px;
+
+    color:#31243a;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 5px 17px
+        rgba(139,92,246,.085);
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+
+    animation:
+        cardIn .22s ease-out both;
+}
+
+@keyframes cardIn{
+
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.favorite-card:active{
+
+    transform:scale(.975);
+
+    box-shadow:
+        0 3px 10px
+        rgba(139,92,246,.10);
+}
+
+
+/* =====================================================
+   CARD LIGHT
+===================================================== */
+
+.favorite-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:105px;
+    height:105px;
+
+    top:-65px;
+    right:-48px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.24);
+
+    pointer-events:none;
+}
+
+.favorite-card::after{
+
+    content:"♡";
+
+    position:absolute;
+
+    right:8px;
+    bottom:3px;
+
+    font-size:23px;
+
+    color:#db2777;
+
+    opacity:.10;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   CARD COLORS
+===================================================== */
+
+.card-games{
+
+    background:
+        linear-gradient(
+            145deg,
+            #f8e8ff,
+            #eadcff,
+            #f3e9ff
+        );
+}
+
+.card-youtube{
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff0f3,
+            #ffe0e7,
+            #fce7f3
+        );
+}
+
+.card-music{
+
+    background:
+        linear-gradient(
+            145deg,
+            #f1ebff,
+            #e5ddff,
+            #f0eaff
+        );
+}
+
+.card-videos{
+
+    background:
+        linear-gradient(
+            145deg,
+            #e8faf5,
+            #d8f4e9,
+            #e7f8ff
+        );
+}
+
+.card-cars{
+
+    background:
+        linear-gradient(
+            145deg,
+            #eef2f7,
+            #e1e7ef,
+            #edf1f7
+        );
+}
+
+.card-devices{
+
+    background:
+        linear-gradient(
+            145deg,
+            #e7f8ff,
+            #d9effb,
+            #e8edff
+        );
+}
+
+.card-movies{
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff8e3,
+            #ffecd4,
+            #fff1df
+        );
+}
+
+.card-series{
+
+    background:
+        linear-gradient(
+            145deg,
+            #fceeff,
+            #f0def9,
+            #f8eaff
+        );
+}
+
+
+/* =====================================================
+   PROFILE — NOTICEABLE SOFT SHADOW
+===================================================== */
+
+.profile-pic{
+
+    width:88px;
+    height:88px;
+
+    flex-shrink:0;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    background:#fce7f3;
+
+    border:3px solid
+        rgba(255,255,255,.94);
+
+    box-shadow:
+
+        0 0 0 3px
+        rgba(236,72,153,.10),
+
+        0 7px 20px
+        rgba(139,92,246,.22),
+
+        0 4px 10px
+        rgba(219,39,119,.13);
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+.profile-pic img{
+
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+}
+
+
+/* =====================================================
+   NAME
+===================================================== */
+
+.favorite-name{
+
+    margin-top:11px;
+
+    font-size:16px;
+
+    font-weight:800;
+
+    color:#3b2944;
+
+    line-height:1.2;
+
+    max-width:100%;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+}
+
+
+/* =====================================================
+   CATEGORY
+===================================================== */
+
+.favorite-category{
+
+    margin-top:5px;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.45);
+
+    border:1px solid
+        rgba(236,72,153,.08);
+
+    color:#9d174d;
+
+    font-size:9px;
+
+    font-weight:750;
+
+    text-transform:uppercase;
+
+    letter-spacing:.45px;
+}
+
+
+/* =====================================================
+   NON CLICKABLE
+===================================================== */
+
+.no-click{
+
+    cursor:default;
+}
+
+.no-click:active{
+
+    transform:none;
+}
+
+
+/* =====================================================
+   DETAIL PAGE
+===================================================== */
+
+.detail{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9000;
+
+    display:none;
+
+    overflow-y:auto;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(244,114,182,.19),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 90% 25%,
+            rgba(167,139,250,.18),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #fff3f8,
+            #f7f1ff 50%,
+            #eef7ff
+        );
+}
+
+.detail.show{
+
+    display:block;
+
+    animation:
+        detailIn .22s ease-out;
+}
+
+@keyframes detailIn{
+
+    from{
+        opacity:0;
+        transform:translateX(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+
+/* =====================================================
+   DETAIL PAGE
+===================================================== */
+
+.detail-page{
+
+    width:100%;
+    max-width:620px;
+
+    min-height:100vh;
+
+    margin:auto;
+
+    padding:16px 15px 55px;
+}
+
+
+/* =====================================================
+   DETAIL HEADER
+===================================================== */
+
+.detail-header{
+
+    text-align:center;
+
+    padding:17px 0 22px;
+}
+
+.detail-profile{
+
+    width:104px;
+    height:104px;
+
+    margin:auto;
+
+    border-radius:29px;
+
+    overflow:hidden;
+
+    background:#fce7f3;
+
+    border:3px solid
+        rgba(255,255,255,.94);
+
+    /* NOTICEABLE PROFILE SHADOW */
+
+    box-shadow:
+
+        0 0 0 3px
+        rgba(236,72,153,.10),
+
+        0 9px 24px
+        rgba(139,92,246,.22),
+
+        0 5px 12px
+        rgba(219,39,119,.13);
+}
+
+.detail-profile img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.detail-header h1{
+
+    margin-top:13px;
+
+    font-size:26px;
+
+    font-weight:800;
+
+    background:
+        linear-gradient(
+            90deg,
+            #db2777,
+            #9333ea,
+            #4f46e5
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.detail-header p{
+
+    margin-top:5px;
+
+    color:#806f82;
+
+    font-size:11px;
+}
+
+
+/* =====================================================
+   SECRET OVERLAY
+===================================================== */
+
+.secret-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:20000;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(88,28,135,.22);
+
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+}
+
+.secret-overlay.show{
+
+    display:flex;
+
+    animation:
+        overlayIn .18s ease-out;
+}
+
+@keyframes overlayIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+
+/* =====================================================
+   POPUP
+===================================================== */
+
+.secret-box{
+
+    width:100%;
+    max-width:345px;
+
+    padding:20px 19px 18px;
+
+    border-radius:21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #fff1f7,
+            #f3eaff,
+            #eaf5ff
+        );
+
+    border:1px solid
+        rgba(255,255,255,.92);
+
+    text-align:center;
+
+    box-shadow:
+        0 18px 45px
+        rgba(124,58,237,.18);
+
+    animation:
+        popupIn .18s ease-out;
+}
+
+@keyframes popupIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            scale(.98)
+            translateY(3px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+/* =====================================================
+   POPUP THEMES
+===================================================== */
+
+.secret-youtube .secret-box{
+    border-top:3px solid #ec4899;
+}
+
+.secret-music .secret-box{
+    border-top:3px solid #8b5cf6;
+}
+
+.secret-video .secret-box{
+    border-top:3px solid #14b8a6;
+}
+
+.secret-movie .secret-box{
+    border-top:3px solid #f59e0b;
+}
+
+.secret-car .secret-box{
+    border-top:3px solid #64748b;
+}
+
+.secret-device .secret-box{
+    border-top:3px solid #38bdf8;
+}
+
+
+/* =====================================================
+   POPUP CONTENT
+===================================================== */
+
+.secret-icon{
+
+    width:55px;
+    height:55px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbcfe8,
+            #ddd6fe,
+            #bfdbfe
+        );
+
+    font-size:26px;
+
+    box-shadow:
+        0 6px 14px
+        rgba(139,92,246,.10);
+}
+
+.secret-box h2{
+
+    margin-top:11px;
+
+    font-size:18px;
+
+    color:#3b2944;
+}
+
+.secret-box p{
+
+    margin-top:8px;
+
+    color:#806f82;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.secret-close{
+
+    width:100%;
+
+    margin-top:16px;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #db2777,
+            #9333ea,
+            #6366f1
+        );
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    box-shadow:
+        0 6px 16px
+        rgba(219,39,119,.16);
+
+    transition:
+        transform .14s ease,
+        opacity .14s ease;
+}
+
+.secret-close:active{
+
+    transform:scale(.97);
+
+    opacity:.88;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+@media(hover:hover){
+
+    .favorite-card:hover{
+
+        transform:translateY(-2px);
+
+        box-shadow:
+            0 8px 21px
+            rgba(139,92,246,.11);
+    }
+
+    .profile-pic:hover{
+
+        transform:translateY(-2px);
+
+        box-shadow:
+
+            0 0 0 3px
+            rgba(236,72,153,.12),
+
+            0 10px 24px
+            rgba(139,92,246,.25),
+
+            0 5px 12px
+            rgba(219,39,119,.15);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:480px){
+
+    .page{
+
+        padding:
+            15px 12px 48px;
+    }
+
+    .favorite-list{
+
+        gap:9px;
+    }
+
+    .favorite-card{
+
+        min-height:172px;
+
+        padding:13px 7px;
+
+        border-radius:19px;
+    }
+
+    .profile-pic{
+
+        width:80px;
+        height:80px;
+
+        border-radius:23px;
+    }
+
+    .favorite-name{
+
+        font-size:15px;
+    }
+}
+
+
+/* =====================================================
+   SMALL PHONE
+===================================================== */
+
+@media(max-width:350px){
+
+    .favorite-card{
+
+        min-height:162px;
+    }
+
+    .profile-pic{
+
+        width:73px;
+        height:73px;
+    }
+
+    .favorite-name{
+
+        font-size:14px;
+    }
+}
+
+
+/* =====================================================
+   REDUCE MOTION
+===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+        transition:none !important;
+    }
+}
+
+</style>
+  
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="page">
+
+
+    <button
+        class="back-btn"
+        onclick="goBack()">
+
+        <span>‹</span>
+
+        Back
+
+    </button>
+
+
+    <header class="header">
+
+        <div class="header-icon">
+            ❤️
+        </div>
+
+        <h1 id="pageTitle">
+            Favorite Things
+        </h1>
+
+        <p id="pageSubtitle">
+            Things I love & enjoy
+        </p>
+
+    </header>
+
+
+    <section
+        id="favoriteList"
+        class="favorite-list">
+    </section>
+<div id="homeFutureUpdate" class="future-update">
+    <span class="future-heart">♡</span>
+    <span>More items will be added after future updates.</span>
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     SECRET POPUP
+===================================================== -->
+
+<div
+    id="secretOverlay"
+    class="secret-overlay">
+
+    <div
+        id="secretBox"
+        class="secret-box">
+
+        <div
+            id="secretIcon"
+            class="secret-icon">
+            🔒
+        </div>
+
+        <h2 id="secretTitle">
+            Secret
+        </h2>
+
+        <p id="secretText">
+            This section is secret.
+        </p>
+
+        <button
+            class="secret-close"
+            onclick="closeSecret()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+const PROFILE =
+"images/default-profile.jpg";
+
+
+/* =====================================================
+   PAGE STATE
+===================================================== */
+
+let currentPage = "home";
+
+let popupOpen = false;
+
+
+/*
+   IMPORTANT
+
+   There is NO historyStack.
+
+   Browser history itself is the
+   only navigation system.
+*/
+
+
+/* =====================================================
+   HOME DATA
+===================================================== */
+
+const homeData = [
+
+    {
+        id:"games",
+        name:"Games",
+        category:"Games",
+        profile:"https://i.ibb.co.com/jkH4Vq4R/IMG-20260824-223155-179.jpg",
+        type:"category",
+        theme:"card-videos"
+    },
+
+    {
+        id:"youtube",
+        name:"Favorite YouTuber",
+        category:"YouTube",
+        profile:"https://i.ibb.co.com/nM86wp9R/Picsart-26-08-26-11-16-03-111.jpg",
+        type:"secret",
+        theme:"card-youtube"
+    },
+{
+        id:"movies",
+        name:"Movies",
+        category:"Movies",
+        profile:"https://i.ibb.co.com/21BQ9Nh7/Picsart-26-08-26-11-22-43-021.png",
+        type:"secret",
+        theme:"card-movies"
+    },
+
+    {
+        id:"series",
+        name:"Series",
+        category:"Series",
+        profile:"https://i.ibb.co.com/8nWTDBXt/AI-Generated-Image-2026-08-26.jpg",
+        type:"category",
+        theme:"card-series"
+    },
+    {
+        id:"music",
+        name:"Music",
+        category:"Music",
+        profile:"https://i.ibb.co.com/LDfQp3Bq/Picsart-26-08-26-11-18-42-898.jpg",
+        type:"secret",
+        theme:"card-music"
+    },
+
+    {
+        id:"videos",
+        name:"Videos",
+        category:"Videos",
+        profile:"https://i.ibb.co.com/bgYTZMXV/Picsart-26-08-26-11-20-33-420.png",
+        type:"secret",
+        theme:"card-videos"
+    },
+
+    {
+        id:"cars",
+        name:"Cars & Bikes",
+        category:"Secret",
+        profile:"https://i.ibb.co.com/MkwMqqX9/Picsart-26-08-26-11-28-18-234.jpg",
+        type:"secret",
+        theme:"card-videos"
+    },
+
+    {
+        id:"devices",
+        name:"Devices & Gadgets",
+        category:"Secret",
+        profile:"https://i.ibb.co.com/LDXJdGMC/Picsart-26-08-26-11-37-10-211.png",
+        type:"secret",
+        theme:"card-devices"
+    }
+
+    
+
+];
+
+
+/* =====================================================
+   GAME CATEGORIES
+===================================================== */
+
+const gameCategories = [
+
+    {
+        id:"online-games",
+        name:"Online Games",
+        category:"Games",
+        profile:"https://i.ibb.co.com/Nn1Vft4y/IMG-20260824-223900-819.png",
+        type:"category",
+        theme:"card-videos"
+    },
+
+    {
+        id:"offline-games",
+        name:"Offline Games",
+        category:"Games",
+        profile:"https://i.ibb.co.com/tjWn2qM/395cd06eecbd7dacd266832798a2800a.png",
+        type:"category",
+        theme:"card-videos"
+    }
+
+];
+
+
+/* =====================================================
+   ONLINE GAMES
+===================================================== */
+
+const onlineGames = [
+
+    {
+        id:"free-fire",
+        name:"Free Fire ⭐",
+        category:"Online Game",
+        profile:"https://i.ibb.co.com/gFDv02t3/Picsart-26-08-24-22-45-06-599.jpg",
+        type:"none",
+        theme:"card-videos"
+    },
+
+    {
+        id:"e-football",
+        name:"E-Football",
+        category:"Online Game",
+        profile:"https://i.ibb.co.com/Kp10LJ1X/Picsart-26-08-24-22-47-35-740.png",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"dls",
+        name:"DLS",
+        category:"Online Game",
+        profile:"https://i.ibb.co.com/hjGMcGX/Picsart-26-08-24-22-50-51-583.png",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"real-cricket",
+        name:"Real Cricket",
+        category:"Online Game",
+        profile:"https://i.ibb.co.com/PqcQP1V/6585cc26ec9ff-com-nautilus-realcricket.png",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"chess",
+        name:"Chess",
+        category:"Online Game",
+        profile:"https://i.ibb.co.com/NhXMQdN/pngtree-golden-king-chess-board-image-16402937.jpg",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"uno",
+        name:"UNO",
+        category:"Online Game",
+        profile:"https://i.ibb.co.com/v6Gp4ZF0/uno-pc-jeu-ubisoft-connect-cover.jpg",
+        type:"none",
+        theme:"card-games"
+    },
+{
+        id:"also-games",
+        name:"Also Others",
+        category:"More Games",
+        profile:"https://i.ibb.co.com/5hVZDcjH/Picsart-26-08-26-11-46-11-303.jpg",
+        type:"none",
+        theme:"card-games"
+    }
+];
+
+
+/* =====================================================
+   OFFLINE GAMES
+===================================================== */
+
+const offlineGames = [
+
+    {
+        id:"cricket",
+        name:"Cricket",
+        category:"Offline Game",
+        profile:"https://i.ibb.co.com/pBbqk8tj/Cricket-Mascot-Logo.jpg",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"football",
+        name:"Football",
+        category:"Offline Game",
+        profile:"https://i.ibb.co.com/KcCbm91f/football-player-in-action-logo-design-template-vector.jpg",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"racket",
+        name:"Racket",
+        category:"Offline Game",
+        profile:"https://i.ibb.co.com/Xx0BPTMM/badminton-logo-design-with-a-man-playing-a-racket-free-vector.jpg",
+        type:"none",
+        theme:"card-games"
+    },
+
+    {
+        id:"also-games",
+        name:"Also Others",
+        category:"More Games",
+        profile:"https://i.ibb.co.com/4c27jVF/Picsart-26-08-26-11-53-26-223.jpg",
+        type:"none",
+        theme:"card-games"
+    }
+
+];
+
+
+/* =====================================================
+   SERIES
+===================================================== */
+
+const seriesData = [
+
+    {
+        id:"squid-game",
+        name:"Squid Game",
+        category:"Series",
+        profile:"https://i.ibb.co.com/1G31175b/Picsart-26-08-24-23-12-33-544.jpg",
+        type:"none",
+        theme:"card-series"
+    },
+
+    {
+        id:"money-heist",
+        name:"Money Heist",
+        category:"Series",
+        profile:"https://i.ibb.co.com/ccWZ62Xj/money-heist-folder-icon-by-chamod6-df8thi0-fullview.png",
+        type:"none",
+        theme:"card-series"
+    },
+
+    {
+        id:"bachelor-point",
+        name:"Bachelor Point",
+        category:"Series",
+        profile:"https://i.ibb.co.com/VYhPpq1F/Picsart-26-08-24-23-20-22-493.jpg",
+        type:"none",
+        theme:"card-series"
+    },
+
+    {
+        id:"also-series",
+        name:"Also Others",
+        category:"More Series",
+        profile:"https://i.ibb.co.com/5hG6qcBr/Picsart-26-08-26-11-58-02-573.jpg",
+        type:"none",
+        theme:"card-series"
+    }
+
+];
+
+
+/* =====================================================
+   DATA GETTER
+===================================================== */
+
+function getData(page){
+
+    if(page==="home")
+        return homeData;
+
+    if(page==="games")
+        return gameCategories;
+
+    if(page==="online-games")
+        return onlineGames;
+
+    if(page==="offline-games")
+        return offlineGames;
+
+    if(page==="series")
+        return seriesData;
+
+    return [];
+
+}
+
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+function getTitle(page){
+
+    if(page==="home")
+        return "Favorite Things";
+
+    if(page==="games")
+        return "Games";
+
+    if(page==="online-games")
+        return "Online Games";
+
+    if(page==="offline-games")
+        return "Offline Games";
+
+    if(page==="series")
+        return "Series";
+
+    return "Favorite Things";
+
+}
+
+
+/* =====================================================
+   RENDER PAGE
+===================================================== */
+
+function renderPage(page){
+
+    currentPage = page;
+    const footer =
+        document.getElementById("homeFutureUpdate");
+
+    if(footer){
+
+        footer.style.display =
+            page === "home"
+            ? "flex"
+            : "none";
+    }
+    const list =
+        document.getElementById(
+            "favoriteList"
+        );
+
+    const title =
+        document.getElementById(
+            "pageTitle"
+        );
+
+    list.innerHTML = "";
+
+    title.textContent =
+        getTitle(page);
+
+
+    const data =
+        getData(page);
+
+
+    data.forEach(function(item){
+
+        const card =
+            document.createElement("button");
+
+
+        card.className =
+            "favorite-card " +
+            (item.theme || "") +
+            (
+                item.type==="none"
+                ? " no-click"
+                : ""
+            );
+
+
+        card.innerHTML = `
+
+            <div class="profile-pic">
+
+                <img
+                    src="${safeAttr(item.profile)}"
+                    alt=""
+                    draggable="false">
+
+            </div>
+
+            <div class="favorite-name">
+                ${safe(item.name)}
+            </div>
+
+            <div class="favorite-category">
+                ${safe(item.category)}
+            </div>
+
+        `;
+
+
+        if(item.type !== "none"){
+
+            card.onclick =
+                function(){
+
+                    openItem(item);
+
+                };
+
+        }
+
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   OPEN ITEM
+===================================================== */
+
+function openItem(item){
+
+    /* =========================
+       CATEGORY
+    ========================= */
+
+    if(item.type==="category"){
+
+        if(currentPage===item.id){
+            return;
+        }
+
+
+        /*
+           Push ONLY the new page.
+
+           Example:
+
+           Home
+             ↓
+           Games
+             ↓
+           Online Games
+
+           Browser history automatically
+           becomes:
+
+           Home → Games → Online Games
+        */
+
+        history.pushState(
+            {
+                favoritePage:item.id
+            },
+            "",
+            "#favorite-" + item.id
+        );
+
+
+        renderPage(item.id);
+
+        return;
+    }
+
+
+    /* =========================
+       SECRET
+    ========================= */
+
+    if(item.type==="secret"){
+
+        openSecret(item.id);
+
+        return;
+    }
+
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+function goBack(){
+
+    /*
+       If popup is open,
+       browser back will close popup first.
+    */
+
+    history.back();
+
+}
+
+
+/* =====================================================
+   OPEN SECRET POPUP
+===================================================== */
+
+function openSecret(id){
+
+    if(popupOpen){
+        return;
+    }
+
+
+    const overlay =
+        document.getElementById(
+            "secretOverlay"
+        );
+
+    const box =
+        document.getElementById(
+            "secretBox"
+        );
+
+    const icon =
+        document.getElementById(
+            "secretIcon"
+        );
+
+    const title =
+        document.getElementById(
+            "secretTitle"
+        );
+
+    const text =
+        document.getElementById(
+            "secretText"
+        );
+
+
+    popupOpen = true;
+
+
+    box.className =
+        "secret-box";
+
+
+    if(id==="youtube"){
+
+        box.classList.add(
+            "secret-youtube"
+        );
+
+        icon.textContent="▶️";
+
+        title.textContent=
+            "YouTube Secret";
+
+        text.textContent=
+            "My favorite YouTube space is kept secret.";
+
+    }
+
+
+    else if(id==="music"){
+
+        box.classList.add(
+            "secret-music"
+        );
+
+        icon.textContent="🎵";
+
+        title.textContent=
+            "Music Secret";
+
+        text.textContent=
+            "Some favorite music stays private.";
+
+    }
+
+
+    else if(id==="videos"){
+
+        box.classList.add(
+            "secret-video"
+        );
+
+        icon.textContent="🎬";
+
+        title.textContent=
+            "Video Secret";
+
+        text.textContent=
+            "My favorite videos are a little secret.";
+
+    }
+
+
+    else if(id==="movies"){
+
+        box.classList.add(
+            "secret-movie"
+        );
+
+        icon.textContent="🍿";
+
+        title.textContent=
+            "Movie Secret";
+
+        text.textContent=
+            "Favorite movie choices are secret.";
+
+    }
+
+
+    else if(id==="cars"){
+
+        box.classList.add(
+            "secret-car"
+        );
+
+        icon.textContent="🏎️";
+
+        title.textContent=
+            "Cars & Bikes";
+
+        text.textContent=
+            "This collection is currently secret.";
+
+    }
+
+
+    else if(id==="devices"){
+
+        box.classList.add(
+            "secret-device"
+        );
+
+        icon.textContent="📱";
+
+        title.textContent=
+            "Devices & Gadgets";
+
+        text.textContent=
+            "My favorite devices & Gadgets are kept secret.";
+
+    }
+
+
+    overlay.classList.add("show");
+
+
+    /*
+       Popup gets exactly ONE browser state.
+
+       Current page remains the same.
+    */
+
+    history.pushState(
+        {
+            favoritePopup:true
+        },
+        "",
+        location.href
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE POPUP
+===================================================== */
+
+function closeSecret(){
+
+    if(!popupOpen){
+        return;
+    }
+
+
+    /*
+       DO NOT manually hide popup here.
+
+       Going back one browser state triggers
+       popstate and closes it there.
+
+       This keeps Close button and phone
+       Back perfectly synchronized.
+    */
+
+    history.back();
+
+}
+
+
+/* =====================================================
+   POPSTATE
+===================================================== */
+
+window.addEventListener(
+    "popstate",
+    function(event){
+
+        const state =
+            event.state;
+
+
+        /* =========================
+           POPUP STATE
+        ========================= */
+
+        if(popupOpen){
+
+            popupOpen = false;
+
+            document
+                .getElementById(
+                    "secretOverlay"
+                )
+                .classList.remove(
+                    "show"
+                );
+
+            /*
+               IMPORTANT:
+               Do not render a page here.
+
+               The underlying page is already
+               correct.
+            */
+
+            return;
+
+        }
+
+
+        /* =========================
+           PAGE STATE
+        ========================= */
+
+        if(
+            state &&
+            state.favoritePage
+        ){
+
+            renderPage(
+                state.favoritePage
+            );
+
+            return;
+
+        }
+
+
+        /* =========================
+           ROOT / HOME
+        ========================= */
+
+        renderPage("home");
+
+    }
+);
+function updateFutureUpdate(){
+
+    const footer =
+        document.getElementById("homeFutureUpdate");
+
+    if(!footer) return;
+
+    footer.style.display =
+        currentPage === "home"
+        ? "flex"
+        : "none";
+}
+
+updateFutureUpdate();
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+function safe(value){
+
+    return String(
+        value ?? ""
+    )
+
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+
+    .replace(
+        /</g,
+        "&lt;"
+    )
+
+    .replace(
+        />/g,
+        "&gt;"
+    )
+
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+function safeAttr(value){
+
+    return String(
+        value ?? ""
+    )
+
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+
+    .replace(
+        /</g,
+        "&lt;"
+    )
+
+    .replace(
+        />/g,
+        "&gt;"
+    );
+
+}
+
+
+/* =====================================================
+   INITIAL HISTORY STATE
+===================================================== */
+
+/*
+   IMPORTANT:
+
+   Replace current browser entry with HOME state.
+
+   This prevents the first Back from creating
+   an unwanted duplicate Favorite history state.
+*/
+
+history.replaceState(
+    {
+        favoritePage:"home",
+        favoriteRoot:true
+    },
+    "",
+    location.href
+);
+
+
+/* =====================================================
+   START
+===================================================== */
+
+renderPage("home");
+
+</script>
+
+</body>
+</html>

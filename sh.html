@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>My Special Person</title>
+
+<style>
+/* =====================================================
+FUTURE UPDATE — SOFT LOVE FOOTER
+===================================================== */
+
+.future-update{
+margin:24px 4px 8px;
+padding:13px 16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+
+text-align:center;
+
+border-radius:16px;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(255,225,236,.72),
+        rgba(245,235,255,.68),
+        rgba(231,241,255,.65)
+    );
+
+border:1px solid
+    rgba(244,114,182,.18);
+
+box-shadow:
+    0 6px 18px
+    rgba(168,85,247,.07);
+
+color:#9d5b86;
+
+font-size:11px;
+font-weight:600;
+letter-spacing:.15px;
+
+}
+
+.future-heart{
+font-size:15px;
+color:#ec6fae;
+line-height:1;
+}
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f5f7fb;
+    color:#111827;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:100%;
+    max-width:500px;
+    margin:auto;
+    padding:25px 18px 45px;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-btn{
+
+    border:none;
+    background:#fff;
+
+    width:42px;
+    height:42px;
+
+    border-radius:13px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:24px;
+    color:#555;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.07);
+
+    cursor:pointer;
+
+    margin-bottom:20px;
+}
+
+.back-btn:active{
+    transform:scale(.94);
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile{
+    text-align:center;
+}
+
+
+/* =========================
+   PROFILE PHOTO
+========================= */
+
+.profile-photo{
+
+    width:125px;
+    height:125px;
+
+    margin:5px auto 15px;
+
+    padding:4px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d8d,
+        #ff7eb3,
+        #a855f7,
+        #6366f1
+    );
+
+    box-shadow:
+    0 10px 30px rgba(236,72,153,.25),
+    0 0 0 6px rgba(255,255,255,.8);
+}
+
+.profile-photo img{
+
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid #fff;
+}
+
+
+/* =========================
+   NAME
+========================= */
+
+.profile-name{
+
+    font-size:25px;
+    font-weight:800;
+
+    margin-top:8px;
+}
+
+
+/* =========================
+   SPECIAL BADGE
+========================= */
+
+.special-badge{
+
+    width:max-content;
+
+    margin:8px auto 0;
+
+    padding:6px 13px;
+
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    border-radius:30px;
+
+    background:#ffe7f0;
+
+    color:#e11d48;
+
+    font-size:11px;
+    font-weight:700;
+
+    box-shadow:
+    0 5px 14px rgba(225,29,72,.10);
+}
+
+
+.profile-subtitle{
+
+    margin-top:7px;
+
+    color:#888;
+
+    font-size:12px;
+}
+
+
+/* =========================
+   BIODATA
+========================= */
+
+.biodata-button{
+
+    width:138px;
+
+    min-height:46px;
+
+    margin:22px auto 0;
+
+    padding:7px 10px;
+
+    display:flex;
+    align-items:center;
+
+    border:1px solid #dbeafe;
+
+    border-radius:14px;
+
+    background:#f8fbff;
+
+    box-shadow:
+    0 5px 14px rgba(0,0,0,.06);
+
+    cursor:pointer;
+
+    text-align:left;
+}
+
+.biodata-button:active{
+    transform:scale(.96);
+}
+
+
+.bio-icon{
+
+    width:29px;
+    height:29px;
+
+    min-width:29px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+
+    background:#e8f1ff;
+
+    font-size:14px;
+}
+
+
+.bio-text{
+    margin-left:7px;
+    flex:1;
+}
+
+.bio-text h3{
+    font-size:11.5px;
+}
+
+.bio-text p{
+    margin-top:2px;
+    font-size:8px;
+    color:#888;
+}
+
+.bio-arrow{
+    font-size:20px;
+    color:#999;
+}
+
+
+/* =========================
+   MAIN CARDS
+========================= */
+
+.cards{
+
+    margin-top:28px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:14px;
+}
+
+
+.card{
+
+    width:100%;
+
+    min-height:85px;
+
+    padding:15px 17px;
+
+    display:flex;
+    align-items:center;
+
+    border:none;
+
+    border-radius:21px;
+
+    background:#fff;
+
+    box-shadow:
+    0 7px 22px rgba(0,0,0,.075);
+
+    text-align:left;
+
+    cursor:default;
+}
+
+
+.card-icon{
+
+    width:53px;
+    height:53px;
+
+    min-width:53px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:16px;
+
+    font-size:26px;
+}
+
+
+.pink{background:#ffe8f1;}
+.purple{background:#eee7ff;}
+.blue{background:#e8f2ff;}
+.yellow{background:#fff3d9;}
+.green{background:#e7f9ef;}
+.orange{background:#fff0e3;}
+.red{background:#ffe7e7;}
+.sky{background:#e5f8ff;}
+.mint{background:#e7fff7;}
+
+
+.card-text{
+    margin-left:14px;
+}
+
+.card-text h2{
+    font-size:16px;
+}
+
+.card-text p{
+    margin-top:5px;
+    font-size:11px;
+    color:#888;
+}
+
+
+/* =====================================================
+   CONGRATULATIONS
+===================================================== */
+
+#congratulationsPage{
+    display:none;
+}
+
+
+.congrats{
+
+    min-height:calc(100vh - 70px);
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+}
+
+
+.congrats-heart{
+
+    width:105px;
+    height:105px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#ffe8f1;
+
+    font-size:48px;
+
+    box-shadow:
+    0 12px 35px rgba(236,72,153,.18);
+
+    animation:
+    heartPop .6s ease;
+}
+
+
+@keyframes heartPop{
+
+    0%{
+        transform:scale(.5);
+        opacity:0;
+    }
+
+    70%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+
+.congrats h1{
+
+    margin-top:25px;
+
+    font-size:25px;
+
+    color:#111827;
+}
+
+
+.congrats p{
+
+    margin-top:9px;
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+
+.continue-btn{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:13px;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   BIODATA PAGE
+===================================================== */
+
+#biodataPage{
+    display:none;
+}
+
+
+/* =========================
+   BIO HEADER
+========================= */
+
+.bio-title{
+
+    text-align:center;
+
+    margin-bottom:22px;
+}
+
+
+.bio-title h1{
+    font-size:24px;
+}
+
+.bio-title p{
+
+    margin-top:5px;
+
+    font-size:11px;
+
+    color:#888;
+}
+
+
+/* =========================
+   BIO PROFILE CARD
+========================= */
+
+.bio-profile-card{
+
+    padding:20px;
+
+    border-radius:24px;
+
+    background:#fff;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.08);
+
+    text-align:center;
+
+    margin-bottom:15px;
+}
+
+
+.bio-profile-img{
+
+    width:95px;
+    height:95px;
+
+    margin:auto;
+
+    padding:3px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d8d,
+        #a855f7,
+        #3b82f6
+    );
+}
+
+
+.bio-profile-img img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    border-radius:50%;
+
+    border:3px solid #fff;
+}
+
+
+.bio-profile-card h2{
+
+    margin-top:12px;
+
+    font-size:20px;
+}
+
+
+.bio-small-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:4px;
+
+    margin-top:7px;
+
+    padding:5px 11px;
+
+    border-radius:20px;
+
+    background:#ffe7f0;
+
+    color:#e11d48;
+
+    font-size:10px;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.bio-section{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:17px;
+
+    margin-bottom:13px;
+
+    box-shadow:
+    0 6px 18px rgba(0,0,0,.06);
+}
+
+
+.bio-section h2{
+
+    font-size:17px;
+
+    margin-bottom:9px;
+}
+
+
+.bio-section p{
+
+    font-size:12px;
+
+    color:#777;
+
+    line-height:1.65;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-section{
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff7fa,
+        #fff
+    );
+
+    border:1px solid #ffe1eb;
+}
+
+
+/* =========================
+   DETAILS
+========================= */
+
+.details{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:8px;
+}
+
+
+.detail{
+
+    min-height:42px;
+
+    padding:10px 12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    border-radius:12px;
+
+    background:#f8fafc;
+}
+
+
+.detail span:first-child{
+
+    color:#888;
+
+    font-size:11px;
+}
+
+
+.detail span:last-child{
+
+    color:#222;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   MORE SECTION
+========================= */
+
+.more-box{
+
+    background:#f7f5ff;
+
+    border:1px solid #e9e2ff;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:380px){
+
+    .container{
+        padding-left:14px;
+        padding-right:14px;
+    }
+
+    .profile-photo{
+        width:115px;
+        height:115px;
+    }
+
+    .profile-name{
+        font-size:22px;
+    }
+
+    .card{
+        min-height:80px;
+        padding:14px;
+    }
+
+}
+
+
+/* =========================================
+   LIGHTWEIGHT PREMIUM ANIMATIONS
+========================================= */
+
+.container{
+    animation: pageFade .35s ease-out both;
+}
+
+@keyframes pageFade{
+    from{
+        opacity:0;
+        transform:translateY(6px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+.profile-photo{
+    animation: photoFloat 4s ease-in-out infinite;
+}
+
+@keyframes photoFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-3px);
+    }
+}
+
+
+.profile-name{
+    animation:nameIn .5s ease-out .08s both;
+}
+
+@keyframes nameIn{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+.special-badge{
+    animation:badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse{
+    0%,100%{
+        box-shadow:0 5px 14px rgba(225,29,72,.10);
+    }
+    50%{
+        box-shadow:0 5px 18px rgba(225,29,72,.16);
+    }
+}
+
+
+.biodata-button{
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+.biodata-button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 7px 18px rgba(37,99,235,.10);
+}
+
+
+.card{
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,.09);
+}
+
+
+.card-icon{
+    transition:transform .2s ease;
+}
+
+.card:hover .card-icon{
+    transform:scale(1.04);
+}
+
+
+.bio-section,
+.bio-profile-card{
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+.bio-section:hover,
+.bio-profile-card:hover{
+    transform:translateY(-1px);
+    box-shadow:0 8px 22px rgba(0,0,0,.075);
+}
+
+
+.detail{
+    transition:
+        transform .15s ease,
+        background .15s ease;
+}
+
+.detail:active{
+    transform:scale(.99);
+}
+
+
+.back-btn{
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+.back-btn:hover{
+    box-shadow:0 7px 18px rgba(0,0,0,.09);
+}
+
+
+.continue-btn{
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+.continue-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 7px 18px rgba(37,99,235,.18);
+}
+
+.continue-btn:active{
+    transform:scale(.98);
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SPECIAL PERSON PAGE
+===================================================== -->
+
+<main
+class="container"
+id="specialPage">
+
+
+<button
+class="back-btn"
+onclick="goBack()">
+
+    ‹
+
+</button>
+
+
+<section class="profile">
+
+
+    <div class="profile-photo">
+
+        <img
+        src="https://i.ibb.co.com/NdjLtFVq/Picsart-26-08-13-15-59-55-789.jpg"
+        alt="Special Person">
+
+    </div>
+
+
+    <h1 class="profile-name">
+
+        𝐒𝐎𝐍𝐀 𝐏𝐀𝐊𝐇𝐈 🤍
+
+    </h1>
+
+
+    <div class="special-badge">
+
+        💗 Sweet Wife
+
+    </div>
+
+
+    
+
+
+</section>
+
+
+<!-- BIODATA -->
+
+<button
+class="biodata-button"
+onclick="openBiodata()">
+
+    <div class="bio-icon">
+        👤
+    </div>
+
+    <div class="bio-text">
+
+        <h3>
+            Biodata
+        </h3>
+
+        <p>
+            Personal information
+        </p>
+
+    </div>
+
+    <span class="bio-arrow">
+        ›
+    </span>
+
+</button>
+
+
+<!-- CARDS -->
+
+<section class="cards">
+
+
+<div class="card">
+
+    <div class="card-icon pink">
+        💕
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Our Story
+        </h2>
+
+        <p>
+            Our special journey ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon purple">
+        📸
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Memories
+        </h2>
+
+        <p>
+            Beautiful memories ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon blue">
+        💌
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Special Messages
+        </h2>
+
+        <p>
+            Some special words ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon yellow">
+        🌸
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Her Favourite
+        </h2>
+
+        <p>
+            Things she loves ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon green">
+        🎂
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Birthday
+        </h2>
+
+        <p>
+            A very special day ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon orange">
+        🤍
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+           My soft moments with you
+        </h2>
+
+        <p>
+            A special part of my life ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon red">
+        🌙
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Sweet Moments
+        </h2>
+
+        <p>
+            Our little moments ★ Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon sky">
+        🔐
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Private Memories
+        </h2>
+
+        <p>
+            Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-icon mint">
+        💎
+    </div>
+
+    <div class="card-text">
+
+        <h2>
+            Special Collection
+        </h2>
+
+        <p>
+            Add Later
+        </p>
+
+    </div>
+
+</div>
+
+
+</section>
+<!-- FUTURE UPDATE --><div class="future-update">
+    <span class="future-heart">♡</span>
+    <span>More items will be added after future updates.</span>
+</div>
+
+</main>
+
+
+
+<!-- =====================================================
+     CONGRATULATIONS PAGE
+===================================================== -->
+
+<main
+class="container"
+id="congratulationsPage">
+
+
+<div class="congrats">
+
+    <div class="congrats-heart">
+
+        👩🏻‍❤️‍💋‍👨🏻
+
+    </div>
+
+
+    <h1>
+
+        Congratulations!
+
+    </h1>
+
+
+    <p>
+
+        You are my special person
+        👩🏻‍❤️‍💋‍👨🏻
+
+    </p>
+
+
+    <button
+    class="continue-btn"
+    onclick="continueToSpecial()">
+
+        Continue
+
+    </button>
+
+</div>
+
+</main>
+
+
+
+<!-- =====================================================
+     BIODATA PAGE
+===================================================== -->
+
+<main
+class="container"
+id="biodataPage">
+
+
+<button
+class="back-btn"
+onclick="goBack()">
+
+    ‹
+
+</button>
+
+
+<div class="bio-title">
+
+    <h1>
+        🇧 🇮 🇴 🇩 🇦 🇹 🇦 
+    </h1>
+
+    <p>
+        Personal Information
+    </p>
+
+</div>
+
+
+<!-- BIO PROFILE -->
+
+<div class="bio-profile-card">
+
+
+    <div class="bio-profile-img">
+
+        <img
+        src="https://i.ibb.co.com/8g9f490b/Picsart-26-08-13-15-54-03-942.jpg"
+        alt="Profile">
+
+    </div>
+
+
+    <h2>
+        Sweet Wife
+    </h2>
+
+
+    <div class="bio-small-badge">
+
+        💗 Special Person
+
+    </div>
+
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section
+class="bio-section about-section">
+
+
+    <h2>
+        💕 About
+    </h2>
+
+
+    <p>
+
+        তুমি আমার গল্পের সবচেয়ে সুন্দর একটি অধ্যায়। তোমার মিষ্টি হাসি, ছোট ছোট অভ্যাস, যত্ন আর ভালোবাসার মধ্যে এমন কিছু আছে, যা আমার সাধারণ মুহূর্তগুলোকেও সুন্দর স্মৃতিতে পরিণত করে।
+        তোমার উপস্থিতি আমার জীবনে এমন এক ধরনের আনন্দ এনে দেয়, যা সবসময় কথায় প্রকাশ করা যায় না। অনেক মানুষের ভিড়েও তুমি আমার কাছে আলাদা, কারণ আমার হৃদয়ে তোমার জন্য একটি বিশেষ জায়গা আছে।
+        তুমি শুধু আমার পৃথিবীর একটি অংশ নও বরং আমার পৃথিবীটাকে আরও সুন্দর করে তোলার অন্যতম একটি কারণ। ❤️✨
+
+    </p>
+
+
+</section>
+
+
+<!-- PERSONAL DETAILS -->
+
+<section class="bio-section">
+
+
+    <h2>
+        👤 Personal Details
+    </h2>
+
+
+    <div class="details">
+
+
+        <div class="detail">
+
+            <span>Name</span>
+
+            <span>Mst Moriom Khatun</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Nickname</span>
+
+            <span>Sona Pakhi</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Birthday</span>
+
+            <span>26 JAN 2011</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Favourite Food</span>
+
+            <span>Rifat's kiss & lips</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Favourite Hobby</span>
+
+            <span>Rifat er sathe kotha bola</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Favorite Person</span>
+
+            <span>RIFAT</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Relation</span>
+
+            <span>With Rifat ❤️</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Special Name</span>
+
+            <span>Sona Pakhi 💗</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Personality</span>
+
+            <span>Caring & Sweet 🌸</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Nature</span>
+
+            <span>Soft & Kind 🤍</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Best Quality</span>
+
+            <span>Her Caring Heart 🫶</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Speciality</span>
+
+            <span>She Makes Me Smile 😊</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Favourite Thing</span>
+
+            <span>Her Beautiful Smile 😊</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Voice</span>
+
+            <span>Her voice My Favourite Sound 🎧</span>
+
+        </div>
+
+
+        <div class="detail">
+
+            <span>Place in My Life</span>
+
+            <span>Very Special ❤️</span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- MORE ABOUT -->
+
+<section
+class="bio-section more-box">
+
+
+    <h2>
+        🌸 More About Her
+    </h2>
+
+
+    <p>
+
+        তুমি এমন একজন মানুষ, যাকে যতটা জানা যায়, ততটাই আরও বেশি ভালো লাগে। তোমার ছোট ছোট কথা, তোমার অভিমান, তোমার হাসি, তোমার যত্ন—সবকিছুই আমার কাছে আলাদা রকমের সুন্দর।
+        তোমার সাথে কাটানো ছোট্ট একটি মুহূর্তও আমার কাছে অনেক মূল্যবান। তুমি পাশে থাকলে মনটা অদ্ভুতভাবে ভালো হয়ে যায়, আর তোমার সাথে কথা বলার সময় কখন যে সময় চলে যায়, সেটা বুঝতেই পারি না।
+        তোমার সবচেয়ে সুন্দর বিষয় হলো—তুমি নিজের মতো করে একদম আলাদা। তোমাকে অন্য কারও সাথে তুলনা করার দরকার নেই, কারণ তুমি আমার শান্তির জায়গা। ❤️
+
+    </p>
+
+
+</section>
+
+
+<!-- SPECIAL DETAILS -->
+
+<section class="bio-section">
+
+    <h2>
+        💌 Special Details
+    </h2>
+
+    <p>
+
+        👀 চোখ: তোমার চোখের মায়া অসম্ভব সুন্দর।<br><br>
+
+        😊 হাসি: তোমার হাসিটা দেখলেই মনটা ভালো হয়ে যায়।<br><br>
+
+        🌸 মুখ: তোমার মুখের মিষ্টি ভাবটা আমার কাছে ভীষণ প্রিয়।<br><br>
+
+        💋 ঠোঁট: “তোমার ঠোঁট যেন হাসির সবচেয়ে সুন্দর জায়গা,
+								তোমার ঠোঁটের মায়ায় আটকে যায় চোখ।” 🌸<br><br>
+
+        🗣️ কণ্ঠ: তোমার কণ্ঠ শুনলেই একটা শান্তি অনুভব হয়।<br><br>
+
+        📞 ফোন কল: তোমার সাথে ফোনে কথা বলার সময় কখন যে কেটে যায়, বোঝাই যায় না।<br><br>
+
+        💬 কথা বলা: তোমার সাথে ছোট ছোট বিষয় নিয়েও কথা বলতে ভালো লাগে, মন চায় সারাদিন তোমার সাথে কথা বলি।<br><br>
+
+        📱 মেসেজ: তোমার একটি ছোট্ট মেসেজও পুরো দিনটা সুন্দর করে দেয়।<br><br>
+
+        🫶 যত্ন: তোমার care করার ধরনটা আমার কাছে সত্যিই special।<br><br>
+
+        🌷 উপস্থিতি: তুমি কাছে থাকলে চারপাশটা বেশি সুন্দর লাগে খুব শান্তি অনুভব হয়।<br><br>
+
+        🚶‍♀️ চলাফেরা: তোমার স্বাভাবিক চলাফেরার মধ্যেও একটা সুন্দর মায়া আছে।<br><br>
+
+        🥰 ছোট ছোট অভ্যাস: তোমার ছোট ছোট অভ্যাসগুলোই তোমাকে আমার কাছে আরও আপন করে তোলে।<br><br>
+
+        😌 অভিমান: তোমার ছোট্ট অভিমানও আমার কাছে মিষ্টি লাগে।<br><br>
+
+        😂 পাগলামি: তোমার cute পাগলামিগুলো মনে পড়লে অজান্তেই হাসি আসে।<br><br>
+
+        ⏳ একসাথে সময়: তোমার সাথে কাটানো সময়গুলো আমার কাছে সবচেয়ে সুন্দর স্মৃতির মধ্যে পড়ে।<br><br>
+
+        🤍 মন: তোমার যত্নশীল ও নরম মনটা তোমার সবচেয়ে সুন্দর দিকগুলোর একটি।<br><br>
+
+        ✨ ব্যক্তিত্ব: তোমার personality-তে এমন একটা আলাদা charm আছে, যা সহজে ভোলা যায় না।<br><br>
+
+        🌙 কথোপকথন: তোমার সাথে গভীর রাতের ছোট ছোট কথাগুলোও অনেক special মনে হয়।<br><br>
+
+        📸 স্মৃতি: তোমাকে ঘিরে তৈরি হওয়া ছোট ছোট মুহূর্তগুলোই আমার কাছে সবচেয়ে precious।<br><br>
+
+        💎 সবচেয়ে বিশেষ: তোমার সৌন্দর্য, তোমার presence, care আর personality আমাকে বেশি টানে।
+        সব মিলিয়ে তুমি আমার কাছে অনেক Special ❤️
+
+    </p>
+
+</section>
+<!-- FUTURE UPDATE --><div class="future-update">
+    <span class="future-heart">♡</span>
+    <span>More details will be added after future updates.</span>
+</div>
+
+</main>
+
+  <script>
+
+/* =====================================================
+   PAGE SYSTEM
+===================================================== */
+
+const specialPage =
+document.getElementById("specialPage");
+
+const congratulationsPage =
+document.getElementById("congratulationsPage");
+
+const biodataPage =
+document.getElementById("biodataPage");
+
+
+/* =====================================================
+   SHOW PAGE
+===================================================== */
+
+function showPage(page){
+
+    specialPage.style.display = "none";
+
+    congratulationsPage.style.display = "none";
+
+    biodataPage.style.display = "none";
+
+
+    if(page === "special"){
+        specialPage.style.display = "block";
+    }
+
+    if(page === "congratulations"){
+        congratulationsPage.style.display = "block";
+    }
+
+    if(page === "biodata"){
+        biodataPage.style.display = "block";
+    }
+
+    window.scrollTo({
+        top:0,
+        left:0,
+        behavior:"auto"
+    });
+}
+
+
+/* =====================================================
+   INITIAL HISTORY
+===================================================== */
+
+/*
+   IMPORTANT:
+
+   sh.html যখন home.html থেকে আসে,
+   তখন browser history এমন থাকবে:
+
+   home.html
+   ↓
+   sh.html
+
+   এখানে home.html-এর entry replace করা যাবে না।
+
+   তাই শুধু sh.html-এর current entry-তে
+   special state বসানো হচ্ছে।
+*/
+
+if(
+    !history.state ||
+    (
+        history.state.page !== "special" &&
+        history.state.page !== "biodata" &&
+        history.state.page !== "congratulations"
+    )
+){
+
+    history.replaceState(
+        {
+            page:"special"
+        },
+        "",
+        window.location.href
+    );
+
+}
+
+
+showPage("special");
+
+
+/* =====================================================
+   OPEN BIODATA
+===================================================== */
+
+function openBiodata(){
+
+    /*
+       Biodata system আগের মতোই থাকবে।
+       শুধু একটি history entry তৈরি হবে।
+    */
+
+    history.pushState(
+        {
+            page:"biodata"
+        },
+        "",
+        "#biodata"
+    );
+
+    showPage("biodata");
+}
+
+
+/* =====================================================
+   GO BACK
+===================================================== */
+
+function goBack(){
+
+    /*
+       Caption page-এর মতোই
+       browser history-তে back যাবে।
+
+       Special Person page হলে:
+
+       sh.html
+          ↓
+       home.html
+    */
+
+    history.back();
+}
+
+
+/* =====================================================
+   CONTINUE
+===================================================== */
+
+function continueToSpecial(){
+
+    /*
+       Congratulations → Special
+
+       নতুন history entry তৈরি হবে না।
+    */
+
+    history.replaceState(
+        {
+            page:"special"
+        },
+        "",
+        window.location.pathname
+    );
+
+    showPage("special");
+}
+
+
+/* =====================================================
+   PHONE / BROWSER BACK
+===================================================== */
+
+window.addEventListener(
+    "popstate",
+    function(event){
+
+        const state = event.state;
+
+
+        /* ==========================================
+           BIODATA → SPECIAL PERSON
+        ========================================== */
+
+        if(
+            state &&
+            state.page === "special"
+        ){
+
+            showPage("special");
+
+            return;
+        }
+
+
+        /* ==========================================
+           CONGRATULATIONS
+        ========================================== */
+
+        if(
+            state &&
+            state.page === "congratulations"
+        ){
+
+            showPage("congratulations");
+
+            return;
+        }
+
+
+        /*
+           যদি state null হয়,
+           তাহলে এই sh.html-এর আগের history entry
+           home.html হবে।
+
+           Browser নিজেই home.html-এ চলে যাবে।
+
+           এখানে কোনো নতুন history entry
+           push/replace করা হচ্ছে না।
+        */
+
+    }
+);
+
+</script>
+<!--
+
+<script>
+
+/* =====================================================
+   PAGE SYSTEM
+===================================================== */
+
+const specialPage =
+document.getElementById("specialPage");
+
+const congratulationsPage =
+document.getElementById("congratulationsPage");
+
+const biodataPage =
+document.getElementById("biodataPage");
+
+
+/* =====================================================
+   SHOW PAGE
+===================================================== */
+
+function showPage(page){
+
+    specialPage.style.display="none";
+
+    congratulationsPage.style.display="none";
+
+    biodataPage.style.display="none";
+
+
+    if(page==="special"){
+        specialPage.style.display="block";
+    }
+
+    if(page==="congratulations"){
+        congratulationsPage.style.display="block";
+    }
+
+    if(page==="biodata"){
+        biodataPage.style.display="block";
+    }
+
+    window.scrollTo(0,0);
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+/*
+   Important:
+   sh.html open হওয়ার সময় existing history entry
+   replace করা হচ্ছে না।
+   
+   কারণ sh.html যদি home.html থেকে আসে,
+   তাহলে browser history-তে home.html থাকতে হবে।
+   
+   তাই শুধু current entry-র state সেট করা হচ্ছে।
+*/
+
+if(!history.state || history.state.page !== "special"){
+
+    history.replaceState(
+        {
+            page:"special"
+        },
+        "",
+        location.href
+    );
+
+}
+
+showPage("special");
+
+
+/* =====================================================
+   OPEN BIODATA
+===================================================== */
+
+function openBiodata(){
+
+    /*
+       Biodata-এর জন্য মাত্র ১টি history entry।
+    */
+
+    history.pushState(
+        {
+            page:"biodata"
+        },
+        "",
+        "#biodata"
+    );
+
+    showPage("biodata");
+}
+
+
+/* =====================================================
+   GO BACK
+===================================================== */
+
+function goBack(){
+
+    /*
+       Browser / phone back-এর মতোই কাজ করবে।
+    */
+
+    history.back();
+}
+
+
+/* =====================================================
+   CONTINUE
+===================================================== */
+
+function continueToSpecial(){
+
+    /*
+       যদি congratulations থেকে special-এ যেতে হয়,
+       নতুন unnecessary history entry না বানিয়ে
+       current entry replace করা হচ্ছে।
+    */
+
+    history.replaceState(
+        {
+            page:"special"
+        },
+        "",
+        location.pathname
+    );
+
+    showPage("special");
+}
+
+
+/* =====================================================
+   PHONE / BROWSER BACK BUTTON
+===================================================== */
+
+window.addEventListener(
+    "popstate",
+    function(event){
+
+        const state = event.state;
+
+
+        /*
+           Biodata থেকে Back
+           → Special Person
+        */
+
+        if(
+            state &&
+            state.page === "biodata"
+        ){
+
+            showPage("biodata");
+
+            return;
+        }
+
+
+        /*
+           Special Person
+        */
+
+        if(
+            state &&
+            state.page === "special"
+        ){
+
+            showPage("special");
+
+            return;
+        }
+
+
+        /*
+           Congratulations
+        */
+
+        if(
+            state &&
+            state.page === "congratulations"
+        ){
+
+            showPage("congratulations");
+
+            return;
+        }
+
+
+        /*
+           যদি sh.html-এর আগের history entry
+           home.html হয়, browser নিজে সেই page-এ যাবে।
+           
+           তাই এখানে history.pushState করে
+           কোনো extra back entry বানানো হচ্ছে না।
+        */
+
+    }
+);
+
+</script>
+-->
+</body>
+
+</html>

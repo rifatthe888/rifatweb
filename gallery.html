@@ -1,0 +1,3845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Gallery</title>
+
+<style>
+
+/* =====================================
+   BASIC
+===================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 8% 5%,
+            #dbeafe 0,
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 92% 12%,
+            #fce7f3 0,
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            #ede9fe 0,
+            transparent 32%
+        ),
+        #f5f7fb;
+
+    color:#172033;
+
+    min-height:100vh;
+}
+
+button{
+
+    font:inherit;
+    cursor:pointer;
+
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+
+/* =====================================
+   GALLERY PAGE
+===================================== */
+
+.gallery-page{
+
+    max-width:620px;
+
+    margin:auto;
+
+    padding:18px 15px 60px;
+}
+
+
+/* =====================================
+   BACK BUTTON
+===================================== */
+
+.back-button{
+
+    border:1px solid
+        rgba(255,255,255,.75);
+
+    background:
+        rgba(255,255,255,.72);
+
+    padding:9px 14px;
+
+    border-radius:14px;
+
+    box-shadow:
+        0 5px 18px
+        rgba(30,41,59,.07);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    color:#334155;
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+
+    transition:
+        transform .13s ease,
+        box-shadow .13s ease,
+        background .13s ease;
+}
+
+.back-button:active{
+
+    transform:scale(.96);
+
+    box-shadow:
+        0 2px 9px
+        rgba(30,41,59,.06);
+}
+
+.back-arrow{
+
+    font-size:25px;
+
+    line-height:18px;
+
+    color:#4f46e5;
+}
+
+
+/* =====================================
+   GALLERY HEADER
+===================================== */
+
+.gallery-header{
+
+    text-align:center;
+
+    padding:25px 0 22px;
+}
+
+.gallery-icon,
+.media-folder-icon{
+
+    width:68px;
+
+    height:68px;
+
+    margin:auto;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #dbeafe,
+            #ede9fe 52%,
+            #fce7f3
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.8);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:30px;
+
+    box-shadow:
+        0 9px 25px
+        rgba(79,70,229,.11);
+
+    animation:
+        softFloat 4s ease-in-out infinite;
+}
+
+@keyframes softFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-3px);
+    }
+}
+
+.gallery-header h1{
+
+    margin-top:13px;
+
+    font-size:28px;
+
+    font-weight:800;
+
+    letter-spacing:-.7px;
+
+    color:#111827;
+}
+
+.gallery-header p,
+.media-header p{
+
+    margin-top:6px;
+
+    color:#64748b;
+
+    font-size:13px;
+}
+
+.gallery-header::after{
+
+    content:"";
+
+    display:block;
+
+    width:46px;
+
+    height:3px;
+
+    margin:13px auto 0;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #60a5fa,
+            #8b5cf6,
+            #f472b6
+        );
+
+    box-shadow:
+        0 2px 8px
+        rgba(139,92,246,.18);
+}
+
+
+/* =====================================
+   FOLDER GRID
+===================================== */
+
+.folder-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:13px;
+}
+
+
+/* =====================================
+   FOLDER CARD
+===================================== */
+
+.folder-card{
+
+    border:
+        1px solid
+        rgba(255,255,255,.85);
+
+    background:
+        rgba(255,255,255,.86);
+
+    padding:0;
+
+    overflow:hidden;
+
+    border-radius:21px;
+
+    text-align:left;
+
+    box-shadow:
+        0 7px 22px
+        rgba(30,41,59,.065);
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        border-color .15s ease;
+
+    backdrop-filter:
+        blur(7px);
+
+    -webkit-backdrop-filter:
+        blur(7px);
+}
+
+.folder-card:active{
+
+    transform:scale(.975);
+
+    box-shadow:
+        0 3px 11px
+        rgba(30,41,59,.06);
+}
+
+
+/* =====================================
+   FOLDER COVER
+===================================== */
+
+.folder-cover{
+
+    width:100%;
+
+    height:155px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dbeafe,
+            #e0e7ff,
+            #f3e8ff
+        );
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.folder-cover::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+
+    height:90px;
+
+    top:-45px;
+
+    right:-30px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.28);
+
+    filter:blur(5px);
+
+    z-index:1;
+
+    pointer-events:none;
+}
+
+.folder-cover::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:48px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(15,23,42,.20)
+        );
+
+    pointer-events:none;
+}
+
+.folder-cover img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:
+        transform .35s ease;
+}
+
+
+/* =====================================
+   FOLDER INFO
+===================================== */
+
+.folder-info{
+
+    padding:12px 12px 13px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:8px;
+}
+
+.folder-info h2{
+
+    font-size:15px;
+
+    font-weight:750;
+
+    color:#172033;
+}
+
+.folder-info p{
+
+    margin-top:5px;
+
+    color:#64748b;
+
+    font-size:9px;
+}
+
+.folder-icon{
+
+    width:36px;
+
+    height:36px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #eff6ff,
+            #f5f3ff
+        );
+
+    border:
+        1px solid
+        #e2e8f0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:17px;
+
+    flex-shrink:0;
+
+    box-shadow:
+        0 3px 9px
+        rgba(79,70,229,.06);
+}
+
+
+/* =====================================
+   MEDIA PAGE
+===================================== */
+
+.media-page{
+
+    display:none;
+}
+
+.media-header{
+
+    text-align:center;
+
+    padding:20px 0 18px;
+}
+
+.media-header h1{
+
+    margin-top:11px;
+
+    font-size:25px;
+
+    font-weight:800;
+
+    letter-spacing:-.4px;
+}
+
+.media-header::after{
+
+    content:"";
+
+    display:block;
+
+    width:38px;
+
+    height:3px;
+
+    margin:12px auto 0;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #60a5fa,
+            #8b5cf6,
+            #f472b6
+        );
+}
+
+
+/* =====================================
+   FILTER
+===================================== */
+
+.media-filter{
+
+    display:flex;
+
+    gap:7px;
+
+    margin-bottom:16px;
+
+    padding:4px;
+
+    background:
+        rgba(226,232,240,.72);
+
+    border:
+        1px solid
+        rgba(255,255,255,.9);
+
+    border-radius:15px;
+
+    overflow-x:auto;
+
+    scrollbar-width:none;
+
+    box-shadow:
+        inset 0 1px 2px
+        rgba(15,23,42,.03);
+}
+
+.media-filter::-webkit-scrollbar{
+
+    display:none;
+}
+
+.filter-btn{
+
+    border:0;
+
+    padding:8px 15px;
+
+    border-radius:11px;
+
+    background:transparent;
+
+    color:#64748b;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+    transition:
+        transform .12s ease,
+        background-color .15s ease,
+        color .15s ease,
+        box-shadow .15s ease;
+}
+
+.filter-btn.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f5f3ff
+        );
+
+    color:#4f46e5;
+
+    box-shadow:
+        0 3px 10px
+        rgba(79,70,229,.10);
+}
+
+.filter-btn:active{
+
+    transform:scale(.95);
+}
+
+
+/* =====================================
+   MEDIA GRID
+===================================== */
+
+.media-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:11px;
+}
+
+
+/* =====================================
+   MEDIA ITEM
+===================================== */
+
+.media-item{
+
+    height:175px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:19px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e2e8f0,
+            #f1f5f9
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.9);
+
+    box-shadow:
+        0 6px 18px
+        rgba(15,23,42,.065);
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+.media-item:active{
+
+    transform:scale(.975);
+
+    box-shadow:
+        0 3px 10px
+        rgba(15,23,42,.06);
+}
+
+.media-item img,
+.media-item video{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:
+        transform .35s ease;
+}
+
+
+/* =====================================
+   MEDIA CAPTION
+===================================== */
+
+.media-caption{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    padding:36px 10px 10px;
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(15,23,42,.78)
+        );
+}
+
+
+/* =====================================
+   PLAY BUTTON
+===================================== */
+
+.play-button{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.94);
+
+    color:#4f46e5;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    box-shadow:
+        0 6px 18px
+        rgba(0,0,0,.16);
+
+    font-size:15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.9);
+}
+
+
+/* =====================================
+   VIDEO LABEL
+===================================== */
+
+.video-label{
+
+    position:absolute;
+
+    top:8px;
+    left:8px;
+
+    background:
+        rgba(15,23,42,.58);
+
+    color:white;
+
+    padding:5px 8px;
+
+    border-radius:8px;
+
+    font-size:8px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    backdrop-filter:
+        blur(6px);
+
+    -webkit-backdrop-filter:
+        blur(6px);
+}
+
+
+/* =====================================
+   VIEWER
+===================================== */
+
+.viewer{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:0;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(96,165,250,.24),
+            transparent 34%
+        ),
+
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(168,85,247,.22),
+            transparent 38%
+        ),
+
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #172033,
+            #1e1b4b
+        );
+
+    opacity:0;
+
+    transition:
+        opacity .20s ease;
+}
+
+.viewer.show{
+
+    display:flex;
+
+    opacity:1;
+}
+
+
+/* =====================================
+   VIEWER CONTENT
+===================================== */
+
+.viewer-content{
+
+    width:100vw;
+
+    height:100vh;
+
+    max-width:none;
+
+    text-align:center;
+
+    will-change:
+        transform,
+        opacity;
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    padding:25px 12px 12px;
+}
+
+
+/* =====================================
+   VIEWER SERIAL
+===================================== */
+
+.viewer-counter{
+
+    position:fixed;
+
+    top:15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:10002;
+
+    color:white;
+
+    background:
+        rgba(15,23,42,.58);
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    padding:7px 13px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:650;
+
+    letter-spacing:.4px;
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    box-shadow:
+        0 6px 20px
+        rgba(0,0,0,.22);
+}
+
+
+/* =====================================
+   VIEWER MEDIA
+===================================== */
+
+.viewer-media{
+
+    width:100%;
+
+    height:auto;
+
+    max-width:100vw;
+
+    max-height:calc(100vh - 35px);
+
+    object-fit:contain;
+
+    border-radius:0;
+
+    display:block;
+
+    background:
+        rgba(255,255,255,.055);
+
+    box-shadow:
+        0 18px 55px
+        rgba(0,0,0,.38);
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+}
+
+
+/* =====================================
+   VIEWER DETAILS
+===================================== */
+
+.viewer-details{
+
+    color:white;
+
+    text-align:left;
+
+    position:fixed;
+
+    left:12px;
+
+    right:12px;
+
+    bottom:12px;
+
+    z-index:10000;
+
+    padding:11px 13px;
+
+    border-radius:15px;
+
+    background:
+        rgba(15,23,42,.58);
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    backdrop-filter:
+        blur(13px);
+
+    -webkit-backdrop-filter:
+        blur(13px);
+
+    box-shadow:
+        0 9px 28px
+        rgba(0,0,0,.18);
+}
+
+.viewer-details h2{
+
+    font-size:17px;
+}
+
+.viewer-details p{
+
+    margin-top:5px;
+
+    color:#dbeafe;
+
+    font-size:11px;
+}
+
+
+/* =====================================
+   VIEWER BUTTONS
+===================================== */
+
+.viewer-close,
+.viewer-prev,
+.viewer-next{
+
+    position:fixed;
+
+    z-index:10001;
+
+    border:
+        1px solid
+        rgba(255,255,255,.22);
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.13);
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    backdrop-filter:
+        blur(11px);
+
+    -webkit-backdrop-filter:
+        blur(11px);
+
+    box-shadow:
+        0 7px 22px
+        rgba(0,0,0,.22);
+
+    transition:
+        transform .12s ease,
+        background-color .12s ease;
+}
+
+.viewer-close:active,
+.viewer-prev:active,
+.viewer-next:active{
+
+    transform:scale(.90);
+
+    background:
+        rgba(255,255,255,.24);
+}
+
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+.viewer-close{
+
+    top:15px;
+
+    right:15px;
+
+    font-size:27px;
+
+    line-height:1;
+}
+
+
+/* =====================================
+   PREVIOUS / NEXT
+===================================== */
+
+.viewer-prev{
+
+    left:12px;
+
+    top:50%;
+
+    font-size:32px;
+
+    display:none;
+}
+
+.viewer-next{
+
+    right:12px;
+
+    top:50%;
+
+    font-size:32px;
+
+    display:none;
+}
+
+
+/* =====================================
+   SWIPE ANIMATION
+===================================== */
+
+.viewer-content.swipe-next{
+
+    animation:
+        viewerSwipeNext
+        .28s
+        cubic-bezier(.22,.61,.36,1)
+        both;
+}
+
+.viewer-content.swipe-prev{
+
+    animation:
+        viewerSwipePrev
+        .28s
+        cubic-bezier(.22,.61,.36,1)
+        both;
+}
+
+@keyframes viewerSwipeNext{
+
+    0%{
+
+        opacity:.30;
+
+        transform:
+            translate3d(35px,0,0)
+            scale(.985);
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+@keyframes viewerSwipePrev{
+
+    0%{
+
+        opacity:.30;
+
+        transform:
+            translate3d(-35px,0,0)
+            scale(.985);
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+
+/* =====================================
+   EMPTY GALLERY
+===================================== */
+
+.empty-gallery{
+
+    grid-column:1/-1;
+
+    text-align:center;
+
+    padding:55px 20px;
+
+    color:#64748b;
+
+    background:
+        rgba(255,255,255,.78);
+
+    border:
+        1px solid
+        rgba(255,255,255,.9);
+
+    border-radius:19px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(15,23,42,.05);
+}
+
+.empty-gallery .empty-icon{
+
+    font-size:34px;
+
+    margin-bottom:9px;
+}
+
+.empty-gallery p{
+
+    font-size:13px;
+}
+
+
+/* =====================================
+   PAGE ANIMATION
+===================================== */
+
+#folderPage{
+
+    animation:
+        galleryEnter
+        .30s
+        ease-out;
+}
+
+@keyframes galleryEnter{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(6px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+#mediaPage{
+
+    animation:
+        mediaPageEnter
+        .25s
+        ease-out;
+}
+
+@keyframes mediaPageEnter{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(6px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =====================================
+   HOVER
+===================================== */
+
+@media(hover:hover){
+
+    .folder-card:hover{
+
+        transform:
+            translateY(-3px);
+
+        box-shadow:
+            0 12px 28px
+            rgba(30,41,59,.10);
+    }
+
+    .folder-card:hover .folder-cover img{
+
+        transform:scale(1.025);
+    }
+
+    .media-item:hover{
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 10px 25px
+            rgba(15,23,42,.10);
+    }
+
+    .media-item:hover img,
+    .media-item:hover video{
+
+        transform:scale(1.018);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:480px){
+
+    .gallery-page{
+
+        padding-left:13px;
+
+        padding-right:13px;
+    }
+
+    .folder-cover{
+
+        height:145px;
+    }
+
+    .media-item{
+
+        height:155px;
+    }
+
+    .folder-grid,
+    .media-grid{
+
+        gap:10px;
+    }
+
+    .viewer{
+
+        padding:0;
+    }
+
+    .viewer-content{
+
+        width:100vw;
+
+        height:100vh;
+
+        padding:20px 0 0;
+    }
+
+    .viewer-media{
+
+        width:100vw;
+
+        max-width:100vw;
+
+        max-height:100vh;
+
+        border-radius:0;
+    }
+
+    .viewer-details{
+
+        left:8px;
+
+        right:8px;
+
+        bottom:8px;
+
+        padding:9px 11px;
+    }
+
+}
+
+
+/* =====================================
+   REDUCE MOTION
+===================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     FOLDER PAGE
+===================================== -->
+
+<main
+    id="folderPage"
+    class="gallery-page"
+>
+
+    <button
+        class="back-button"
+        onclick="backFromFolders()"
+    >
+
+        <span class="back-arrow">
+            ‹
+        </span>
+
+        <span>
+            Back
+        </span>
+
+    </button>
+
+
+    <header class="gallery-header">
+
+        <div class="gallery-icon">
+            🖼️
+        </div>
+
+        <h1>
+            Gallery
+        </h1>
+
+        <p>
+            A little collection of memories
+        </p>
+
+    </header>
+
+
+    <section
+        id="folderGrid"
+        class="folder-grid"
+    ></section>
+
+</main>
+
+
+
+<!-- =====================================
+     MEDIA PAGE
+===================================== -->
+
+<main
+    id="mediaPage"
+    class="gallery-page media-page"
+>
+
+    <button
+        class="back-button"
+        onclick="backToFolders()"
+    >
+
+        <span class="back-arrow">
+            ‹
+        </span>
+
+        <span>
+            Back
+        </span>
+
+    </button>
+
+
+    <header class="media-header">
+
+        <div
+            id="folderIcon"
+            class="media-folder-icon"
+        >
+            📁
+        </div>
+
+        <h1 id="folderTitle">
+            Folder
+        </h1>
+
+        <p>
+            Photos & Videos
+        </p>
+
+    </header>
+
+
+    <div class="media-filter">
+
+        <button
+            class="filter-btn active"
+            onclick="setFilter('all',this)"
+        >
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="setFilter('photo',this)"
+        >
+            Photos
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="setFilter('video',this)"
+        >
+            Videos
+        </button>
+
+    </div>
+
+
+    <section
+        id="mediaGrid"
+        class="media-grid"
+    ></section>
+
+</main>
+
+
+
+<!-- =====================================
+     VIEWER
+===================================== -->
+
+<div
+    id="viewer"
+    class="viewer"
+>
+
+    <div
+        id="viewerCounter"
+        class="viewer-counter"
+    >
+        1/1
+    </div>
+
+
+    <button
+        class="viewer-close"
+        onclick="closeViewer()"
+        aria-label="Close"
+    >
+        ×
+    </button>
+
+
+    <button
+        class="viewer-prev"
+        onclick="previousMedia()"
+        aria-label="Previous"
+    >
+        ‹
+    </button>
+
+
+    <div
+        id="viewerContent"
+        class="viewer-content"
+    ></div>
+
+
+    <button
+        class="viewer-next"
+        onclick="nextMedia()"
+        aria-label="Next"
+    >
+        ›
+    </button>
+
+</div>
+
+
+
+<script>
+
+/* =====================================
+   FOLDER DATA
+===================================== */
+
+const folders = [
+
+    {
+        id:"college",
+
+        name:"My Self✨",
+
+        icon:"🌸",
+
+        cover:"https://i.ibb.co.com/1Y3VCsRs/Picsart-26-08-08-19-39-28-078.png",
+
+        media:[
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/1Y3VCsRs/Picsart-26-08-08-19-39-28-078.png",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/CK7kfmnx/Picsart-26-08-07-19-12-17-079.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/dwxCpT4T/Picsart-26-08-01-22-00-04-274.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/ynqsxLTh/Picsart-26-08-01-22-03-04-280.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/zTTLWVvM/Picsart-26-07-25-18-34-58-441.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/rfwNhNc8/Picsart-26-07-25-18-31-54-555.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/fG9G0qpg/Picsart-26-07-25-18-42-00-352.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/bMwhLPLQ/Picsart-26-07-25-18-46-09-811.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/mVcWH012/Picsart-26-07-22-17-25-27-719.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/36225vf/Picsart-26-07-22-17-22-47-879.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Ngb8jthb/IMG-20260722-WA0117.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/pj5GM5VB/Picsart-26-07-22-17-28-32-305.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/0Hf4jd0/IMG-4947.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/G3Bhw9F1/IMG-4948.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/v4VDwpXF/IMG-4949.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/8LT1VgQR/IMG-4946.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/gxSpWX5/Picsart-26-07-13-22-14-14-897.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/PzbrYXQG/Picsart-26-07-13-22-12-26-816.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/W4K569cj/Picsart-26-07-13-22-15-21-141.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/RkgyLGR2/Picsart-26-07-09-22-44-56-924.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/HLWZNmWT/Picsart-26-07-09-22-46-35-899.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xqMFHSVL/Picsart-26-07-09-22-49-44-659.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/wNhk3Zd6/Picsart-26-07-02-18-38-16-703.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/x8KrDJpM/Picsart-26-06-29-16-44-46-559.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Pss6Zg6N/IMG-3420.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/CxqQLnP/IMG-3422.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/CsM1X9S1/IMG-3411.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/MDkTL1n2/IMG-3412.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/tMPW9bHH/Picsart-26-06-23-14-19-07-164.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xtm6Vrcn/Picsart-26-06-22-17-50-39-978.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Jww2v4GT/Picsart-26-06-22-17-48-28-445.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/hxTLnkjM/Picsart-26-06-22-17-53-35-807.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/TM0qb6kL/Picsart-26-06-22-17-56-12-300.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/PsN6nTqB/Picsart-26-06-20-15-41-47-873.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/TMWFdsN6/Picsart-26-06-20-15-45-49-055.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xKBJ6nJv/Picsart-26-06-20-15-39-16-543.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/JMXjTHh/Picsart-26-06-20-15-48-37-387.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xKKDqmxk/Picsart-26-06-20-15-34-36-595.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/bjP3ftHT/20260620-114504.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/kVCntJm9/IMG-3425.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/FL9TRXHf/Picsart-26-06-12-15-39-28-096.png",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/KcdLZtLj/file-0000000011b47208bd87fc354a3a8b90.png",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/cSDNPtG9/Picsart-26-06-05-20-22-49-155.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/F4SdZS7s/Picsart-26-06-06-11-48-05-106.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/mFMZGJkw/Picsart-26-06-05-16-01-06-095.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Fkg9qw2V/Picsart-26-05-30-16-28-47-238.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/TB2nHmZD/Picsart-26-05-30-16-30-01-263.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Q3qkMJ3F/Picsart-26-05-30-16-26-35-662.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/SXxSkLJc/Picsart-26-05-30-16-23-32-578.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/V0Jwx0Pw/Picsart-26-05-30-16-00-52-837.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/wh4WnKdh/Picsart-26-05-30-16-05-19-216.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xRvzxWZ/screenshot-20260528-172100-1779981936554.png",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/5XxMt9FV/IMG-20260518-212230-887.webp",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/r238rLHY/20260515-161332.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/qMKffCNP/20260515-161326.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/MxgYByjw/20260515-155837.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/YTftHzFg/file-00000000d05872078c739ba189125f6d.png",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/3mfsG1Hz/Picsart-26-05-02-11-20-09-621.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/TDW43VRQ/IMG-20260501-194331-348.webp",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/QvmHjKKw/IMG-6654.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/MyCv7qS3/IMG-6653.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/PsB3DCp6/IMG-6655.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/8gFgWHCM/IMG-6632.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/0jCKBCFK/Picsart-26-04-28-20-12-13-538.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/hxGVrxdY/IMG-20260428-WA0009.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/3YWxxdVg/IMG-1583.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/wNvVV8t2/IMG-1581.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/7dFyX83g/IMG-20260414-WA0138.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/cXk34F2Z/IMG-20260414-WA0119.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/DPmrRN2c/IMG-20260414-WA0121.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/C5LGgYRB/IMG-20260414-WA0086.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/DfT6KB7b/Picsart-26-04-07-18-54-59-623.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/6J8PWCp7/Picsart-26-04-07-18-58-16-526.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/LzHX5kLp/Picsart-26-03-27-17-33-50-747.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/x8Ksr2S8/Picsart-26-03-27-17-29-41-786.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/6kSy6bv/IMG-20260106-063105-789.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/dsn8P2ry/IMG-20260106-063047-506.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/R51ZB52/IMG-20260106-063129-306.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/7dwwQWX3/IMG-20260210-WA0014.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/4RYmSjpz/IMG-20260210-WA0020.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/hRCkYw34/IMG-20260116-WA0080.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Wvg2SGGq/IMG-20260116-WA0043.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/206TGHGg/IMG-20260101-WA0002.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/99DWd9VG/Snapchat-231484883.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/W4sBTgH8/20260209-161922.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/4Z6chxDQ/20260209-162942.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/pBZfR8v3/20260209-161129.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/FLg4GfTv/20260209-161130.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/k2xzBqPj/Picsart-26-02-03-18-00-17-629.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/mVBwk7P9/LMC-20260203-172510-Color-boost-By-Light-Editz.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/9mjsN7wZ/IMG-0670.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/1J7Dm4h5/IMG-0153.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/ynsJydc5/IMG-0152.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/jvfQmhfq/IMG-0151.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Q350F2Fg/Picsart-26-01-11-20-05-35-271.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/SwCp8FPW/Picsart-26-01-08-16-03-31-129.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/NBmqdPW/retouch-2026010812061728.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/cKLw2vYm/Picsart-26-01-08-12-13-37-403.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Tx9dq9vX/Picsart-26-01-08-15-34-31-975.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/FLSYkWSz/Picsart-26-01-08-16-11-07-991.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/LdRT6C1j/retouch-2026010815531977.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/TMMtFh54/IMG-9741.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/PZMVChm1/IMG-9744.avif",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/mC1d5T9q/IMG-20240807-194824.webp",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/0psY6bLy/retouch-2025122019484638.png",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/mCPz8HWg/Picsart-25-12-19-14-14-05-051.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/nN1JV3zc/Picsart-25-12-14-17-14-14-154.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/j930Sr5X/Picsart-25-12-13-11-35-44-691.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/spJYFTKf/Picsart-25-12-13-11-49-17-978.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/Q328Kqr1/Picsart-25-12-13-11-54-39-498.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/PsLgcb3d/retouch-2025120520162888.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/BHb5Rw6j/20251206-144732.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/bM0M9xwF/retouch-2025120520143374.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/0RntTKwj/retouch-2025120520153363.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xqc3tkWq/retouch-2025120520155521.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/kVhGNtn3/Picsart-25-12-04-20-30-19-870.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/MyZH9vBk/Picsart-25-12-04-20-15-43-950.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/hJp4fDpg/IMG-20251123-183909-476.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/YF3KjJ6f/Picsart-25-11-19-18-50-03-352.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/xq5s0ynB/Picsart-25-11-19-18-48-42-585.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/C5mptQW9/4f7d3c95d98a025a87334a1cd5b3e94d-0.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/DH4NxFBf/1761654632435-retouch-2025101516405267.jpg",
+                title:"My Self"
+            },
+
+            {
+                type:"photo",
+                file:"https://i.ibb.co.com/DgwqypD0/20251008-111846.jpg",
+                title:"My Self"
+            }
+
+        ]
+    },
+
+
+    {
+        id:"friends",
+
+        name:"Friends",
+
+        icon:"👥",
+
+        cover:"friends-cover.jpg",
+
+        media:[
+
+            {
+                type:"photo",
+
+                file:
+                "friends-photo-1.jpg",
+
+                title:
+                "Friends"
+            },
+
+
+            {
+                type:"video",
+
+                file:
+                "friends-video-1.mp4",
+
+                title:
+                "Friends Video"
+            }
+
+        ]
+    },
+
+
+    {
+        id:"travel",
+
+        name:"Travel",
+
+        icon:"🌍",
+
+        cover:"travel-cover.jpg",
+
+        media:[
+
+            {
+                type:"photo",
+
+                file:
+                "travel-photo-1.jpg",
+
+                title:
+                "Travel Memory"
+            }
+
+        ]
+    },
+
+
+    {
+        id:"memories",
+
+        name:"Memories",
+
+        icon:"❤️",
+
+        cover:"memories-cover.jpg",
+
+        media:[
+
+            {
+                type:"photo",
+
+                file:
+                "memory-photo-1.jpg",
+
+                title:
+                "Beautiful Memory"
+            }
+
+        ]
+    }
+
+];
+
+
+/* =====================================
+   STATE
+===================================== */
+
+let selectedFolder = null;
+
+let currentMedia = [];
+
+let currentIndex = 0;
+
+let currentFilter = "all";
+
+
+/*
+   Current Gallery state:
+
+   gallery
+      ↓
+   folder
+      ↓
+   viewer
+*/
+
+let galleryState = "gallery";
+
+
+/* =====================================
+   HISTORY SETUP
+===================================== */
+
+history.replaceState(
+    {
+        page:"gallery"
+    },
+    "",
+    location.href
+);
+
+
+/* =====================================
+   SHOW FOLDERS
+===================================== */
+
+function showFolders(){
+
+    galleryState = "gallery";
+
+    selectedFolder = null;
+
+    currentMedia = [];
+
+    currentIndex = 0;
+
+    currentFilter = "all";
+
+
+    stopViewerVideo();
+
+
+    const viewer =
+        document.getElementById(
+            "viewer"
+        );
+
+
+    viewer.classList.remove(
+        "show"
+    );
+
+
+    document
+        .getElementById(
+            "folderPage"
+        )
+        .style.display = "block";
+
+
+    document
+        .getElementById(
+            "mediaPage"
+        )
+        .style.display = "none";
+
+
+    const grid =
+        document.getElementById(
+            "folderGrid"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    folders.forEach(
+        folder => {
+
+            const photos =
+                folder.media.filter(
+                    x =>
+                    x.type === "photo"
+                ).length;
+
+
+            const videos =
+                folder.media.filter(
+                    x =>
+                    x.type === "video"
+                ).length;
+
+
+            const card =
+                document.createElement(
+                    "button"
+                );
+
+
+            card.className =
+                "folder-card";
+
+
+            card.innerHTML = `
+
+                <div class="folder-cover">
+
+                    <img
+                        src="${folder.cover}"
+                        alt="${folder.name}"
+                    >
+
+                </div>
+
+
+                <div class="folder-info">
+
+                    <div>
+
+                        <h2>
+                            ${folder.name}
+                        </h2>
+
+                        <p>
+                            ${photos} Photos •
+                            ${videos} Videos
+                        </p>
+
+                    </div>
+
+
+                    <span class="folder-icon">
+                        ${folder.icon}
+                    </span>
+
+                </div>
+
+            `;
+
+
+            card.onclick = () => {
+
+                openFolder(
+                    folder.id
+                );
+
+            };
+
+
+            grid.appendChild(card);
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   OPEN FOLDER
+===================================== */
+
+function openFolder(id){
+
+    const folder =
+        folders.find(
+            f =>
+            f.id === id
+        );
+
+
+    if(!folder)return;
+
+
+    selectedFolder = folder;
+
+    currentFilter = "all";
+
+    galleryState = "folder";
+
+
+    document
+        .querySelectorAll(
+            ".filter-btn"
+        )
+        .forEach(
+            btn => {
+
+                btn.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    const allButton =
+        document.querySelector(
+            ".filter-btn"
+        );
+
+
+    if(allButton){
+
+        allButton.classList.add(
+            "active"
+        );
+
+    }
+
+
+    document
+        .getElementById(
+            "folderPage"
+        )
+        .style.display = "none";
+
+
+    document
+        .getElementById(
+            "mediaPage"
+        )
+        .style.display = "block";
+
+
+    document
+        .getElementById(
+            "folderTitle"
+        )
+        .textContent =
+            selectedFolder.name;
+
+
+    document
+        .getElementById(
+            "folderIcon"
+        )
+        .textContent =
+            selectedFolder.icon;
+
+
+    history.pushState(
+        {
+            page:"folder",
+
+            folder:id
+        },
+
+        "",
+
+        "#folder=" + id
+    );
+
+
+    renderMedia();
+
+}
+
+
+/* =====================================
+   FILTER
+===================================== */
+
+function setFilter(
+    type,
+    button
+){
+
+    currentFilter = type;
+
+
+    document
+        .querySelectorAll(
+            ".filter-btn"
+        )
+        .forEach(
+            btn => {
+
+                btn.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    renderMedia();
+
+}
+
+
+/* =====================================
+   RENDER MEDIA
+===================================== */
+
+function renderMedia(){
+
+    if(!selectedFolder)return;
+
+
+    if(
+        currentFilter === "all"
+    ){
+
+        currentMedia =
+            [
+                ...selectedFolder.media
+            ];
+
+    }
+
+    else{
+
+        currentMedia =
+            selectedFolder.media.filter(
+                item =>
+                item.type ===
+                currentFilter
+            );
+
+    }
+
+
+    const grid =
+        document.getElementById(
+            "mediaGrid"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    if(
+        currentMedia.length === 0
+    ){
+
+        grid.innerHTML = `
+
+            <div class="empty-gallery">
+
+                <div class="empty-icon">
+                    🖼️
+                </div>
+
+                <p>
+                    No media available
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    currentMedia.forEach(
+        (item,index) => {
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+
+            card.className =
+                "media-item";
+
+
+            if(
+                item.type === "photo"
+            ){
+
+                card.innerHTML = `
+
+                    <img
+                        src="${item.file}"
+                        alt="${item.title}"
+                    >
+
+                    <div class="media-caption">
+                        ${item.title}
+                    </div>
+
+                `;
+
+            }
+
+            else{
+
+                card.innerHTML = `
+
+                    <video
+                        src="${item.file}"
+                        poster="${item.poster || ""}"
+                        muted
+                        playsinline
+                        preload="metadata"
+                    ></video>
+
+
+                    <span class="play-button">
+                        ▶
+                    </span>
+
+
+                    <span class="video-label">
+                        VIDEO
+                    </span>
+
+
+                    <div class="media-caption">
+                        ${item.title}
+                    </div>
+
+                `;
+
+            }
+
+
+            card.onclick = () => {
+
+                openViewer(
+                    index
+                );
+
+            };
+
+
+            grid.appendChild(card);
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   STOP ALL VIEWER VIDEOS
+===================================== */
+
+function stopViewerVideo(){
+
+    const videos =
+        document.querySelectorAll(
+            "#viewerContent video"
+        );
+
+
+    videos.forEach(
+        video => {
+
+            try{
+
+                video.pause();
+
+                video.currentTime = 0;
+
+                video.removeAttribute(
+                    "src"
+                );
+
+                video.load();
+
+            }
+
+            catch(error){
+
+                console.log(
+                    "Video stop error:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   UPDATE VIEWER COUNTER
+===================================== */
+function updateViewerCounter(){
+
+    const counter =
+        document.getElementById("viewerCounter");
+
+    if(!counter) return;
+
+    const total =
+        selectedFolder.media.length;
+
+    counter.textContent =
+        (currentIndex + 1) +
+        " / " +
+        total;
+}
+  
+  /*
+function updateViewerCounter(){
+
+    const counter =
+        document.getElementById(
+            "viewerCounter"
+        );
+
+
+    if(!counter)return;
+
+
+    if(!currentMedia.length){
+
+        counter.textContent =
+            "0/0";
+
+        return;
+
+    }
+
+
+    counter.textContent =
+        (
+            currentIndex + 1
+        ) +
+        "/" +
+        currentMedia.length;
+
+}
+
+
+/* =====================================
+   OPEN VIEWER
+===================================== */
+
+function openViewer(index){
+
+    if(
+        !currentMedia.length
+    ){
+
+        return;
+
+    }
+
+
+    currentIndex = index;
+
+    galleryState = "viewer";
+
+
+    renderViewer();
+
+
+    document
+        .getElementById(
+            "viewer"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    history.pushState(
+        {
+            page:"viewer",
+
+            folder:
+                selectedFolder.id,
+
+            media:index
+        },
+
+        "",
+
+        "#folder=" +
+        selectedFolder.id +
+        "&media=" +
+        index
+    );
+
+}
+
+
+/* =====================================
+   RENDER VIEWER
+===================================== */
+
+function renderViewer(){
+
+    stopViewerVideo();
+
+
+    const item =
+        currentMedia[
+            currentIndex
+        ];
+
+
+    if(!item)return;
+
+
+    updateViewerCounter();
+
+
+    const content =
+        document.getElementById(
+            "viewerContent"
+        );
+
+
+    content.classList.remove(
+        "swipe-next",
+        "swipe-prev"
+    );
+
+
+    if(
+        item.type === "photo"
+    ){
+
+        content.innerHTML = `
+
+            <img
+                class="viewer-media"
+                src="${item.file}"
+                alt="${item.title}"
+            >
+
+
+            <div class="viewer-details">
+
+                <h2>
+                    ${item.title}
+                </h2>
+
+                <p>
+                    ${currentIndex + 1}
+                    /
+                    ${currentMedia.length}
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+    else{
+
+        content.innerHTML = `
+
+            <video
+                class="viewer-media"
+                src="${item.file}"
+                poster="${item.poster || ""}"
+                controls
+                autoplay
+                playsinline
+            ></video>
+
+
+            <div class="viewer-details">
+
+                <h2>
+                    ${item.title}
+                </h2>
+
+                <p>
+                    ${currentIndex + 1}
+                    /
+                    ${currentMedia.length}
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================
+   SWIPE ANIMATION
+===================================== */
+
+function playSwipeAnimation(
+    direction
+){
+
+    const content =
+        document.getElementById(
+            "viewerContent"
+        );
+
+
+    if(!content)return;
+
+
+    content.classList.remove(
+        "swipe-next",
+        "swipe-prev"
+    );
+
+
+    void content.offsetWidth;
+
+
+    if(
+        direction === "next"
+    ){
+
+        content.classList.add(
+            "swipe-next"
+        );
+
+    }
+
+    else{
+
+        content.classList.add(
+            "swipe-prev"
+        );
+
+    }
+
+
+    content.addEventListener(
+        "animationend",
+
+        function(){
+
+            content.classList.remove(
+                "swipe-next",
+                "swipe-prev"
+            );
+
+        },
+
+        {
+            once:true
+        }
+    );
+
+}
+
+
+/* =====================================
+   NEXT MEDIA
+===================================== */
+
+function nextMedia(){
+
+    if(
+        !currentMedia.length
+    ){
+
+        return;
+
+    }
+
+
+    stopViewerVideo();
+
+
+    currentIndex++;
+
+
+    if(
+        currentIndex >=
+        currentMedia.length
+    ){
+
+        currentIndex = 0;
+
+    }
+
+
+    renderViewer();
+
+
+    updateViewerCounter();
+
+
+    requestAnimationFrame(
+        () => {
+
+            playSwipeAnimation(
+                "next"
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   PREVIOUS MEDIA
+===================================== */
+
+function previousMedia(){
+
+    if(
+        !currentMedia.length
+    ){
+
+        return;
+
+    }
+
+
+    stopViewerVideo();
+
+
+    currentIndex--;
+
+
+    if(
+        currentIndex < 0
+    ){
+
+        currentIndex =
+            currentMedia.length - 1;
+
+    }
+
+
+    renderViewer();
+
+
+    updateViewerCounter();
+
+
+    requestAnimationFrame(
+        () => {
+
+            playSwipeAnimation(
+                "prev"
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   CLOSE VIEWER
+===================================== */
+
+function closeViewer(){
+
+    const viewer =
+        document.getElementById(
+            "viewer"
+        );
+
+
+    if(
+        viewer.classList.contains(
+            "show"
+        )
+    ){
+
+        history.back();
+
+    }
+
+}
+
+
+/* =====================================
+   BACK TO FOLDERS
+===================================== */
+
+function backToFolders(){
+
+    stopViewerVideo();
+
+
+    if(
+        galleryState === "folder"
+    ){
+
+        history.back();
+
+    }
+
+}
+
+
+/* =====================================
+   BACK FROM FOLDER LIST
+===================================== */
+
+function backFromFolders(){
+
+    stopViewerVideo();
+
+
+    if(
+        typeof window.goHome ===
+        "function"
+    ){
+
+        window.goHome();
+
+        return;
+
+    }
+
+
+    if(
+        typeof window.showHome ===
+        "function"
+    ){
+
+        window.showHome();
+
+        return;
+
+    }
+
+
+    history.back();
+
+}
+
+
+/* =====================================
+   BROWSER / PHONE BACK
+===================================== */
+
+window.addEventListener(
+    "popstate",
+    function(event){
+
+        const state =
+            event.state;
+
+
+        const viewer =
+            document.getElementById(
+                "viewer"
+            );
+
+
+        /* ================================
+           VIEWER
+        ================================ */
+
+        if(
+            state &&
+            state.page === "viewer"
+        ){
+
+            const folder =
+                folders.find(
+                    f =>
+                    f.id ===
+                    state.folder
+                );
+
+
+            if(!folder)return;
+
+
+            selectedFolder =
+                folder;
+
+
+            currentFilter =
+                "all";
+
+
+            currentMedia =
+                [
+                    ...folder.media
+                ];
+
+
+            currentIndex =
+                Number(
+                    state.media
+                ) || 0;
+
+
+            galleryState =
+                "viewer";
+
+
+            document
+                .getElementById(
+                    "folderPage"
+                )
+                .style.display =
+                "none";
+
+
+            document
+                .getElementById(
+                    "mediaPage"
+                )
+                .style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "folderTitle"
+                )
+                .textContent =
+                folder.name;
+
+
+            document
+                .getElementById(
+                    "folderIcon"
+                )
+                .textContent =
+                folder.icon;
+
+
+            renderMedia();
+
+            renderViewer();
+
+
+            viewer.classList.add(
+                "show"
+            );
+
+
+            return;
+
+        }
+
+
+        /* ================================
+           FOLDER
+        ================================ */
+
+        if(
+            state &&
+            state.page === "folder"
+        ){
+
+            stopViewerVideo();
+
+
+            const folder =
+                folders.find(
+                    f =>
+                    f.id ===
+                    state.folder
+                );
+
+
+            if(!folder)return;
+
+
+            selectedFolder =
+                folder;
+
+
+            currentFilter =
+                "all";
+
+
+            currentMedia =
+                [
+                    ...folder.media
+                ];
+
+
+            currentIndex = 0;
+
+            galleryState =
+                "folder";
+
+
+            viewer.classList.remove(
+                "show"
+            );
+
+
+            document
+                .getElementById(
+                    "folderPage"
+                )
+                .style.display =
+                "none";
+
+
+            document
+                .getElementById(
+                    "mediaPage"
+                )
+                .style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "folderTitle"
+                )
+                .textContent =
+                folder.name;
+
+
+            document
+                .getElementById(
+                    "folderIcon"
+                )
+                .textContent =
+                folder.icon;
+
+
+            document
+                .querySelectorAll(
+                    ".filter-btn"
+                )
+                .forEach(
+                    btn => {
+
+                        btn.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+            const allButton =
+                document.querySelector(
+                    ".filter-btn"
+                );
+
+
+            if(allButton){
+
+                allButton.classList.add(
+                    "active"
+                );
+
+            }
+
+
+            renderMedia();
+
+
+            return;
+
+        }
+
+
+        /* ================================
+           GALLERY
+        ================================ */
+
+        if(
+            state &&
+            state.page === "gallery"
+        ){
+
+            stopViewerVideo();
+
+
+            viewer.classList.remove(
+                "show"
+            );
+
+
+            galleryState =
+                "gallery";
+
+
+            showFolders();
+
+
+            return;
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   PHONE SWIPE
+===================================== */
+
+let touchStartX = 0;
+
+let touchStartY = 0;
+
+
+const viewer =
+    document.getElementById(
+        "viewer"
+    );
+
+
+viewer.addEventListener(
+    "touchstart",
+
+    function(e){
+
+        if(
+            !viewer.classList.contains(
+                "show"
+            )
+        ){
+
+            return;
+
+        }
+
+
+        touchStartX =
+            e.changedTouches[0]
+            .screenX;
+
+
+        touchStartY =
+            e.changedTouches[0]
+            .screenY;
+
+    },
+
+    {
+        passive:true
+    }
+);
+
+
+viewer.addEventListener(
+    "touchend",
+
+    function(e){
+
+        if(
+            !viewer.classList.contains(
+                "show"
+            )
+        ){
+
+            return;
+
+        }
+
+
+        const touchEndX =
+            e.changedTouches[0]
+            .screenX;
+
+
+        const touchEndY =
+            e.changedTouches[0]
+            .screenY;
+
+
+        const distanceX =
+            touchEndX -
+            touchStartX;
+
+
+        const distanceY =
+            touchEndY -
+            touchStartY;
+
+
+        if(
+            Math.abs(distanceX) < 50
+        ){
+
+            return;
+
+        }
+
+
+        if(
+            Math.abs(distanceY) >
+            Math.abs(distanceX)
+        ){
+
+            return;
+
+        }
+
+
+        if(
+            distanceX < 0
+        ){
+
+            nextMedia();
+
+        }
+
+        else{
+
+            previousMedia();
+
+        }
+
+    },
+
+    {
+        passive:true
+    }
+);
+
+
+/* =====================================
+   KEYBOARD
+===================================== */
+
+document.addEventListener(
+    "keydown",
+
+    function(e){
+
+        const viewer =
+            document.getElementById(
+                "viewer"
+            );
+
+
+        if(
+            !viewer.classList.contains(
+                "show"
+            )
+        ){
+
+            return;
+
+        }
+
+
+        if(
+            e.key === "ArrowRight"
+        ){
+
+            nextMedia();
+
+        }
+
+
+        if(
+            e.key === "ArrowLeft"
+        ){
+
+            previousMedia();
+
+        }
+
+
+        if(
+            e.key === "Escape"
+        ){
+
+            closeViewer();
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   START GALLERY
+===================================== */
+
+showFolders();
+
+</script>
+
+</body>
+
+</html>

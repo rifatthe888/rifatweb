@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>My Friends</title>
+
+  <style>
+
+/* =========================================================
+   FRIENDS PAGE — PREMIUM LOVE GLASS VIBE
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:auto;
+    min-height:100%;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#1e293b;
+
+    background:
+        radial-gradient(
+            circle at 8% 8%,
+            rgba(244,114,182,.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 92% 12%,
+            rgba(139,92,246,.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(59,130,246,.18),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #fff1f7 0%,
+            #f5f0ff 48%,
+            #eef6ff 100%
+        );
+
+    background-attachment:fixed;
+}
+
+
+/* =========================================================
+   SMALL TEXT
+========================================================= */
+
+.others-text{
+    grid-column:1 / -1;
+    text-align:center;
+    margin-top:2px;
+    color:#a85578;
+    font-size:11px;
+    font-weight:600;
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+    width:100%;
+    max-width:620px;
+    margin:0 auto;
+    padding:18px 15px 60px;
+    position:relative;
+}
+
+.page-section{
+    display:none;
+}
+
+.page-section.active{
+    display:block;
+    animation:pageIn .25s ease-out;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.back-button{
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    border:0;
+    background:rgba(255,255,255,.45);
+
+    color:#db2777;
+
+    cursor:pointer;
+
+    padding:7px 10px;
+    border-radius:12px;
+
+    transition:
+        transform .12s ease,
+        background-color .12s ease;
+}
+
+.back-button:active{
+    transform:scale(.94);
+}
+
+.back-arrow{
+    font-size:31px;
+    line-height:20px;
+}
+
+.back-text{
+    font-size:14px;
+    font-weight:700;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    text-align:center;
+    padding:18px 0 28px;
+}
+
+.header-icon{
+    width:62px;
+    height:62px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbcfe8,
+            #ddd6fe,
+            #bfdbfe
+        );
+
+    border:1px solid rgba(255,255,255,.85);
+
+    font-size:29px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(219,39,119,.12);
+}
+
+.header h1{
+    margin-top:13px;
+    font-size:27px;
+    font-weight:800;
+
+    background:
+        linear-gradient(
+            90deg,
+            #db2777,
+            #9333ea,
+            #4f46e5
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.header p{
+    margin-top:5px;
+    font-size:13px;
+    color:#7c6b82;
+}
+
+
+/* =========================================================
+   CATEGORY GRID
+========================================================= */
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+
+/* =========================================================
+   CATEGORY CARD
+========================================================= */
+
+.category-card{
+    min-height:155px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:17px;
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,.78);
+
+    color:#1e293b;
+    text-align:center;
+
+    cursor:pointer;
+
+    position:relative;
+    overflow:hidden;
+
+    box-shadow:
+        0 9px 25px
+        rgba(139,92,246,.10);
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+}
+
+/* HOME PAGE — SMALL BOTTOM LOVE */
+.category-card::after{
+    content:"♥";
+
+    position:absolute;
+    right:9px;
+    bottom:4px;
+
+    font-size:24px;
+
+    opacity:.08;
+
+    pointer-events:none;
+}
+
+/* =========================================================
+   CATEGORY COLORS
+========================================================= */
+
+.category-card:nth-child(1){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,228,238,.92),
+            rgba(252,231,243,.68),
+            rgba(245,208,254,.72)
+        );
+}
+
+.category-card:nth-child(2){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(224,242,254,.92),
+            rgba(219,234,254,.70),
+            rgba(237,233,254,.75)
+        );
+}
+
+.category-card:nth-child(3){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(254,226,226,.92),
+            rgba(254,215,226,.68),
+            rgba(250,232,255,.72)
+        );
+}
+
+.category-card:nth-child(4){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(254,249,195,.82),
+            rgba(254,240,138,.45),
+            rgba(252,231,243,.70)
+        );
+}
+
+.category-card:nth-child(5){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(237,233,254,.92),
+            rgba(221,214,254,.65),
+            rgba(219,234,254,.70)
+        );
+}
+
+.category-card:nth-child(6){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(220,252,231,.88),
+            rgba(209,250,229,.62),
+            rgba(224,242,254,.72)
+        );
+}
+
+.category-card:active{
+    transform:scale(.97);
+}
+
+
+/* =========================================================
+   CATEGORY ICON
+========================================================= */
+
+.category-icon{
+    width:53px;
+    height:53px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:17px;
+
+    font-size:25px;
+    margin-bottom:13px;
+
+    position:relative;
+    z-index:1;
+
+    box-shadow:
+        0 5px 13px
+        rgba(100,80,120,.08);
+}
+
+.academic-icon{
+    background:linear-gradient(135deg,#fbcfe8,#ddd6fe);
+}
+
+.online-icon{
+    background:linear-gradient(135deg,#bae6fd,#c4b5fd);
+}
+
+.family-icon{
+    background:linear-gradient(135deg,#fecdd3,#fbcfe8);
+}
+
+.primary-icon{
+    background:linear-gradient(135deg,#fde68a,#fbcfe8);
+}
+
+.school-icon{
+    background:linear-gradient(135deg,#ddd6fe,#c4b5fd);
+}
+
+.university-icon{
+    background:linear-gradient(135deg,#bbf7d0,#bae6fd);
+}
+
+.category-card h2{
+    font-size:16px;
+    line-height:1.25;
+
+    position:relative;
+    z-index:1;
+}
+
+.category-card p{
+    margin-top:5px;
+    font-size:10px;
+    color:#7c6b82;
+
+    position:relative;
+    z-index:1;
+}
+
+
+/* =========================================================
+   SUB GRID
+========================================================= */
+
+.sub-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+
+/* =========================================================
+   SUB CARD
+========================================================= */
+
+.sub-card{
+    min-height:145px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:15px;
+
+    border-radius:21px;
+    border:1px solid rgba(255,255,255,.78);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.72),
+            rgba(245,208,254,.45),
+            rgba(219,234,254,.55)
+        );
+
+    color:#1e293b;
+    cursor:pointer;
+    text-align:center;
+
+    box-shadow:
+        0 8px 23px
+        rgba(139,92,246,.09);
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+}
+
+.sub-card:active{
+    transform:scale(.97);
+}
+
+
+/* =========================================================
+   SUB ICON
+========================================================= */
+
+.sub-icon{
+    width:52px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:17px;
+
+    font-size:25px;
+    margin-bottom:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbcfe8,
+            #ddd6fe
+        );
+
+    box-shadow:
+        0 5px 13px
+        rgba(139,92,246,.10);
+}
+
+.sub-card:nth-child(even) .sub-icon{
+    background:
+        linear-gradient(
+            135deg,
+            #bfdbfe,
+            #ddd6fe
+        );
+}
+
+.sub-card h3{
+    font-size:15px;
+}
+
+.sub-card p{
+    margin-top:5px;
+    font-size:10px;
+    color:#7c6b82;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.section-header{
+    text-align:center;
+    padding:18px 0 22px;
+}
+
+.section-header .header-icon{
+    margin:0 auto 13px;
+}
+
+.section-header h2{
+    font-size:22px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #db2777,
+            #9333ea
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.section-header p{
+    margin-top:5px;
+    color:#7c6b82;
+    font-size:12px;
+}
+
+
+/* =========================================================
+   GENDER
+========================================================= */
+
+.gender-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.gender-card{
+    min-height:155px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:15px;
+
+    border-radius:23px;
+    border:1px solid rgba(255,255,255,.80);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,228,238,.88),
+            rgba(237,233,254,.62),
+            rgba(219,234,254,.62)
+        );
+
+    color:#1e293b;
+    text-align:center;
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 24px
+        rgba(219,39,119,.09);
+}
+
+.gender-card:nth-child(2){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(219,234,254,.90),
+            rgba(237,233,254,.70),
+            rgba(224,242,254,.65)
+        );
+}
+
+.gender-card:active{
+    transform:scale(.97);
+}
+
+.gender-icon{
+    width:58px;
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:19px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbcfe8,
+            #ddd6fe
+        );
+
+    font-size:28px;
+    margin-bottom:13px;
+
+    box-shadow:
+        0 6px 15px
+        rgba(139,92,246,.10);
+}
+
+.gender-card:nth-child(2) .gender-icon{
+    background:
+        linear-gradient(
+            135deg,
+            #bfdbfe,
+            #c4b5fd
+        );
+}
+
+.gender-card h2{
+    font-size:16px;
+}
+
+.gender-card p{
+    margin-top:5px;
+    font-size:10px;
+    color:#7c6b82;
+}
+
+
+/* =========================================================
+   FRIEND LIST
+========================================================= */
+
+.friend-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+
+/* =========================================================
+   FRIEND CARD
+========================================================= */
+
+.friend-card{
+    width:100%;
+    min-height:185px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+
+    padding:12px 9px;
+
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,.82);
+
+    color:#1e293b;
+    text-align:center;
+    cursor:pointer;
+
+    position:relative;
+    overflow:hidden;
+
+    box-shadow:
+        0 8px 24px
+        rgba(139,92,246,.09);
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+}
+
+
+/* =========================================================
+   FRIEND COLORS
+========================================================= */
+
+.friend-card:nth-child(4n+1){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,228,238,.92),
+            rgba(252,231,243,.66),
+            rgba(237,233,254,.65)
+        );
+}
+
+.friend-card:nth-child(4n+2){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(224,242,254,.92),
+            rgba(219,234,254,.68),
+            rgba(237,233,254,.70)
+        );
+}
+
+.friend-card:nth-child(4n+3){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(237,233,254,.92),
+            rgba(245,208,254,.62),
+            rgba(252,231,243,.68)
+        );
+}
+
+.friend-card:nth-child(4n+4){
+    background:
+        linear-gradient(
+            145deg,
+            rgba(254,226,226,.90),
+            rgba(255,228,230,.65),
+            rgba(219,234,254,.62)
+        );
+}
+
+.friend-card::after{
+    content:"♡";
+
+    position:absolute;
+    right:7px;
+    top:5px;
+
+    font-size:20px;
+    color:#db2777;
+    opacity:.13;
+
+    pointer-events:none;
+}
+
+.friend-card:active{
+    transform:scale(.97);
+}
+
+
+/* =========================================================
+   FRIEND PHOTO
+========================================================= */
+
+.friend-photo{
+    width:92px;
+    height:92px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    background:#fce7f3;
+
+    margin-bottom:9px;
+
+    border:3px solid rgba(255,255,255,.90);
+
+    box-shadow:
+        0 0 0 3px rgba(236,72,153,.10),
+        0 7px 18px rgba(100,80,120,.14);
+}
+
+.friend-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+/* =========================================================
+   FRIEND INFO
+========================================================= */
+
+.friend-info{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    min-width:0;
+}
+
+.friend-badges{
+    display:flex;
+    justify-content:center;
+
+    width:100%;
+    margin-bottom:7px;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.badge{
+    display:inline-block;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fce7f3,
+            #ede9fe
+        );
+
+    color:#be185d;
+
+    font-size:8px;
+    font-weight:700;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+    max-width:100%;
+
+    border:1px solid rgba(236,72,153,.10);
+}
+
+
+/* =========================================================
+   NAME
+========================================================= */
+
+.friend-info h3{
+    width:90%;
+
+    padding:7px 5px;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(251,207,232,.82),
+            rgba(221,214,254,.72)
+        );
+
+    color:#9d174d;
+
+    font-size:14px;
+    font-weight:800;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+
+/* =========================================================
+   ONLINE META
+========================================================= */
+
+.online-friend-meta{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:4px;
+
+    width:100%;
+    margin-bottom:7px;
+}
+
+.online-intro{
+    display:inline-block;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dcfce7,
+            #dbeafe
+        );
+
+    color:#047857;
+
+    font-size:8px;
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+.online-since{
+    font-size:9px;
+    color:#7c6b82;
+    font-weight:600;
+}
+
+.friend-relation{
+    display:inline-block;
+
+    padding:4px 8px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dbeafe,
+            #ede9fe
+        );
+
+    color:#4f46e5;
+
+    font-size:8px;
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+
+/* =========================================================
+   POPUP OVERLAY
+========================================================= */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(88,28,135,.20);
+
+    z-index:9999;
+}
+
+.popup-overlay.show{
+    display:flex;
+}
+
+
+/* =========================================================
+   POPUP
+========================================================= */
+
+.popup{
+    width:100%;
+    max-width:350px;
+
+    padding:22px 20px 20px;
+
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #fce7f3,
+            #ede9fe,
+            #e0f2fe
+        );
+
+    border:1px solid rgba(255,255,255,.90);
+
+    text-align:center;
+
+    box-shadow:
+        0 22px 55px
+        rgba(124,58,237,.20);
+
+    animation:popupIn .20s ease-out;
+}
+
+@keyframes popupIn{
+    from{
+        opacity:0;
+        transform:scale(.97) translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+
+/* =========================================================
+   POPUP PROFILE
+========================================================= */
+
+.popup-profile-photo{
+    width:70px;
+    height:70px;
+
+    margin:auto;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    background:#fce7f3;
+
+    border:3px solid #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(236,72,153,.10),
+        0 7px 18px rgba(100,80,120,.13);
+}
+
+.popup-profile-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.popup h2{
+    margin-top:12px;
+    font-size:18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #db2777,
+            #9333ea
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.popup-private{
+    margin-top:5px;
+    font-size:11px;
+    color:#8b7185;
+}
+
+.popup p{
+    margin-top:9px;
+
+    color:#6b6070;
+
+    font-size:13px;
+    line-height:1.5;
+}
+
+
+/* =========================================================
+   POPUP BUTTON
+========================================================= */
+
+.popup button{
+    width:100%;
+
+    margin-top:18px;
+    padding:11px;
+
+    border:0;
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #db2777,
+            #9333ea,
+            #6366f1
+        );
+
+    color:#ffffff;
+
+    font-size:14px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 7px 18px
+        rgba(219,39,119,.16);
+}
+
+.popup button:active{
+    transform:scale(.96);
+}
+
+
+/* =========================================================
+   NORMAL POPUP ICON
+========================================================= */
+
+.normal-popup-icon{
+    width:58px;
+    height:58px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:19px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbcfe8,
+            #ddd6fe,
+            #bfdbfe
+        );
+
+    font-size:27px;
+
+    box-shadow:
+        0 7px 16px
+        rgba(139,92,246,.10);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:480px){
+
+    .page{
+        padding-left:12px;
+        padding-right:12px;
+    }
+
+    .category-grid,
+    .sub-grid,
+    .gender-grid,
+    .friend-list{
+        gap:10px;
+    }
+
+    .category-card{
+        min-height:145px;
+        padding:14px;
+        border-radius:20px;
+    }
+
+    .sub-card{
+        min-height:140px;
+        border-radius:20px;
+    }
+
+    .gender-card{
+        min-height:145px;
+    }
+
+    .friend-card{
+        min-height:175px;
+        padding:10px 7px;
+    }
+
+    .friend-photo{
+        width:82px;
+        height:82px;
+    }
+
+    .friend-info h3{
+        font-size:13px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+
+@media(max-width:350px){
+
+    .category-grid,
+    .sub-grid,
+    .gender-grid,
+    .friend-list{
+        gap:7px;
+    }
+
+    .category-card{
+        min-height:138px;
+    }
+
+    .friend-card{
+        min-height:168px;
+    }
+
+    .friend-photo{
+        width:76px;
+        height:76px;
+    }
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .page-section.active,
+    .popup{
+        animation:none !important;
+    }
+
+    .category-card,
+    .sub-card,
+    .friend-card,
+    .back-button{
+        transition:none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<section id="friendsHome"
+         class="page-section active">
+
+    <button class="back-button"
+            onclick="goMainBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <section class="header">
+
+        <div class="header-icon">👥</div>
+
+        <h1>My Friends</h1>
+
+        <p>Digital Friends Profile Book</p>
+
+    </section>
+
+    <section class="category-grid">
+
+        <button class="category-card"
+                onclick="navigateTo('academicHome')">
+
+            <div class="category-icon academic-icon">🎓</div>
+
+            <h2>Academic Friends</h2>
+
+            <p>School & college friends</p>
+
+        </button>
+
+        <button class="category-card"
+                onclick="navigateTo('onlineHome')">
+
+            <div class="category-icon online-icon">🌐</div>
+
+            <h2>Online Friends</h2>
+
+            <p>Online connections</p>
+
+        </button>
+
+        <button class="category-card"
+                onclick="showInfoPopup(
+                    'family',
+                    '👨‍👩‍👧',
+                    'Family, Relatives & Cousins',
+                    'This section is currently private.'
+                )">
+
+            <div class="category-icon family-icon">👨‍👩‍👧</div>
+
+            <h2>Family & Relatives</h2>
+
+            <p>& cousins</p>
+
+        </button>
+
+        <div class="others-text">
+            + Others
+        </div>
+
+    </section>
+
+</section>
+
+<section id="academicHome"
+         class="page-section">
+
+    <button class="back-button"
+            onclick="navigateBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <section class="section-header">
+
+        <div class="header-icon">🎓</div>
+
+        <h2>Academic Friends</h2>
+
+        <p>Friends from my academic life</p>
+
+    </section>
+
+    <section class="sub-grid">
+
+        <button class="sub-card"
+                onclick="navigateTo('collegeFriends')">
+
+            <div class="sub-icon">🏣</div>
+
+            <h3>College Friends</h3>
+
+            <p>My college friends</p>
+
+        </button>
+
+        <button class="sub-card"
+                onclick="showInfoPopup(
+                    'university',
+                    '🎓',
+                    'University Friends',
+                    'Not started yet.'
+                )">
+
+            <div class="sub-icon university-icon">🏛️</div>
+
+            <h3>University Friends</h3>
+
+            <p>University connections</p>
+
+        </button>
+
+        <button class="sub-card"
+                onclick="showInfoPopup(
+                    'highschool',
+                    '🏫',
+                    'No High School Friends Available',
+                    'All are selfies.'
+                )">
+
+            <div class="sub-icon school-icon">🏫</div>
+
+            <h3>High School Friends</h3>
+
+            <p>School friends</p>
+
+        </button>
+
+        <button class="sub-card"
+                onclick="navigateTo('primaryHome')">
+
+            <div class="sub-icon primary-icon">📚</div>
+
+            <h3>Primary School Friends</h3>
+
+            <p>Primary school friends</p>
+
+        </button>
+
+    </section>
+
+</section>
+
+<section id="primaryHome"
+         class="page-section">
+
+    <button class="back-button"
+            onclick="navigateBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <section class="section-header">
+
+        <div class="header-icon">📚</div>
+
+        <h2>Primary School Friends</h2>
+
+        <p>My primary school friends</p>
+
+    </section>
+
+    <section class="gender-grid">
+
+        <button class="gender-card"
+                onclick="showInfoPopup(
+                    'primaryboys',
+                    '👦',
+                    'Primary School Friends',
+                    'Primary school friends are currently freezed.'
+                )">
+
+            <div class="gender-icon">👦</div>
+
+            <h2>Boys</h2>
+
+            <p>Primary school boy friends</p>
+
+        </button>
+
+        <button class="gender-card"
+                onclick="showInfoPopup(
+                    'primarygirls',
+                    '👧',
+                    ' I dont have any friendship with any girl',
+                    'No Girl available ❌.'
+                )">
+
+            <div class="gender-icon">👧</div>
+
+            <h2>Girls</h2>
+
+            <p> No Girl Available 🚫 </p>
+
+        </button>
+
+    </section>
+
+</section>
+
+<section id="collegeFriends"
+         class="page-section">
+
+    <button class="back-button"
+            onclick="navigateBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <div class="section-header">
+
+        <div class="header-icon">🎓</div>
+
+        <h2>College Friends</h2>
+
+        <p>My college friends</p>
+
+    </div>
+
+    <section class="gender-grid">
+
+        <button class="gender-card"
+                onclick="navigateTo('collegeBoys')">
+
+            <div class="gender-icon">👦</div>
+
+            <h2>Boys</h2>
+
+            <p>My college boy friends</p>
+
+        </button>
+
+        <button class="gender-card"
+                onclick="showCollegeGirlsPopup()">
+
+            <div class="gender-icon">👧</div>
+
+            <h2>Girls</h2>
+
+            <p>Girls not allow</p>
+
+        </button>
+
+    </section>
+
+</section>
+
+<section id="collegeBoys"
+         class="page-section">
+
+    <button class="back-button"
+            onclick="navigateBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <div class="section-header">
+
+        <div class="header-icon">👦</div>
+
+        <h2>College Boys</h2>
+
+        <p>My college boy friends</p>
+
+    </div>
+
+    <div class="friend-list">
+
+        <!-- Israel -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Zubayer',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/W4xfkZpC/1786945804767.jpg"
+                     alt="Zubayer">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Zubayer</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Zubair -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Israfil',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/xSyRN73T/1786945824255.jpg"
+                     alt="Israfil">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Israfil</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Rojib -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Ayon',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/cSDHxLbj/IMG-3414.avif"
+                     alt="Ayon">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Ayon</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Salman -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Salman',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/LXDZVfkt/Picsart-26-08-17-12-03-31-527.jpg"
+                     alt="Salman">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Salman</h3>
+
+            </div>
+
+        </button>
+<!-- Ayon -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Rojib',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/twWbZ0Dw/Picsart-26-08-17-12-03-48-365.png"
+                     alt="Rojib">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Rojib</h3>
+
+            </div>
+
+        </button>
+        <!-- Farid -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Farid',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/Ld5kFNwm/1786945777041.jpg"
+                     alt="Farid">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Farid</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Dip -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Dip',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/CpHKnnMR/1786945989525.jpg"
+                     alt="Dip">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Dip</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Shamim -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Shamim',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/v60s7xHV/1786945962467.jpg"
+                     alt="Shamim">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Shamim</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Mehedi -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Mehedi',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/nhyv7TX/1786945882113.jpg"
+                     alt="Mehedi">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Mehedi</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Zahid -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Zahid',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/whpgSd3Q/1786946073824.jpg"
+                     alt="Zahid">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Zahid</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Rashidul -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Rashidul',
+                    'College Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+                <img src="https://i.ibb.co.com/WpYfwmjG/1786945857433.jpg"
+                     alt="Rashidul">
+            </div>
+
+            <div class="friend-info">
+
+                <div class="friend-badges">
+                    <span class="badge">👤 Friend</span>
+                </div>
+
+                <h3>Rashidul</h3>
+
+            </div>
+
+        </button>
+
+        
+
+        <div class="others-text">
+            + and also Others
+        </div>
+
+    </div>
+
+</section>
+
+<section id="onlineHome"
+         class="page-section">
+
+    <button class="back-button"
+            onclick="navigateBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <section class="header">
+
+        <div class="header-icon">🌐</div>
+
+        <h1>Online Friends</h1>
+
+        <p>My online friends</p>
+
+    </section>
+
+    <section class="gender-grid">
+
+        <button class="gender-card"
+                onclick="navigateTo('onlineBoys')">
+
+            <div class="gender-icon">👦</div>
+
+            <h2>Online Boys</h2>
+
+            <p>My online boy friends</p>
+
+        </button>
+
+        <button class="gender-card"
+                onclick="showGirlsPopup()">
+
+            <div class="gender-icon">👧</div>
+
+            <h2>Online Girls</h2>
+
+            <p>No Girls allow❌</p>
+
+        </button>
+
+    </section>
+
+</section>
+
+<section id="onlineBoys"
+         class="page-section">
+
+    <button class="back-button"
+            onclick="navigateBack()">
+
+        <span class="back-arrow">‹</span>
+
+        <span class="back-text">Back</span>
+
+    </button>
+
+    <div class="section-header">
+
+        <div class="header-icon">👦</div>
+
+        <h2>Online Boys</h2>
+
+        <p>My online boy friends</p>
+
+    </div>
+
+    <div class="friend-list">
+
+        <!-- Tanvir -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Tanvir',
+                    'Online Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+
+                <img src="https://i.ibb.co.com/XZYD30wV/Picsart-26-08-17-11-38-45-950.jpg"
+                     alt="Tanvir">
+
+            </div>
+
+            <div class="friend-info">
+
+                <div class="online-friend-meta">
+<span class="friend-relation">
+                        👥 Vai + Friend
+                    </span>
+                    <span class="online-intro">
+                        🎮 Free Fire Game থেকে পরিচয়
+                    </span>
+
+                    <span class="online-since">
+                        Since 2024
+                    </span>
+
+                    
+
+                </div>
+
+                <h3>Tanvir</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Polash -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Polash',
+                    'Online Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+
+                <img src="https://i.ibb.co.com/rRgWVJLW/Picsart-26-08-17-11-46-01-824.jpg"
+                     alt="Polash">
+
+            </div>
+
+            <div class="friend-info">
+
+                <div class="online-friend-meta">
+<span class="friend-relation">
+                        👥 Vai + Friend
+                    </span>
+                    <span class="online-intro">
+                        🎮 Free Fire Game থেকে পরিচয়
+                    </span>
+
+                    <span class="online-since">
+                        Since 2024
+                    </span>
+
+                    
+
+                </div>
+
+                <h3>Polash</h3>
+
+            </div>
+
+        </button>
+
+        <!-- Towfid -->
+        <button class="friend-card"
+                onclick="showPrivatePopup(
+                    'Towfid',
+                    'Online Friend',
+                    this
+                )">
+
+            <div class="friend-photo">
+
+                <img src="https://i.ibb.co.com/pBCZBT17/FB-IMG-1786945255641.jpghttps://i.ibb.co.com/pBCZBT17/FB-IMG-1786945255641.jpg"
+                     alt="Towfid">
+
+            </div>
+
+            <div class="friend-info">
+
+                <div class="online-friend-meta">
+<span class="friend-relation">
+                        👥 Choto Vai + Friend
+                    </span>
+                    <span class="online-intro">
+                        🎮 Game থেকেই পরিচয়
+                    </span>
+
+                    <span class="online-since">
+                        Since 2023
+                    </span>
+
+                    
+
+                </div>
+
+                <h3>Towfid</h3>
+
+            </div>
+
+        </button>
+
+        <div class="others-text">
+            + And also Others
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- PRIVATE PROFILE POPUP -->
+
+<div class="popup-overlay"
+     id="privatePopup">
+
+    <div class="popup">
+
+        <div class="popup-profile-photo">
+
+            <img id="privatePopupPhoto"
+                 src=""
+                 alt="Profile">
+
+        </div>
+
+        <h2 id="privatePopupName">
+            Profile
+        </h2>
+
+        <div class="popup-private"
+             id="privatePopupType">
+            Friend
+        </div>
+
+        <p>
+            This profile is private.<br>
+            Only the profile owner can access it.
+        </p>
+
+        <button onclick="closePrivatePopup()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- INFO POPUP -->
+
+<div class="popup-overlay"
+     id="infoPopup">
+
+    <div class="popup">
+
+        <div class="normal-popup-icon"
+             id="infoPopupIcon">
+            ℹ️
+        </div>
+
+        <h2 id="infoPopupTitle">
+            Information
+        </h2>
+
+        <p id="infoPopupText">
+            Information
+        </p>
+
+        <button onclick="closeInfoPopup()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ONLINE GIRLS POPUP -->
+
+<div class="popup-overlay"
+     id="girlsPopup">
+
+    <div class="popup">
+
+        <div class="normal-popup-icon">
+            👧
+        </div>
+
+        <h2>
+            I have no any friendship with any Girl in Online.
+        </h2>
+
+        <p>
+            I don't like it.
+        </p>
+
+        <button onclick="closeGirlsPopup()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- COLLEGE GIRLS POPUP -->
+
+<div class="popup-overlay"
+     id="collegeGirlsPopup">
+
+    <div class="popup">
+
+        <div class="normal-popup-icon">
+            👧
+        </div>
+
+        <h2>
+             "I don't have any friendship with any girl"
+        </h2>
+
+        <p>
+             Girl's not allow
+        </p>
+
+        <button onclick="closeCollegeGirlsPopup()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ==================================================
+   PAGE HISTORY
+================================================== */
+
+let currentPage = "friendsHome";
+
+let popupOpen = false;
+
+let popupScrollY = 0;
+
+let popupHistoryActive = false;
+
+
+/* ==================================================
+   MANUAL SCROLL RESTORATION
+================================================== */
+
+if("scrollRestoration" in history){
+
+    history.scrollRestoration = "manual";
+
+}
+
+
+/* ==================================================
+   SAVE SCROLL
+================================================== */
+
+function savePopupScrollPosition(){
+
+    popupScrollY =
+        window.scrollY ||
+        window.pageYOffset ||
+        0;
+
+}
+
+
+/* ==================================================
+   RESTORE SCROLL
+================================================== */
+
+function restorePopupScrollPosition(){
+
+    requestAnimationFrame(function(){
+
+        window.scrollTo(
+            0,
+            popupScrollY
+        );
+
+    });
+
+}
+
+
+/* ==================================================
+   HIDE ALL POPUPS
+================================================== */
+
+function hideAllPopups(){
+
+    document
+        .getElementById("privatePopup")
+        .classList
+        .remove("show");
+
+    document
+        .getElementById("infoPopup")
+        .classList
+        .remove("show");
+
+    document
+        .getElementById("girlsPopup")
+        .classList
+        .remove("show");
+
+    document
+        .getElementById("collegeGirlsPopup")
+        .classList
+        .remove("show");
+
+}
+
+
+/* ==================================================
+   SHOW PAGE
+================================================== */
+
+function showPage(id){
+
+    document
+        .querySelectorAll(".page-section")
+        .forEach(function(section){
+
+            section.classList.remove("active");
+
+        });
+
+    const page =
+        document.getElementById(id);
+
+    if(page){
+
+        page.classList.add("active");
+
+        currentPage = id;
+
+    }
+
+}
+
+
+/* ==================================================
+   NAVIGATE TO PAGE
+================================================== */
+
+function navigateTo(id){
+
+    hideAllPopups();
+
+    popupOpen = false;
+
+    popupHistoryActive = false;
+
+    history.pushState(
+        {
+            type:"page",
+            page:id
+        },
+        "",
+        "#" + id
+    );
+
+    showPage(id);
+
+    window.scrollTo(
+        0,
+        0
+    );
+
+}
+
+
+/* ==================================================
+   NORMAL PAGE BACK
+================================================== */
+
+function navigateBack(){
+
+    if(popupOpen){
+
+        closeActivePopup();
+
+        return;
+
+    }
+
+    history.back();
+
+}
+
+
+/* ==================================================
+   MAIN BACK
+================================================== */
+
+function goMainBack(){
+
+    if(popupOpen){
+
+        closeActivePopup();
+
+        return;
+
+    }
+
+    history.back();
+
+}
+
+
+/* ==================================================
+   CLOSE ACTIVE POPUP
+================================================== */
+
+function closeActivePopup(){
+
+    if(!popupOpen){
+
+        return;
+
+    }
+
+    if(popupHistoryActive){
+
+        history.back();
+
+    }
+    else{
+
+        popupOpen = false;
+
+        hideAllPopups();
+
+        restorePopupScrollPosition();
+
+    }
+
+}
+
+
+/* ==================================================
+   PRIVATE PROFILE POPUP
+   PHOTO AUTOMATICALLY FROM CARD
+================================================== */
+
+function showPrivatePopup(
+    name,
+    type,
+    card
+){
+
+    savePopupScrollPosition();
+
+    const image =
+        card.querySelector(".friend-photo img");
+
+    const photo =
+        image ? image.src : "";
+
+    document
+        .getElementById("privatePopupName")
+        .textContent = name;
+
+    document
+        .getElementById("privatePopupPhoto")
+        .src = photo;
+
+    document
+        .getElementById("privatePopupType")
+        .textContent = type;
+
+    history.pushState(
+        {
+            type:"popup",
+            popup:"private"
+        },
+        "",
+        "#private-profile"
+    );
+
+    popupHistoryActive = true;
+
+    document
+        .getElementById("privatePopup")
+        .classList
+        .add("show");
+
+    popupOpen = true;
+
+}
+
+
+/* ==================================================
+   CLOSE PRIVATE POPUP
+================================================== */
+
+function closePrivatePopup(){
+
+    closeActivePopup();
+
+}
+
+
+/* ==================================================
+   INFO POPUP
+================================================== */
+
+function showInfoPopup(
+    id,
+    icon,
+    title,
+    text
+){
+
+    savePopupScrollPosition();
+
+    document
+        .getElementById("infoPopupIcon")
+        .textContent = icon;
+
+    document
+        .getElementById("infoPopupTitle")
+        .textContent = title;
+
+    document
+        .getElementById("infoPopupText")
+        .textContent = text;
+
+    history.pushState(
+        {
+            type:"popup",
+            popup:"info",
+            popupId:id
+        },
+        "",
+        "#info-popup"
+    );
+
+    popupHistoryActive = true;
+
+    document
+        .getElementById("infoPopup")
+        .classList
+        .add("show");
+
+    popupOpen = true;
+
+}
+
+
+/* ==================================================
+   CLOSE INFO POPUP
+================================================== */
+
+function closeInfoPopup(){
+
+    closeActivePopup();
+
+}
+
+
+/* ==================================================
+   ONLINE GIRLS POPUP
+================================================== */
+
+function showGirlsPopup(){
+
+    savePopupScrollPosition();
+
+    history.pushState(
+        {
+            type:"popup",
+            popup:"girls"
+        },
+        "",
+        "#girls-popup"
+    );
+
+    popupHistoryActive = true;
+
+    document
+        .getElementById("girlsPopup")
+        .classList
+        .add("show");
+
+    popupOpen = true;
+
+}
+
+
+/* ==================================================
+   CLOSE ONLINE GIRLS POPUP
+================================================== */
+
+function closeGirlsPopup(){
+
+    closeActivePopup();
+
+}
+
+
+/* ==================================================
+   COLLEGE GIRLS POPUP
+================================================== */
+
+function showCollegeGirlsPopup(){
+
+    savePopupScrollPosition();
+
+    history.pushState(
+        {
+            type:"popup",
+            popup:"collegeGirls"
+        },
+        "",
+        "#college-girls-popup"
+    );
+
+    popupHistoryActive = true;
+
+    document
+        .getElementById("collegeGirlsPopup")
+        .classList
+        .add("show");
+
+    popupOpen = true;
+
+}
+
+
+/* ==================================================
+   CLOSE COLLEGE GIRLS POPUP
+================================================== */
+
+function closeCollegeGirlsPopup(){
+
+    closeActivePopup();
+
+}
+
+
+/* ==================================================
+   PHONE / BROWSER BACK
+================================================== */
+
+window.addEventListener(
+    "popstate",
+    function(event){
+
+        /*
+           Popup history entry removed.
+           So popup must close only.
+        */
+
+        if(popupOpen){
+
+            popupOpen = false;
+
+            popupHistoryActive = false;
+
+            hideAllPopups();
+
+            restorePopupScrollPosition();
+
+            return;
+
+        }
+
+
+        /*
+           Normal page history
+        */
+
+        if(
+            event.state &&
+            event.state.type === "page"
+        ){
+
+            showPage(
+                event.state.page
+            );
+
+            window.scrollTo(
+                0,
+                0
+            );
+
+            return;
+
+        }
+
+
+        /*
+           No internal page state means
+           return to main page.
+        */
+
+        showPage(
+            "friendsHome"
+        );
+
+        window.scrollTo(
+            0,
+            0
+        );
+
+    }
+);
+
+
+/* ==================================================
+   INITIAL PAGE
+================================================== */
+
+(function(){
+
+    const hash =
+        location.hash.replace("#","");
+
+    const validPage =
+        document.getElementById(hash);
+
+    if(validPage){
+
+        showPage(hash);
+
+        history.replaceState(
+            {
+                type:"page",
+                page:hash
+            },
+            "",
+            "#" + hash
+        );
+
+    }
+    else{
+
+        showPage(
+            "friendsHome"
+        );
+
+        history.replaceState(
+            {
+                type:"page",
+                page:"friendsHome"
+            },
+            "",
+            "#friendsHome"
+        );
+
+    }
+
+})();
+
+</script>
+
+</body>
+
+</html>

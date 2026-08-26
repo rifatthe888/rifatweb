@@ -1,0 +1,2721 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8faff;
+    color: #172554;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   LANDING PAGE
+========================================= */
+
+.landing-page {
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #f8faff 50%,
+            #eef4ff 100%
+        );
+
+    overflow: hidden;
+}
+
+
+.landing {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   LANDING CIRCLE
+========================================= */
+
+.circle {
+
+    width: 200px;
+    height: 200px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.logo {
+
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #eef4ff
+        );
+
+    border: 2px solid #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 38px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 10px 35px
+        rgba(37, 99, 235, .15),
+
+        inset 0 0 20px
+        rgba(99, 102, 241, .08);
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   ROTATING RINGS
+========================================= */
+
+.ring {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 2px solid transparent;
+}
+
+
+.ring1 {
+
+    width: 150px;
+    height: 150px;
+
+    border-top-color: #2563eb;
+
+    animation:
+        rotate 1.5s linear infinite;
+}
+
+
+.ring2 {
+
+    width: 175px;
+    height: 175px;
+
+    border-bottom-color: #7c3aed;
+
+    animation:
+        rotateReverse 2s linear infinite;
+}
+
+
+.ring3 {
+
+    width: 200px;
+    height: 200px;
+
+    border-top-color: #06b6d4;
+
+    animation:
+        rotate 2.7s linear infinite;
+}
+
+
+/* =========================================
+   LANDING TEXT
+========================================= */
+
+.landing h1 {
+
+    margin-top: 34px;
+
+    font-size: 29px;
+
+    color: #172554;
+
+    letter-spacing: 2px;
+}
+
+
+.welcome {
+
+    margin-top: 8px;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loading {
+
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 20px;
+}
+
+
+.loading span {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    animation:
+        dots 1s infinite ease-in-out;
+}
+
+
+.loading span:nth-child(2) {
+
+    background: #7c3aed;
+
+    animation-delay: .15s;
+}
+
+
+.loading span:nth-child(3) {
+
+    background: #06b6d4;
+
+    animation-delay: .3s;
+}
+
+
+/* =========================================
+   LANDING ANIMATIONS
+========================================= */
+
+@keyframes rotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes rotateReverse {
+
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+@keyframes dots {
+
+    0%,
+    80%,
+    100% {
+
+        opacity: .3;
+
+        transform: scale(.7);
+    }
+
+    40% {
+
+        opacity: 1;
+
+        transform: scale(1.2);
+    }
+}
+
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.home-container {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        28px 15px 60px;
+}
+
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile {
+
+    text-align: center;
+
+    padding:
+        5px 0 22px;
+}
+
+
+.profile-photo {
+
+    width: 118px;
+    height: 118px;
+
+    margin: auto;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed,
+            #06b6d4
+        );
+}
+
+
+.profile-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 4px solid #ffffff;
+}
+
+
+.profile h1 {
+
+    margin-top: 14px;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    color: #111827;
+}
+
+
+.profile p {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   SMALL BIODATA / EXPLORE
+========================================= */
+
+.small-card {
+
+    width: 100%;
+
+    min-height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding:
+        8px 12px;
+
+    margin-bottom: 8px;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 12px
+        rgba(15, 23, 42, .045);
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+
+.small-card:active {
+
+    transform: scale(.98);
+}
+
+
+.small-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px
+        rgba(37, 99, 235, .08);
+}
+
+
+/* =========================================
+   SMALL ICON
+========================================= */
+
+.small-icon {
+
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+}
+
+
+.small-icon.blue {
+
+    background: #eff6ff;
+}
+
+
+.small-icon.purple {
+
+    background: #f5f3ff;
+}
+
+
+/* =========================================
+   SMALL CARD TEXT
+========================================= */
+
+.card-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.card-info h3 {
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+
+.card-info p {
+
+    margin-top: 2px;
+
+    font-size: 10px;
+
+    color: #64748b;
+}
+
+
+.arrow {
+
+    font-size: 24px;
+
+    color: #9ca3af;
+
+    font-weight: 300;
+}
+
+
+/* =========================================
+   BIG CARDS
+========================================= */
+
+.large-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    margin-top: 10px;
+}
+
+
+.large-card {
+
+    width: calc(100% - 6px);
+
+    min-height: 145px;
+
+    margin: auto;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding:
+        22px 18px;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 24px
+        rgba(15, 23, 42, .055);
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+
+.large-card:active {
+
+    transform: scale(.975);
+
+    box-shadow:
+        0 3px 12px
+        rgba(15, 23, 42, .08);
+}
+
+
+.large-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(37, 99, 235, .09);
+}
+
+
+/* =========================================
+   BIG CARD ICONS
+========================================= */
+
+.large-icon {
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 26px;
+}
+
+
+.large-icon.gallery {
+
+    background: #eff6ff;
+}
+
+
+.large-icon.favourite {
+
+    background: #fffbeb;
+}
+
+
+.large-icon.friends {
+
+    background: #f5f3ff;
+}
+
+
+/* =========================================
+   BIG CARD TEXT
+========================================= */
+
+.large-card-content {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.large-card-content h2 {
+
+    font-size: 20px;
+
+    font-weight: 750;
+}
+
+
+.large-card-content p {
+
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   BIG ARROW
+========================================= */
+
+.big-arrow {
+
+    font-size: 32px;
+
+    color: #9ca3af;
+
+    font-weight: 300;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .circle {
+
+        width: 180px;
+        height: 180px;
+    }
+
+
+    .logo {
+
+        width: 100px;
+        height: 100px;
+
+        font-size: 35px;
+    }
+
+
+    .landing h1 {
+
+        font-size: 26px;
+    }
+
+
+    .home-container {
+
+        padding:
+            23px 12px 50px;
+    }
+
+
+    .profile-photo {
+
+        width: 110px;
+        height: 110px;
+    }
+
+
+    .profile h1 {
+
+        font-size: 25px;
+    }
+
+
+    .large-card {
+
+        min-height: 140px;
+
+        width: calc(100% - 4px);
+
+        border-radius: 22px;
+    }
+
+}
+
+.profile-photo {
+    width: 118px;
+    height: 118px;
+
+    margin: auto;
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.14),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 3px solid #ffffff;
+}
+
+/* =========================================
+   BIODATA PAGE
+========================================= */
+
+.biodata-page {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        18px 15px 60px;
+
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #2563eb;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    padding: 6px 2px;
+
+}
+
+
+.back-button:first-letter {
+
+    font-size: 30px;
+
+}
+
+
+.back-button span {
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   BIODATA HEADER
+========================================= */
+
+.biodata-header {
+
+    text-align: center;
+
+    padding:
+        15px 0 28px;
+
+}
+
+
+.biodata-photo {
+
+    width: 105px;
+
+    height: 105px;
+
+    margin: auto;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed,
+            #06b6d4
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, .12);
+
+}
+
+
+.biodata-photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 3px solid white;
+
+}
+
+
+.biodata-header h1 {
+
+    margin-top: 13px;
+
+    font-size: 25px;
+
+    color: #111827;
+
+}
+
+
+.biodata-header p {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+}
+
+
+/* =========================================
+   SECTION
+========================================= */
+
+.bio-section {
+
+    background: #ffffff;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 18px;
+
+    margin-bottom: 14px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(15, 23, 42, .045);
+
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.section-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #f1f5f9;
+
+    font-size: 18px;
+
+}
+
+
+.section-title h2 {
+
+    font-size: 17px;
+
+    color: #111827;
+
+}
+
+
+/* =========================================
+   INFORMATION ROW
+========================================= */
+
+.info-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.info-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding:
+        11px 0;
+
+    border-bottom:
+        1px solid #f1f5f9;
+
+}
+
+
+.info-row:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.info-row span {
+
+    color: #64748b;
+
+    font-size: 13px;
+
+}
+
+
+.info-row strong {
+
+    color: #111827;
+
+    font-size: 13px;
+
+    text-align: right;
+
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-text {
+
+    color: #475569;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   TAGS
+========================================= */
+
+.tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+.tags span {
+
+    padding:
+        8px 11px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+
+    color: #334155;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .biodata-page {
+
+        padding:
+            15px 12px 50px;
+
+    }
+
+
+    .bio-section {
+
+        border-radius: 18px;
+
+        padding: 16px;
+
+    }
+
+}
+
+
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8faff;
+    color: #111827;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   LANDING PAGE
+========================================= */
+
+.landing-page {
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f4f7ff
+        );
+
+    overflow: hidden;
+}
+
+
+.landing {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+.circle {
+
+    width: 200px;
+    height: 200px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.logo {
+
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 2px solid #e5e7eb;
+
+    color: #2563eb;
+
+    font-size: 38px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 10px 35px
+        rgba(0, 0, 0, .08);
+
+    z-index: 5;
+}
+
+
+.ring {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 2px solid transparent;
+}
+
+
+.ring1 {
+
+    width: 150px;
+    height: 150px;
+
+    border-top-color: #2563eb;
+
+    animation:
+        rotate 1.5s linear infinite;
+}
+
+
+.ring2 {
+
+    width: 175px;
+    height: 175px;
+
+    border-bottom-color: #7c3aed;
+
+    animation:
+        rotateReverse 2s linear infinite;
+}
+
+
+.ring3 {
+
+    width: 200px;
+    height: 200px;
+
+    border-top-color: #06b6d4;
+
+    animation:
+        rotate 2.7s linear infinite;
+}
+
+
+.landing h1 {
+
+    margin-top: 34px;
+
+    font-size: 29px;
+
+    color: #172554;
+
+    letter-spacing: 2px;
+}
+
+
+.welcome {
+
+    margin-top: 8px;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+.loading {
+
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 20px;
+}
+
+
+.loading span {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    animation:
+        dots 1s infinite ease-in-out;
+}
+
+
+.loading span:nth-child(2) {
+
+    background: #7c3aed;
+
+    animation-delay: .15s;
+}
+
+
+.loading span:nth-child(3) {
+
+    background: #06b6d4;
+
+    animation-delay: .3s;
+}
+
+
+@keyframes rotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes rotateReverse {
+
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+@keyframes dots {
+
+    0%,
+    80%,
+    100% {
+
+        opacity: .3;
+
+        transform: scale(.7);
+    }
+
+    40% {
+
+        opacity: 1;
+
+        transform: scale(1.2);
+    }
+}
+
+
+/* =========================================
+   HOME
+========================================= */
+
+.home-container {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        28px 15px 60px;
+}
+
+
+.profile {
+
+    text-align: center;
+
+    padding:
+        5px 0 22px;
+}
+
+
+.profile-photo {
+
+    width: 118px;
+    height: 118px;
+
+    margin: auto;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, .14),
+
+        0 2px 8px
+        rgba(0, 0, 0, .08);
+}
+
+
+.profile-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 3px solid #ffffff;
+}
+
+
+.profile h1 {
+
+    margin-top: 14px;
+
+    font-size: 27px;
+
+    font-weight: 800;
+}
+
+
+.profile p {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   SMALL HOME ROW
+========================================= */
+
+.small-card {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding:
+        6px 11px;
+
+    margin-bottom: 7px;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 2px 10px
+        rgba(0, 0, 0, .04);
+
+    transition:
+        transform .15s ease;
+}
+
+
+.small-card:active {
+
+    transform: scale(.98);
+}
+
+
+.small-icon {
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+}
+
+
+.small-icon.blue {
+
+    background: #eff6ff;
+}
+
+
+.small-icon.purple {
+
+    background: #f5f3ff;
+}
+
+
+.card-info {
+
+    flex: 1;
+}
+
+
+.card-info h3 {
+
+    font-size: 14px;
+}
+
+
+.card-info p {
+
+    margin-top: 1px;
+
+    font-size: 9px;
+
+    color: #64748b;
+}
+
+
+.arrow {
+
+    font-size: 22px;
+
+    color: #9ca3af;
+}
+
+
+/* =========================================
+   LARGE HOME CARDS
+========================================= */
+
+.large-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    margin-top: 10px;
+}
+
+
+.large-card {
+
+    width: calc(100% - 6px);
+
+    min-height: 145px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding:
+        22px 18px;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 24px
+        rgba(15, 23, 42, .055);
+
+    transition:
+        transform .18s ease;
+}
+
+
+.large-card:active {
+
+    transform: scale(.975);
+}
+
+
+.large-icon {
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 26px;
+}
+
+
+.large-icon.gallery {
+
+    background: #eff6ff;
+}
+
+
+.large-icon.favourite {
+
+    background: #fffbeb;
+}
+
+
+.large-icon.friends {
+
+    background: #f5f3ff;
+}
+
+
+.large-card-content {
+
+    flex: 1;
+}
+
+
+.large-card-content h2 {
+
+    font-size: 20px;
+}
+
+
+.large-card-content p {
+
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    color: #64748b;
+}
+
+
+.big-arrow {
+
+    font-size: 32px;
+
+    color: #9ca3af;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #2563eb;
+
+    cursor: pointer;
+
+    padding: 6px 2px;
+}
+
+
+.back-arrow {
+
+    font-size: 31px;
+
+    line-height: 20px;
+}
+
+
+.back-button span:last-child {
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   EXPLORE PAGE
+========================================= */
+
+.explore-page {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        18px 15px 60px;
+}
+
+
+/* =========================================
+   EXPLORE HEADER
+========================================= */
+
+.explore-header {
+
+    text-align: center;
+
+    padding:
+        18px 0 28px;
+}
+
+
+.explore-icon {
+
+    width: 58px;
+    height: 58px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: #f1f5f9;
+
+    font-size: 27px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(15, 23, 42, .05);
+}
+
+
+.explore-header h1 {
+
+    margin-top: 13px;
+
+    font-size: 26px;
+}
+
+
+.explore-header p {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   SOCIAL LIST
+========================================= */
+
+.social-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+
+/* =========================================
+   SOCIAL CARD
+========================================= */
+
+.social-card {
+
+    width: 100%;
+
+    min-height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding:
+        10px 14px;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 17px
+        rgba(15, 23, 42, .045);
+
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease;
+}
+
+
+.social-card:active {
+
+    transform: scale(.975);
+
+    box-shadow:
+        0 2px 9px
+        rgba(15, 23, 42, .08);
+}
+
+
+/* =========================================
+   PROFILE + PLATFORM BADGE
+========================================= */
+
+.social-avatar {
+
+    width: 52px;
+    height: 52px;
+
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+
+.social-avatar > img {
+
+    width: 52px;
+    height: 52px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 16px;
+
+    border: 2px solid #ffffff;
+
+    background: #f1f5f9;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0, 0, 0, .10);
+}
+
+
+.platform-badge {
+
+    position: absolute;
+
+    right: -5px;
+    bottom: -4px;
+
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 2px solid #ffffff;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 3px 8px
+        rgba(0, 0, 0, .15);
+}
+
+
+.youtube-badge {
+
+    background: #ff0033;
+
+    color: #ffffff;
+}
+
+
+.instagram-badge {
+
+    background: #e1306c;
+
+    color: #ffffff;
+}
+
+
+.facebook-badge {
+
+    background: #1877f2;
+
+    color: #ffffff;
+}
+
+
+.tiktok-badge {
+
+    background: #111827;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   SOCIAL TEXT
+========================================= */
+
+.social-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.social-info h2 {
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.social-info p {
+
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   SOCIAL ARROW
+========================================= */
+
+.social-arrow {
+
+    font-size: 29px;
+
+    color: #9ca3af;
+
+    font-weight: 300;
+}
+
+
+/* =========================================
+   BIODATA PAGE
+========================================= */
+
+.biodata-page {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        18px 15px 60px;
+}
+
+
+.biodata-header {
+
+    text-align: center;
+
+    padding:
+        15px 0 28px;
+}
+
+
+.biodata-photo {
+
+    width: 105px;
+    height: 105px;
+
+    margin: auto;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, .12);
+}
+
+
+.biodata-photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 3px solid #ffffff;
+}
+
+
+.biodata-header h1 {
+
+    margin-top: 13px;
+
+    font-size: 25px;
+}
+
+
+.biodata-header p {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+.bio-section {
+
+    background: #ffffff;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 18px;
+
+    margin-bottom: 14px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(15, 23, 42, .045);
+}
+
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 15px;
+}
+
+
+.section-icon {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #f1f5f9;
+
+    font-size: 18px;
+}
+
+
+.section-title h2 {
+
+    font-size: 17px;
+}
+
+
+.info-list {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.info-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding:
+        11px 0;
+
+    border-bottom:
+        1px solid #f1f5f9;
+}
+
+
+.info-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.info-row span {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+.info-row strong {
+
+    color: #111827;
+
+    font-size: 13px;
+
+    text-align: right;
+}
+
+
+.about-text {
+
+    color: #475569;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+.tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+.tags span {
+
+    padding:
+        8px 11px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+
+    color: #334155;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .home-container,
+    .explore-page,
+    .biodata-page {
+
+        padding-left: 12px;
+
+        padding-right: 12px;
+    }
+
+
+    .profile-photo {
+
+        width: 110px;
+        height: 110px;
+    }
+
+
+    .profile h1 {
+
+        font-size: 25px;
+    }
+
+
+    .large-card {
+
+        min-height: 140px;
+
+        width: calc(100% - 4px);
+
+        border-radius: 22px;
+    }
+
+
+    .social-card {
+
+        min-height: 72px;
+
+        border-radius: 18px;
+    }
+
+
+    .social-avatar,
+    .social-avatar > img {
+
+        width: 50px;
+        height: 50px;
+    }
+
+
+    .bio-section {
+
+        border-radius: 18px;
+
+        padding: 16px;
+    }
+
+}
+
+/* =========================================
+   GALLERY PAGE
+========================================= */
+
+.gallery-page {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        18px 15px 60px;
+
+}
+
+
+/* =========================================
+   GALLERY HEADER
+========================================= */
+
+.gallery-header {
+
+    text-align: center;
+
+    padding:
+        18px 0 28px;
+
+}
+
+
+.gallery-icon {
+
+    width: 58px;
+    height: 58px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: #f1f5f9;
+
+    font-size: 27px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(15, 23, 42, .05);
+
+}
+
+
+.gallery-header h1 {
+
+    margin-top: 13px;
+
+    font-size: 26px;
+
+}
+
+
+.gallery-header p {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+}
+
+
+/* =========================================
+   FOLDER GRID
+========================================= */
+
+.folder-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+}
+
+
+/* =========================================
+   FOLDER CARD
+========================================= */
+
+.folder-card {
+
+    width: 100%;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 20px
+        rgba(15, 23, 42, .055);
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+
+.folder-card:active {
+
+    transform: scale(.965);
+
+}
+
+
+.folder-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 28px
+        rgba(15, 23, 42, .09);
+
+}
+
+
+/* =========================================
+   COVER
+========================================= */
+
+.folder-cover {
+
+    width: 100%;
+
+    height: 145px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #f1f5f9;
+
+}
+
+
+.folder-cover img {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform .35s ease;
+}
+
+
+.folder-card:hover
+.folder-cover img {
+
+    transform: scale(1.04);
+
+}
+
+
+.folder-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 45%,
+            rgba(0,0,0,.18)
+        );
+
+}
+
+
+/* =========================================
+   FOLDER INFO
+========================================= */
+
+.folder-info {
+
+    min-height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding:
+        12px 13px;
+
+}
+
+
+.folder-info h2 {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.folder-info p {
+
+    margin-top: 4px;
+
+    font-size: 10px;
+
+    color: #64748b;
+
+}
+
+
+.folder-small-icon {
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .gallery-page {
+
+        padding:
+            15px 12px 50px;
+
+    }
+
+
+    .folder-grid {
+
+        gap: 11px;
+
+    }
+
+
+    .folder-cover {
+
+        height: 130px;
+
+    }
+
+
+    .folder-info {
+
+        min-height: 66px;
+
+        padding:
+            10px 11px;
+
+    }
+
+
+    .folder-info h2 {
+
+        font-size: 14px;
+
+    }
+
+}
+
+.youtube-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.youtube-badge img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.whatsapp-popup-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(15,23,42,.45);
+
+    z-index:9999;
+
+}
+
+.whatsapp-popup-overlay.show{
+
+    display:flex;
+
+}
+
+.whatsapp-popup{
+
+    width:100%;
+
+    max-width:340px;
+
+    padding:25px 20px 20px;
+
+    border-radius:23px;
+
+    background:#fff;
+
+    text-align:center;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.20);
+
+}
+
+.whatsapp-popup-icon{
+
+    width:60px;
+    height:60px;
+
+    margin:auto;
+
+}
+
+.whatsapp-popup-icon svg{
+
+    width:100%;
+    height:100%;
+
+}
+
+.whatsapp-popup h2{
+
+    margin-top:14px;
+
+    font-size:20px;
+
+}
+
+.whatsapp-popup p{
+
+    margin-top:8px;
+
+    color:#64748b;
+
+    font-size:13px;
+
+}
+
+.whatsapp-popup button{
+
+    width:100%;
+
+    margin-top:19px;
+
+    padding:11px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+/* =========================================
+   BIODATA VERIFIED BADGE
+========================================= */
+
+.biodata-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.name-badge {
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: inline-block;
+
+    vertical-align: middle;
+}
+.social-update{
+    text-align:center;
+    margin-top:15px;
+    font-size:12px;
+    color:#888;
+    line-height:1.5;
+}

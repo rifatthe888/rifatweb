@@ -1,0 +1,4466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>MR WORLD</title>
+
+  <style>
+/* =====================================================
+FUTURE UPDATE — SOFT LOVE FOOTER
+===================================================== */
+
+.future-update{
+margin:24px 4px 8px;
+padding:13px 16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+
+text-align:center;
+
+border-radius:16px;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(255,225,236,.72),
+        rgba(245,235,255,.68),
+        rgba(231,241,255,.65)
+    );
+
+border:1px solid
+    rgba(244,114,182,.18);
+
+box-shadow:
+    0 6px 18px
+    rgba(168,85,247,.07);
+
+color:#9d5b86;
+
+font-size:11px;
+font-weight:600;
+letter-spacing:.15px;
+
+}
+
+.future-heart{
+font-size:15px;
+color:#ec6fae;
+line-height:1;
+}
+/* =========================================================
+   MR WORLD HOME — PREMIUM LOVE VIBE
+   Colorful Background • Black Name • Lightweight
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(244,114,182,.22),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 92% 10%,
+            rgba(167,139,250,.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 18% 78%,
+            rgba(251,191,36,.10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 82%,
+            rgba(96,165,250,.15),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #fff1f7 0%,
+            #f8f1ff 45%,
+            #eef6ff 100%
+        );
+
+    color:#172033;
+}
+
+button{
+    font-family:inherit;
+}
+
+
+/* =========================================================
+   HOME CONTAINER
+========================================================= */
+
+.home-container{
+    width:100%;
+    max-width:500px;
+
+    margin:auto;
+
+    padding:25px 18px 40px;
+
+    animation:
+        homeIn .30s ease-out both;
+}
+
+@keyframes homeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile{
+    text-align:center;
+    padding-top:10px;
+}
+
+.profile-photo{
+    width:105px;
+    height:105px;
+
+    margin:0 auto 13px;
+    padding:3px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #8b5cf6,
+            #3b82f6
+        );
+
+    box-shadow:
+        0 9px 28px
+        rgba(139,92,246,.22),
+
+        0 0 0 5px
+        rgba(255,255,255,.55);
+
+    animation:
+        profileFloat 4.2s ease-in-out infinite,
+        profileGlow 4.2s ease-in-out infinite;
+
+    will-change:transform;
+}
+
+
+/* =========================================================
+   PROFILE FLOAT
+========================================================= */
+
+@keyframes profileFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-5px);
+    }
+
+}
+
+
+/* =========================================================
+   PROFILE GLOW
+========================================================= */
+
+@keyframes profileGlow{
+
+    0%,100%{
+        box-shadow:
+            0 9px 28px
+            rgba(139,92,246,.20),
+
+            0 0 0 5px
+            rgba(255,255,255,.55);
+    }
+
+    50%{
+        box-shadow:
+            0 13px 32px
+            rgba(236,72,153,.25),
+
+            0 0 0 5px
+            rgba(255,255,255,.65);
+    }
+
+}
+
+
+.profile-photo img{
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:3px solid #fff;
+}
+
+
+/* =========================================================
+   PROFILE NAME — BLACK
+========================================================= */
+
+.profile-name{
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:7px;
+
+    font-size:25px;
+    line-height:1.2;
+
+    color:#111111;
+
+    animation:
+        nameIn .35s ease-out .05s both;
+}
+
+@keyframes nameIn{
+
+    from{
+        opacity:0;
+        transform:translateY(4px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.verified-badge{
+    width:25px;
+    height:25px;
+
+    flex-shrink:0;
+}
+
+
+/* =========================================================
+   TYPING
+========================================================= */
+
+.typing-container{
+    min-height:25px;
+
+    margin-top:8px;
+
+    text-align:center;
+
+    font-size:13px;
+    font-weight:500;
+
+    color:#716779;
+
+    letter-spacing:.2px;
+}
+
+.typing-cursor{
+    color:#9333ea;
+
+    font-weight:bold;
+
+    animation:
+        blink .8s infinite;
+}
+
+@keyframes blink{
+
+    0%,50%{
+        opacity:1;
+    }
+
+    51%,100%{
+        opacity:0;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MENU
+========================================================= */
+
+.small-menu{
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:9px;
+
+    margin-top:17px;
+    margin-bottom:26px;
+}
+
+.small-card{
+    display:flex;
+
+    align-items:center;
+
+    border:none;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+}
+
+.small-card:active{
+    transform:scale(.96);
+}
+
+
+/* =========================================================
+   BIODATA CARD
+========================================================= */
+
+.biodata-card{
+    width:130px;
+    min-height:43px;
+
+    padding:6px 9px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.72),
+            rgba(219,234,254,.72),
+            rgba(237,233,254,.70)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.85);
+
+    box-shadow:
+        0 5px 15px
+        rgba(79,70,229,.10);
+
+    animation:
+        smallCardIn .32s ease-out .10s both;
+}
+
+.biodata-card .small-icon{
+    width:27px;
+    height:27px;
+
+    min-width:27px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dbeafe,
+            #ede9fe
+        );
+
+    font-size:13px;
+}
+
+.biodata-card .card-info{
+    margin-left:7px;
+
+    min-width:0;
+
+    flex:1;
+}
+
+.biodata-card .card-info h3{
+    font-size:11.5px;
+
+    white-space:nowrap;
+}
+
+.biodata-card .card-info p{
+    margin-top:2px;
+
+    font-size:8px;
+
+    color:#7b7180;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.biodata-card .arrow{
+    font-size:18px;
+
+    margin-left:3px;
+
+    flex-shrink:0;
+
+    color:#8b5cf6;
+}
+
+
+/* =========================================================
+   EXPLORE CARD
+========================================================= */
+
+.explore-card{
+    width:155px;
+    min-height:51px;
+
+    padding:8px 11px;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.70),
+            rgba(252,231,243,.70),
+            rgba(237,233,254,.75)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.85);
+
+    box-shadow:
+        0 6px 17px
+        rgba(219,39,119,.10);
+
+    animation:
+        smallCardIn .32s ease-out .15s both;
+}
+
+@keyframes smallCardIn{
+
+    from{
+        opacity:0;
+
+        transform:
+            translateY(6px)
+            scale(.98);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+.explore-card .small-icon{
+    width:34px;
+    height:34px;
+
+    min-width:34px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbcfe8,
+            #ddd6fe
+        );
+
+    font-size:16px;
+}
+
+.explore-card .card-info{
+    flex:1;
+
+    margin-left:8px;
+
+    min-width:0;
+}
+
+.explore-card .card-info h3{
+    font-size:13px;
+
+    white-space:nowrap;
+}
+
+.explore-card .card-info p{
+    margin-top:3px;
+
+    font-size:9.5px;
+
+    color:#7b7180;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+.explore-card .arrow{
+    font-size:23px;
+
+    color:#9333ea;
+
+    margin-left:5px;
+
+    flex-shrink:0;
+}
+
+
+/* =========================================================
+   LARGE MENU
+========================================================= */
+
+.large-menu{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:5px;
+}
+
+
+/* =========================================================
+   LARGE CARDS
+========================================================= */
+
+.large-card{
+    width:100%;
+
+    min-height:118px;
+
+    padding:19px 20px;
+
+    display:flex;
+
+    align-items:center;
+
+    border:none;
+
+    border-radius:24px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    position:relative;
+
+    overflow:hidden;
+
+    color:#172033;
+
+    border:
+        1px solid
+        rgba(255,255,255,.78);
+
+    box-shadow:
+        0 9px 25px
+        rgba(100,80,140,.12);
+
+    transition:
+        transform .14s ease,
+        box-shadow .14s ease;
+
+    animation:
+        largeCardIn .38s ease-out both;
+}
+
+
+/* =========================================================
+   DIFFERENT CARD COLORS
+========================================================= */
+
+.large-card:nth-child(1){
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(219,234,254,.94),
+            rgba(237,233,254,.82),
+            rgba(255,255,255,.60)
+        );
+
+    animation-delay:.20s;
+}
+
+.large-card:nth-child(2){
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(254,240,138,.45),
+            rgba(252,231,243,.90),
+            rgba(255,255,255,.60)
+        );
+
+    animation-delay:.25s;
+}
+
+.large-card:nth-child(3){
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(237,233,254,.92),
+            rgba(245,208,254,.70),
+            rgba(219,234,254,.70)
+        );
+
+    animation-delay:.30s;
+}
+
+.large-card:nth-child(4){
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(220,252,231,.75),
+            rgba(224,242,254,.90),
+            rgba(255,255,255,.55)
+        );
+
+    animation-delay:.35s;
+}
+
+.large-card:nth-child(5){
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(254,226,226,.78),
+            rgba(252,231,243,.85),
+            rgba(237,233,254,.70)
+        );
+
+    animation-delay:.40s;
+}
+
+
+/* =========================================================
+   DIFFERENT CUTE DECORATIONS
+========================================================= */
+
+.large-card:nth-child(1)::after{
+    content:"♡";
+
+    position:absolute;
+
+    right:13px;
+    bottom:7px;
+
+    font-size:25px;
+
+    color:#3b82f6;
+
+    opacity:.17;
+
+    pointer-events:none;
+}
+
+.large-card:nth-child(2)::after{
+    content:"♥";
+
+    position:absolute;
+
+    right:14px;
+    bottom:8px;
+
+    font-size:22px;
+
+    color:#ec4899;
+
+    opacity:.14;
+
+    pointer-events:none;
+}
+
+.large-card:nth-child(3)::after{
+    content:"✦";
+
+    position:absolute;
+
+    right:15px;
+    top:9px;
+
+    font-size:17px;
+
+    color:#9333ea;
+
+    opacity:.17;
+
+    pointer-events:none;
+}
+
+.large-card:nth-child(4)::after{
+    content:"♡";
+
+    position:absolute;
+
+    right:14px;
+    top:9px;
+
+    font-size:21px;
+
+    color:#10b981;
+
+    opacity:.15;
+
+    pointer-events:none;
+}
+
+.large-card:nth-child(5)::after{
+    content:"✧";
+
+    position:absolute;
+
+    right:14px;
+    bottom:8px;
+
+    font-size:19px;
+
+    color:#f97316;
+
+    opacity:.16;
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   CARD SLIDE IN
+========================================================= */
+
+@keyframes largeCardIn{
+
+    from{
+        opacity:0;
+
+        transform:
+            translateY(8px);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+.large-card:active{
+
+    transform:scale(.985);
+
+    box-shadow:
+        0 5px 15px
+        rgba(100,80,140,.10);
+}
+
+
+/* =========================================================
+   LARGE ICON
+========================================================= */
+
+.large-icon{
+    width:66px;
+    height:66px;
+
+    min-width:66px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    font-size:32px;
+
+    position:relative;
+
+    z-index:1;
+
+    box-shadow:
+        0 6px 15px
+        rgba(100,80,140,.08);
+
+    transition:
+        transform .14s ease;
+}
+
+.large-card:active .large-icon{
+    transform:scale(.94);
+}
+
+
+/* =========================================================
+   ICON COLORS
+========================================================= */
+
+.large-icon.gallery{
+
+    background:
+        linear-gradient(
+            135deg,
+            #bfdbfe,
+            #ddd6fe
+        );
+}
+
+.large-icon.favourite{
+
+    background:
+        linear-gradient(
+            135deg,
+            #fde68a,
+            #fbcfe8
+        );
+}
+
+.large-icon.friends{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ddd6fe,
+            #fbcfe8
+        );
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.large-card-content{
+    flex:1;
+
+    margin-left:17px;
+
+    position:relative;
+
+    z-index:1;
+}
+
+.large-card-content h2{
+    font-size:20px;
+
+    margin:0;
+}
+
+.large-card-content p{
+    margin-top:6px;
+
+    font-size:13.5px;
+
+    color:#746b79;
+}
+
+.big-arrow{
+    font-size:38px;
+
+    color:#8b5cf6;
+
+    margin-left:12px;
+
+    position:relative;
+
+    z-index:1;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.made-by{
+    text-align:center;
+
+    margin-top:32px;
+
+    padding-bottom:20px;
+
+    font-size:12px;
+
+    color:#817985;
+
+    letter-spacing:.3px;
+}
+
+.made-by strong{
+
+    background:
+        linear-gradient(
+            90deg,
+            #db2777,
+            #7c3aed,
+            #2563eb
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+
+    font-weight:700;
+}
+
+.last-updated{
+    text-align:center;
+
+    margin-top:10px;
+
+    padding-bottom:15px;
+
+    font-size:11px;
+
+    color:#999;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:380px){
+
+    .home-container{
+        padding-left:14px;
+        padding-right:14px;
+    }
+
+    .profile-name{
+        font-size:22px;
+    }
+
+    .verified-badge{
+        width:23px;
+        height:23px;
+    }
+
+    .biodata-card{
+        width:128px;
+    }
+
+    .explore-card{
+        width:150px;
+    }
+
+    .large-card{
+        min-height:110px;
+
+        padding:17px 16px;
+    }
+
+    .large-icon{
+        width:60px;
+        height:60px;
+
+        min-width:60px;
+
+        font-size:29px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .home-container,
+    .profile-photo,
+    .profile-name,
+    .biodata-card,
+    .explore-card,
+    .large-card{
+
+        animation:none !important;
+    }
+
+    *,
+    *::before,
+    *::after{
+
+        transition:none !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<main class="home-container">
+
+
+<section class="profile">
+
+    <div class="profile-photo">
+
+        <img
+        src="https://i.ibb.co.com/chX5yf8h/Picsart-26-08-12-19-59-36-287.jpg"
+        alt="Profile">
+
+    </div>
+
+
+    <h1 class="profile-name">
+
+        𝐌𝐑 𝐑𝐈𝐅𝐀𝐓 𝐀𝐇𝐌𝐄𝐃
+
+        <svg
+        class="verified-badge"
+        viewBox="0 0 24 24"
+        aria-label="Verified"
+        xmlns="http://www.w3.org/2000/svg">
+
+            <path
+            fill="#1877F2"
+            d="
+            M12 1.2
+            L14.15 2.45
+            L16.65 2.35
+            L17.95 4.55
+            L20.25 5.55
+            L20.35 8.05
+            L22 10
+            L20.35 12
+            L20.45 14.5
+            L18.15 15.5
+            L16.9 17.7
+            L14.4 17.6
+            L12 19
+            L9.85 17.75
+            L7.35 17.85
+            L6.05 15.65
+            L3.75 14.65
+            L3.65 12.15
+            L2 10
+            L3.65 8
+            L3.55 5.5
+            L5.85 4.5
+            L7.1 2.3
+            L9.6 2.4
+            Z
+            " />
+
+            <path
+            fill="#ffffff"
+            d="
+            M9.55 14.25
+            L6.55 11.25
+            L8.05 9.75
+            L9.55 11.25
+            L15.95 4.85
+            L17.45 6.35
+            Z
+            " />
+
+        </svg>
+
+    </h1>
+
+
+    <div class="typing-container">
+
+        <span id="typingText"></span>
+
+        <span class="typing-cursor">
+            |
+        </span>
+
+    </div>
+
+</section>
+
+
+<section class="small-menu">
+
+
+    <button
+    class="small-card biodata-card"
+    onclick="openPage('biodata.html')">
+
+        <div class="small-icon">
+            👤
+        </div>
+
+        <div class="card-info">
+
+            <h3>
+                Biodata
+            </h3>
+
+            <p>
+                Personal information
+            </p>
+
+        </div>
+
+        <span class="arrow">
+            ›
+        </span>
+
+    </button>
+
+
+    <button
+    class="small-card explore-card"
+    onclick="openPage('explore.html')">
+
+        <div class="small-icon">
+            🌐
+        </div>
+
+        <div class="card-info">
+
+            <h3>
+                Explore More
+            </h3>
+
+            <p>
+                My online world
+            </p>
+
+        </div>
+
+        <span class="arrow">
+            ›
+        </span>
+
+    </button>
+
+
+</section>
+
+
+<section class="large-menu">
+
+<button
+class="large-card"
+onclick="openSweetheartVerification()">
+
+    <div
+    class="large-icon"
+    style="background:#ffe8f1;">
+
+        💕
+        
+    </div>
+
+    <div class="large-card-content">
+
+        <h2>
+            My Special person 
+        </h2>
+
+        <p>
+            A special part of my heart
+        </p>
+
+    </div>
+
+    <span class="big-arrow">
+        ›
+    </span>
+
+</button>
+    <button
+    class="large-card"
+    onclick="openPage('gallery.html')">
+
+        <div class="large-icon gallery">
+            🖼️
+        </div>
+
+        <div class="large-card-content">
+
+            <h2>
+                Gallery
+            </h2>
+
+            <p>
+                Photos & Videos
+            </p>
+
+        </div>
+
+        <span class="big-arrow">
+            ›
+        </span>
+
+    </button>
+  <button
+    class="large-card"
+    onclick="openCaptionFlow()">
+
+        <div
+        class="large-icon"
+        style="background:#e8f7ee;">
+
+            ✍️
+
+        </div>
+
+        <div class="large-card-content">
+
+            <h2>
+                My Captions
+            </h2>
+
+            <p>
+                Thoughts & Feelings
+            </p>
+
+        </div>
+
+        <span class="big-arrow">
+            ›
+        </span>
+
+    </button>
+<button
+    class="large-card"
+    onclick="openPage('friends.html')">
+
+        <div class="large-icon friends">
+            👥
+        </div>
+
+        <div class="large-card-content">
+
+            <h2>
+                Friends
+            </h2>
+
+            <p>
+                Friends & Memories
+            </p>
+
+        </div>
+
+        <span class="big-arrow">
+            ›
+        </span>
+
+    </button>
+
+    
+
+
+    <button
+    class="large-card"
+    onclick="openPage('favourite.html')">
+
+        <div class="large-icon favourite">
+            ⭐
+        </div>
+
+        <div class="large-card-content">
+
+            <h2>
+                Favourite
+            </h2>
+
+            <p>
+                My favourite things
+            </p>
+
+        </div>
+
+        <span class="big-arrow">
+            ›
+        </span>
+
+    </button>
+
+
+    
+
+
+</section>
+<!-- FUTURE UPDATE --><div class="future-update">
+    <span class="future-heart">♡</span>
+    <span>More items will be added after future updates.</span>
+</div>
+
+<div class="made-by">
+
+    <span>✨</span>
+
+    Made with ❣️ by
+
+    <strong>RIFAT</strong>
+
+    <span>✨</span>
+
+</div>
+
+<div class="last-updated">
+    Last Updated: 17 August 2026
+</div>
+  
+</main>
+
+
+<script>
+
+function openPage(page){
+
+    window.location.href=page;
+
+}
+
+
+
+const typingLines=[
+
+    "WELCOME TO MY PERSONAL WORLD",
+    "THIS IS CAPTAIN RIFAT",
+    "THIS IS MY DIGITAL SPACE",
+    "KNOW MORE ABOUT ME",
+    "EXPLORE MY MEMORIES",
+    "MEET MY FRIENDS",
+    "CREATED BY CAPTAIN RIFAT",
+    "DISCOVER MY FAVOURITE THINGS",
+    "WELCOME TO MR WORLD",
+    "THIS IS JUST THE BEGINNING",
+    "KEEP EXPLORING"
+
+];
+
+const typingText=
+document.getElementById("typingText");
+
+let lineIndex=0;
+let charIndex=0;
+
+function typeLine(){
+
+    if(
+        charIndex<
+        typingLines[lineIndex].length
+    ){
+
+        typingText.textContent+=
+        typingLines[lineIndex]
+        .charAt(charIndex);
+
+        charIndex++;
+
+        setTimeout(
+            typeLine,
+            65
+        );
+
+    }
+
+    else{
+
+        setTimeout(
+            deleteLine,
+            1700
+        );
+
+    }
+
+}
+
+function deleteLine(){
+
+    if(charIndex>0){
+
+        typingText.textContent=
+        typingLines[lineIndex]
+        .substring(
+            0,
+            charIndex-1
+        );
+
+        charIndex--;
+
+        setTimeout(
+            deleteLine,
+            30
+        );
+
+    }
+
+    else{
+
+        lineIndex++;
+
+        if(
+            lineIndex>=
+            typingLines.length
+        ){
+
+            lineIndex=0;
+
+        }
+
+        setTimeout(
+            typeLine,
+            400
+        );
+
+    }
+
+}
+
+typeLine();
+
+</script>
+
+
+<style>
+
+/* =========================================================
+   CAPTION POPUP — PREMIUM LOVE VIBE
+========================================================= */
+
+.caption-overlay{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:18px;
+
+    background:rgba(31,18,35,.48);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .18s ease,
+        visibility .18s ease;
+}
+
+.caption-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+
+/* =========================================================
+   POPUP
+========================================================= */
+
+.caption-popup{
+    width:100%;
+    max-width:420px;
+
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff 0%,
+            #fff5fa 48%,
+            #f7f2ff 100%
+        );
+
+    border:1px solid rgba(255,255,255,.9);
+
+    border-radius:25px;
+
+    padding:25px 20px;
+
+    box-shadow:
+        0 18px 50px
+        rgba(91,45,110,.18);
+
+    animation:
+        captionPopupIn .22s ease-out;
+}
+
+
+/* =========================================================
+   CUTE HEARTS
+========================================================= */
+
+.caption-popup::before{
+    content:"♡";
+
+    position:absolute;
+    top:9px;
+    right:15px;
+
+    font-size:25px;
+    color:#ec4899;
+    opacity:.16;
+
+    transform:rotate(10deg);
+
+    pointer-events:none;
+}
+
+.caption-popup::after{
+    content:"♡";
+
+    position:absolute;
+    left:13px;
+    bottom:8px;
+
+    font-size:17px;
+    color:#8b5cf6;
+    opacity:.12;
+
+    transform:rotate(-12deg);
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   POPUP ANIMATION
+========================================================= */
+
+@keyframes captionPopupIn{
+
+    from{
+        opacity:0;
+        transform:
+            scale(.96)
+            translateY(7px);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            scale(1)
+            translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.caption-icon{
+    width:65px;
+    height:65px;
+
+    margin:0 auto 14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fce7f3,
+            #ede9fe,
+            #dbeafe
+        );
+
+    border:1px solid rgba(255,255,255,.85);
+
+    font-size:30px;
+
+    box-shadow:
+        0 7px 18px
+        rgba(139,92,246,.10);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.caption-title{
+    text-align:center;
+
+    font-size:21px;
+
+    color:#111827;
+
+    margin-bottom:10px;
+
+    font-weight:800;
+}
+
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+.caption-text{
+    min-height:82px;
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.caption-question{
+    text-align:center;
+
+    margin-top:12px;
+    margin-bottom:10px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#374151;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.caption-buttons{
+    display:flex;
+
+    gap:9px;
+
+    margin-top:14px;
+}
+
+.caption-btn{
+    flex:1;
+
+    border:0;
+    border-radius:13px;
+
+    padding:12px 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #a855f7,
+            #6366f1
+        );
+
+    color:#fff;
+
+    font-size:13px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 6px 15px
+        rgba(168,85,247,.15);
+
+    transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        opacity .12s ease;
+}
+
+.caption-btn:active{
+    transform:scale(.97);
+
+    box-shadow:
+        0 3px 9px
+        rgba(168,85,247,.10);
+}
+
+
+/* =========================================================
+   CLOSE / NEGATIVE BUTTON
+========================================================= */
+
+.caption-btn.secondary{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #fff1f5
+        );
+
+    color:#be185d;
+
+    border:
+        1px solid
+        rgba(236,72,153,.28);
+
+    box-shadow:
+        0 4px 12px
+        rgba(236,72,153,.08);
+}
+
+.caption-btn.secondary:active{
+
+    transform:scale(.96);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fce7f3,
+            #f3e8ff
+        );
+
+    box-shadow:
+        0 2px 7px
+        rgba(236,72,153,.10);
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.caption-btn.loading{
+    pointer-events:none;
+    opacity:.78;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:380px){
+
+    .caption-overlay{
+        padding:14px;
+    }
+
+    .caption-popup{
+        padding:22px 15px;
+        border-radius:22px;
+    }
+
+    .caption-icon{
+        width:60px;
+        height:60px;
+
+        font-size:27px;
+        border-radius:18px;
+    }
+
+    .caption-title{
+        font-size:19px;
+    }
+
+    .caption-text{
+        font-size:12.5px;
+        line-height:1.65;
+    }
+
+    .caption-question{
+        font-size:12.5px;
+    }
+
+    .caption-btn{
+        font-size:12px;
+        padding:11px 7px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .caption-overlay,
+    .caption-popup,
+    .caption-btn{
+        transition:none !important;
+    }
+
+    .caption-popup{
+        animation:none !important;
+    }
+
+}
+
+</style>
+<div
+id="captionOverlay"
+class="caption-overlay">
+
+    <div
+    id="captionPopup"
+    class="caption-popup">
+    </div>
+
+</div>
+
+
+<script>
+
+let captionHistoryActive=false;
+
+let captionTypingTimer=null;
+
+
+function typeCaptionText(
+    element,
+    text,
+    speed=25
+){
+
+    if(captionTypingTimer){
+
+        clearTimeout(
+            captionTypingTimer
+        );
+
+    }
+
+    element.textContent="";
+
+    let index=0;
+
+
+    function type(){
+
+        if(index<text.length){
+
+            element.textContent+=
+            text.charAt(index);
+
+            index++;
+
+            captionTypingTimer=
+            setTimeout(
+                type,
+                speed
+            );
+
+        }
+
+    }
+
+    type();
+
+}
+
+
+function showCaptionPopup(
+    title,
+    text,
+    icon,
+    buttons,
+    question=""
+){
+
+    const popup=
+    document.getElementById(
+        "captionPopup"
+    );
+
+
+    popup.innerHTML=`
+
+        <div class="caption-icon">
+            ${icon}
+        </div>
+
+        <div class="caption-title">
+            ${title}
+        </div>
+
+        <div
+        id="captionTyping"
+        class="caption-text">
+        </div>
+
+        ${
+            question
+            ?
+            `
+            <div class="caption-question">
+                ${question}
+            </div>
+            `
+            :
+            ""
+        }
+
+        <div class="caption-buttons">
+
+            ${buttons}
+
+        </div>
+
+    `;
+
+
+    typeCaptionText(
+        document.getElementById(
+            "captionTyping"
+        ),
+        text
+    );
+
+}
+
+
+function openCaptionFlow(){
+
+    showCaptionPopup(
+
+        "My Captions",
+
+        "এই caption-গুলো আমার চিন্তা, অনুভূতি ও নিজের কিছু কথা নিয়ে লেখা। পড়ার আগে শুধু একটা কথা মনে রাখবেন—আমার caption পড়ে আমার ব্যক্তিত্ব বিচার করবেন না।",
+
+        "✍️",
+
+        `
+
+        <button
+        class="caption-btn secondary"
+        onclick="captionJudge(this)">
+
+            না, বিচার করবো
+
+        </button>
+
+        <button
+        class="caption-btn"
+        onclick="captionAgree(this)">
+
+            আচ্ছা, করবো না
+
+        </button>
+
+        `
+
+    );
+
+
+    document
+    .getElementById("captionOverlay")
+    .classList.add("show");
+
+
+    if(!captionHistoryActive){
+
+        history.pushState(
+            {
+                captionPopup:true
+            },
+            "",
+            location.href
+        );
+
+        captionHistoryActive=true;
+
+    }
+
+}
+
+
+function captionJudge(button){
+
+    button.disabled=true;
+
+    button.classList.add(
+        "loading"
+    );
+
+    button.textContent=
+    "Checking...";
+
+
+    setTimeout(
+        function(){
+
+            showCaptionPopup(
+
+                "তাহলে পড়ার দরকার নেই",
+
+                "আপনি যদি আমার caption দেখে আমার ব্যক্তিত্ব বিচার করতে চান, তাহলে caption পড়ার দরকার নেই। তবে চাইলে আপনার decision পরিবর্তন করতে পারেন।",
+
+                "🙂",
+
+                `
+
+                <button
+                class="caption-btn secondary"
+                onclick="captionCloseDecision(this)">
+
+                    না, পরিবর্তন করবো না
+
+                </button>
+
+                <button
+                class="caption-btn"
+                onclick="captionChangeDecision(this)">
+
+                    হ্যাঁ, পরিবর্তন করবো
+
+                </button>
+
+                `,
+
+                "আপনার decision কি পরিবর্তন করবেন?"
+
+            );
+
+        },
+        600
+    );
+
+}
+
+
+function captionChangeDecision(button){
+
+    button.disabled=true;
+
+    button.classList.add(
+        "loading"
+    );
+
+    button.textContent=
+    "Opening...";
+
+
+    setTimeout(
+        function(){
+
+            showCaptionPopup(
+
+                "আবার বলুন",
+
+                "তাহলে আবার বলুন—আমার caption পড়ে আমার ব্যক্তিত্ব বিচার করবেন না।",
+
+                "💭",
+
+                `
+
+                <button
+                class="caption-btn secondary"
+                onclick="captionRefuseAgain(this)">
+
+                    না, করবো
+
+                </button>
+
+                <button
+                class="caption-btn"
+                onclick="captionAgreeAgain(this)">
+
+                    আচ্ছা, করবো না
+
+                </button>
+
+                `
+
+            );
+
+        },
+        600
+    );
+
+}
+
+
+function captionRefuseAgain(button){
+
+    button.disabled=true;
+
+    button.classList.add(
+        "loading"
+    );
+
+    button.textContent=
+    "Closing...";
+
+
+    setTimeout(
+        function(){
+
+            showCaptionPopup(
+
+                "আপনি কথা রাখলেন না",
+
+                "আপনি বলেছিলেন বিচার করবেন না, কিন্তু আবারও বিচার করার সিদ্ধান্ত নিয়েছেন। তাই আপনার আর caption পড়ার সুযোগ নেই।",
+
+                "😶",
+
+                `
+
+                <button
+                class="caption-btn secondary"
+                onclick="closeCaptionFlow()">
+
+                    Close
+
+                </button>
+
+                `
+
+            );
+
+        },
+        600
+    );
+
+}
+
+
+function captionCloseDecision(button){
+
+    button.disabled=true;
+
+    button.classList.add(
+        "loading"
+    );
+
+    button.textContent=
+    "Closing...";
+
+
+    setTimeout(
+        function(){
+
+            showCaptionPopup(
+
+                "ঠিক আছে",
+
+                "আচ্ছা, তাহলে পড়ার দরকার নেই। আপনার decision-কে আমি respect করি।",
+
+                "👍",
+
+                `
+
+                <button
+                class="caption-btn secondary"
+                onclick="closeCaptionFlow()">
+
+                    Close
+
+                </button>
+
+                `
+
+            );
+
+        },
+        600
+    );
+
+}
+
+
+function captionAgree(button){
+
+    button.disabled=true;
+
+    button.classList.add(
+        "loading"
+    );
+
+    button.textContent=
+    "Opening...";
+
+
+    setTimeout(
+        function(){
+
+            showCaptionPopup(
+
+                "আচ্ছা, তাহলে পড়ুন",
+
+                "ধন্যবাদ। আপনি আমার caption পড়তে পারেন। শুধু মনে রাখবেন, কয়েকটি caption দেখে একজন মানুষকে পুরোপুরি বিচার করা যায় না।",
+
+                "📖",
+
+                `
+
+                <button
+                class="caption-btn secondary"
+                onclick="backCaptionHome()">
+
+                    Back
+
+                </button>
+
+                <button
+                class="caption-btn"
+                onclick="enterCaptionPage(this)">
+
+                    Enter
+
+                </button>
+
+                `
+
+            );
+
+        },
+        600
+    );
+
+}
+
+
+function captionAgreeAgain(button){
+
+    button.disabled=true;
+
+    button.classList.add(
+        "loading"
+    );
+
+    button.textContent=
+    "Entering...";
+
+
+    setTimeout(
+        function(){
+
+            showCaptionPopup(
+
+                "আচ্ছা, তাহলে পড়ুন",
+
+                "ঠিক আছে। এবার আপনি আমার caption পড়তে পারেন। আশা করি কথাগুলোকে শুধু কথার মতোই দেখবেন, আমাকে বিচার করার মাপকাঠি হিসেবে নয়।",
+
+                "📖",
+
+                `
+
+                <button
+                class="caption-btn secondary"
+                onclick="backCaptionHome()">
+
+                    Back
+
+                </button>
+
+                <button
+                class="caption-btn"
+                onclick="enterCaptionPage(this)">
+
+                    Enter
+
+                </button>
+
+                `
+
+            );
+
+        },
+        600
+    );
+
+}
+
+
+function enterCaptionPage(button){
+
+    if(!button || button.disabled){
+        return;
+    }
+
+    button.disabled=true;
+
+    button.classList.add("loading");
+
+    button.innerText=
+        "Entering...";
+
+    captionHistoryActive=false;
+
+    history.back();
+
+    setTimeout(function(){
+
+        window.location.href=
+            "caption.html";
+
+    },150);
+
+}
+
+
+function backCaptionHome(){
+
+    closeCaptionFlow();
+
+}
+
+
+function closeCaptionFlow(){
+
+    if(captionTypingTimer){
+
+        clearTimeout(
+            captionTypingTimer
+        );
+
+        captionTypingTimer=null;
+
+    }
+
+
+    if(captionHistoryActive){
+
+        captionHistoryActive=false;
+
+        history.back();
+
+        return;
+
+    }
+
+
+    const overlay=
+    document.getElementById(
+        "captionOverlay"
+    );
+
+
+    if(overlay){
+
+        overlay.classList.remove(
+            "show"
+        );
+
+    }
+
+}
+
+
+window.addEventListener(
+    "popstate",
+    function(){
+
+        const overlay=
+        document.getElementById(
+            "captionOverlay"
+        );
+
+
+        if(
+            overlay &&
+            overlay.classList.contains(
+                "show"
+            )
+        ){
+
+            overlay.classList.remove(
+                "show"
+            );
+
+
+            if(captionTypingTimer){
+
+                clearTimeout(
+                    captionTypingTimer
+                );
+
+                captionTypingTimer=null;
+
+            }
+
+
+            captionHistoryActive=false;
+
+        }
+
+    }
+);
+
+
+document
+.getElementById(
+    "captionOverlay"
+)
+.addEventListener(
+    "click",
+    function(event){
+
+        if(
+            event.target===this
+        ){
+
+            event.stopPropagation();
+
+        }
+
+    }
+);
+
+</script>
+
+  <style>
+
+/* =========================================================
+   SPECIAL POPUP — CUTE LOVE VIBE
+   Cute • Premium • Lightweight • No Lag
+========================================================= */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:18px;
+
+    background:rgba(35,20,35,.50);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .18s ease,
+        visibility .18s ease;
+}
+
+.popup-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+
+/* =========================================================
+   POPUP
+========================================================= */
+
+.special-popup{
+    width:100%;
+    max-width:420px;
+    max-height:calc(100vh - 36px);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    position:relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff8fb 0%,
+            #fff1f7 50%,
+            #f7f2ff 100%
+        );
+
+    border:1px solid rgba(255,255,255,.95);
+
+    border-radius:26px;
+
+    padding:24px 20px;
+
+    box-shadow:
+        0 16px 42px
+        rgba(70,30,65,.18);
+
+    animation:
+        popupIn .22s ease-out;
+}
+
+@keyframes popupIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(7px)
+            scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   CUTE HEART DECOR
+========================================================= */
+
+.special-popup::before{
+
+    content:"♡";
+
+    position:absolute;
+
+    top:8px;
+    right:14px;
+
+    font-size:28px;
+
+    color:#ec4899;
+
+    opacity:.18;
+
+    transform:rotate(8deg);
+
+    pointer-events:none;
+}
+
+.special-popup::after{
+
+    content:"♡";
+
+    position:absolute;
+
+    left:13px;
+    bottom:9px;
+
+    font-size:18px;
+
+    color:#8b5cf6;
+
+    opacity:.13;
+
+    transform:rotate(-10deg);
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.special-profile{
+
+    width:82px;
+    height:82px;
+
+    margin:0 auto 14px;
+
+    padding:3px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #a855f7,
+            #6366f1
+        );
+
+    box-shadow:
+        0 7px 18px
+        rgba(168,85,247,.14);
+}
+
+.special-profile img{
+
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:3px solid #fff;
+}
+
+
+/* =========================================================
+   COPY AREA
+========================================================= */
+
+.special-copy-area{
+
+    width:100%;
+
+    min-height:105px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    overflow:hidden;
+}
+
+.special-copy-area.short{
+    min-height:78px;
+}
+
+.special-copy-area.medium{
+    min-height:112px;
+}
+
+.special-copy-area.long{
+    min-height:155px;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.special-heading{
+
+    text-align:center;
+
+    font-size:25px;
+
+    font-weight:800;
+
+    line-height:1.25;
+
+    color:#17121a;
+
+    margin-bottom:7px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.special-description{
+
+    text-align:center;
+
+    color:#6b6170;
+
+    font-size:13px;
+
+    font-weight:400;
+
+    line-height:1.6;
+
+    white-space:pre-line;
+}
+
+.special-typing-cursor{
+
+    color:#db2777;
+
+    font-weight:700;
+
+    animation:
+        specialCursorBlink .7s infinite;
+}
+
+@keyframes specialCursorBlink{
+
+    0%,45%{
+        opacity:1;
+    }
+
+    46%,100%{
+        opacity:0;
+    }
+
+}
+
+
+/* =========================================================
+   COLOR GRID
+========================================================= */
+
+.color-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:9px;
+
+    margin-top:15px;
+}
+
+
+/* =========================================================
+   COLOR OPTION
+========================================================= */
+
+.color-option{
+
+    border:1px solid #eadde5;
+
+    background:
+        rgba(255,255,255,.58);
+
+    border-radius:14px;
+
+    min-height:48px;
+
+    padding:8px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+    font-family:inherit;
+
+    transition:
+        transform .13s ease,
+        border-color .13s ease,
+        background .13s ease,
+        box-shadow .13s ease;
+
+    opacity:0;
+
+    transform:translateY(6px);
+
+    animation:
+        colorBoxIn .3s ease-out forwards;
+}
+
+@keyframes colorBoxIn{
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.color-option:active{
+
+    transform:scale(.975);
+}
+
+.color-option.selected{
+
+    border-color:#ec4899;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0f6,
+            #f8f0ff
+        );
+
+    box-shadow:
+        0 4px 11px
+        rgba(236,72,153,.09);
+}
+
+
+/* =========================================================
+   COLOR DOT
+========================================================= */
+
+.color-dot{
+
+    width:23px;
+    height:23px;
+
+    min-width:23px;
+
+    border-radius:50%;
+
+    border:1px solid #d1d5db;
+}
+
+
+/* =========================================================
+   CHECK
+========================================================= */
+
+.check{
+
+    margin-left:auto;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    border:1px solid #cbd5e1;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+
+    color:#fff;
+
+    transition:
+        transform .13s ease,
+        background .13s ease;
+}
+
+.color-option.selected .check{
+
+    background:#ec4899;
+
+    border-color:#ec4899;
+
+    transform:scale(1.06);
+}
+
+
+/* =========================================================
+   VERIFICATION MESSAGE
+========================================================= */
+
+.verification-message{
+
+    min-height:19px;
+
+    margin-top:9px;
+
+    text-align:center;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    color:#dc2626;
+}
+
+
+/* =========================================================
+   POSITIVE BUTTONS
+   Same Vibe As Caption Popup
+========================================================= */
+
+.verify-button{
+
+    width:100%;
+
+    border:0;
+
+    border-radius:13px;
+
+    padding:12px 8px;
+
+    margin-top:10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #a855f7,
+            #6366f1
+        );
+
+    color:#fff;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 6px 15px
+        rgba(168,85,247,.15);
+
+    transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        opacity .12s ease;
+}
+
+
+/* =========================================================
+   PRESS
+========================================================= */
+
+.verify-button:active{
+
+    transform:scale(.97);
+
+    box-shadow:
+        0 3px 9px
+        rgba(168,85,247,.10);
+}
+
+
+/* =========================================================
+   DISABLED
+========================================================= */
+
+.verify-button:disabled{
+
+    cursor:default;
+
+    opacity:.78;
+
+    box-shadow:
+        0 3px 9px
+        rgba(168,85,247,.08);
+}
+
+
+/* =========================================================
+   BACK / NO BUTTON
+   Same Vibe As Caption Secondary Button
+========================================================= */
+
+.back-button{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #fff1f5
+        );
+
+    color:#be185d;
+
+    border:
+        1px solid
+        rgba(236,72,153,.28);
+
+    box-shadow:
+        0 4px 12px
+        rgba(236,72,153,.08);
+
+    transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        background .12s ease;
+}
+
+
+/* =========================================================
+   BACK PRESS
+========================================================= */
+
+.back-button:active{
+
+    transform:scale(.96);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fce7f3,
+            #f3e8ff
+        );
+
+    box-shadow:
+        0 2px 7px
+        rgba(236,72,153,.10);
+}
+
+
+/* =========================================================
+   REMOVE PREVIOUS LOVE DECORATION
+========================================================= */
+
+.verify-button::after{
+
+    content:none;
+}
+
+.verify-button::before{
+
+    display:none;
+}
+
+.back-button::after{
+
+    content:none;
+}
+
+.back-button::before{
+
+    display:none;
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.date-title{
+
+    min-height:20px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#443844;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+}
+
+.date-input{
+
+    width:100%;
+
+    height:48px;
+
+    border:1px solid #d8ccd5;
+
+    border-radius:13px;
+
+    padding:0 12px;
+
+    font-size:14px;
+
+    outline:none;
+
+    background:
+        rgba(255,255,255,.75);
+
+    color:#111827;
+
+    transition:
+        border-color .13s ease,
+        box-shadow .13s ease;
+}
+
+.date-input:focus{
+
+    border-color:#ec4899;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(236,72,153,.07);
+}
+
+
+/* =========================================================
+   WRONG POPUP
+========================================================= */
+
+.wrong-popup-heading{
+
+    text-align:center;
+
+    font-size:25px;
+
+    font-weight:900;
+
+    line-height:1.25;
+
+    color:#e11d48;
+
+    margin-bottom:8px;
+}
+
+.wrong-popup-text{
+
+    text-align:center;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    line-height:1.6;
+
+    color:#6b6170;
+
+    white-space:pre-line;
+}
+
+
+/* =========================================================
+   SUCCESS
+========================================================= */
+
+.success-heading{
+
+    text-align:center;
+
+    font-size:27px;
+
+    font-weight:900;
+
+    line-height:1.25;
+
+    color:#17121a;
+
+    margin-bottom:8px;
+}
+
+.success-description{
+
+    text-align:center;
+
+    color:#6b6170;
+
+    font-size:13px;
+
+    line-height:1.6;
+
+    white-space:pre-line;
+}
+
+
+/* =========================================================
+   SWEETHEART DATE PLACEHOLDER
+========================================================= */
+
+.sweetheart-date-wrapper{
+
+    position:relative;
+
+    width:100%;
+
+    margin-top:10px;
+}
+
+.sweetheart-date-placeholder{
+
+    position:absolute;
+
+    left:13px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#6b6170;
+
+    font-size:14px;
+
+    pointer-events:none;
+
+    z-index:2;
+}
+
+.sweetheart-date-wrapper.has-date
+.sweetheart-date-placeholder{
+
+    display:none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:380px){
+
+    .popup-overlay{
+        padding:14px;
+    }
+
+    .special-popup{
+
+        padding:21px 15px;
+
+        border-radius:23px;
+    }
+
+    .special-profile{
+
+        width:78px;
+        height:78px;
+    }
+
+    .special-heading{
+
+        font-size:23px;
+    }
+
+    .color-grid{
+
+        gap:7px;
+    }
+
+    .color-option{
+
+        min-height:46px;
+
+        font-size:12px;
+    }
+
+    .verify-button{
+
+        font-size:12px;
+
+        padding:11px 7px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .popup-overlay,
+    .special-popup,
+    .color-option,
+    .verify-button,
+    .back-button,
+    .date-input{
+
+        transition:none !important;
+    }
+
+    .special-popup,
+    .color-option,
+    .special-typing-cursor{
+
+        animation:none !important;
+    }
+
+}
+
+</style>
+<div
+class="popup-overlay"
+id="sweetheartOverlay">
+
+    <div
+    class="special-popup"
+    id="sweetheartPopup">
+    </div>
+
+</div>
+
+<script>
+
+const SWEETHEART_RELATION_DATE="2026-08-13";
+
+const sweetheartColors=[
+    {
+        name:"White",
+        value:"white",
+        color:"#ffffff"
+    },
+    {
+        name:"Black",
+        value:"black",
+        color:"#111111"
+    },
+    {
+        name:"Red",
+        value:"red",
+        color:"#ef4444"
+    },
+    {
+        name:"Blue",
+        value:"blue",
+        color:"#3b82f6"
+    },
+    {
+        name:"Green",
+        value:"green",
+        color:"#22c55e"
+    },
+    {
+        name:"Yellow",
+        value:"yellow",
+        color:"#facc15"
+    },
+    {
+        name:"Purple",
+        value:"purple",
+        color:"#a855f7"
+    },
+    {
+        name:"Orange",
+        value:"orange",
+        color:"#f97316"
+    }
+];
+
+let selectedSweetheartColors=[];
+let sweetheartHistoryActive=false;
+let sweetheartTypingTimers=[];
+
+function clearSweetheartTyping(){
+
+    sweetheartTypingTimers.forEach(
+        timer=>clearTimeout(timer)
+    );
+
+    sweetheartTypingTimers=[];
+
+}
+
+function typeSweetheartHeadingAndText(
+    headingElement,
+    textElement,
+    heading,
+    text,
+    speed=28
+){
+
+    clearSweetheartTyping();
+
+    if(!headingElement || !textElement){
+        return;
+    }
+
+    headingElement.textContent="";
+    textElement.textContent="";
+
+    let headingIndex=0;
+    let textIndex=0;
+
+    function typeHeading(){
+
+        if(headingIndex<heading.length){
+
+            headingElement.textContent=
+                heading.substring(
+                    0,
+                    headingIndex+1
+                );
+
+            headingIndex++;
+
+            const timer=setTimeout(
+                typeHeading,
+                speed
+            );
+
+            sweetheartTypingTimers.push(timer);
+
+        }else{
+
+            const timer=setTimeout(
+                typeText,
+                150
+            );
+
+            sweetheartTypingTimers.push(timer);
+
+        }
+
+    }
+
+    function typeText(){
+
+        if(textIndex<text.length){
+
+            textElement.textContent=
+                text.substring(
+                    0,
+                    textIndex+1
+                );
+
+            textIndex++;
+
+            const timer=setTimeout(
+                typeText,
+                speed
+            );
+
+            sweetheartTypingTimers.push(timer);
+
+        }
+
+    }
+
+    typeHeading();
+
+}
+
+function typeSingleSweetheartText(
+    element,
+    text,
+    speed=28
+){
+
+    if(!element){
+        return;
+    }
+
+    clearSweetheartTyping();
+
+    element.textContent="";
+
+    const cursor=document.createElement("span");
+
+    cursor.className="special-typing-cursor";
+    cursor.textContent="|";
+
+    let index=0;
+
+    function type(){
+
+        if(index<text.length){
+
+            element.textContent=
+                text.substring(
+                    0,
+                    index+1
+                );
+
+            element.appendChild(cursor);
+
+            index++;
+
+            const timer=setTimeout(
+                type,
+                speed
+            );
+
+            sweetheartTypingTimers.push(timer);
+
+        }else{
+
+            element.appendChild(cursor);
+
+        }
+
+    }
+
+    type();
+
+}
+
+function shuffleSweetheartColors(){
+
+    const array=[...sweetheartColors];
+
+    for(
+        let i=array.length-1;
+        i>0;
+        i--
+    ){
+
+        const j=Math.floor(
+            Math.random()*(i+1)
+        );
+
+        [array[i],array[j]]=
+        [array[j],array[i]];
+
+    }
+
+    return array;
+
+}
+
+function openSweetheartVerification(){
+
+    selectedSweetheartColors=[];
+
+    showSweetheartIntro();
+
+    const overlay=
+        document.getElementById(
+            "sweetheartOverlay"
+        );
+
+    overlay.classList.add("show");
+
+    if(!sweetheartHistoryActive){
+
+        history.pushState(
+            {
+                sweetheartPopup:true
+            },
+            "",
+            location.href
+        );
+
+        sweetheartHistoryActive=true;
+
+    }
+
+}
+
+function showSweetheartIntro(){
+
+    clearSweetheartTyping();
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div class="special-profile">
+
+            <img
+            src="https://i.ibb.co.com/YBs03RvH/Picsart-26-08-13-15-57-16-113.jpg"
+            alt="Rifat">
+
+        </div>
+
+        <div class="special-copy-area medium">
+
+            <div
+            id="sweetheartIntroHeading"
+            class="special-heading">
+            </div>
+
+            <div
+            id="sweetheartIntroTyping"
+            class="special-description">
+            </div>
+
+        </div>
+
+        <button
+        id="sweetheartIntroNextButton"
+        class="verify-button"
+        onclick="sweetheartIntroNext(this)">
+
+            Next
+
+        </button>
+
+        <button
+        class="verify-button back-button"
+        onclick="closeSweetheartVerification()">
+
+            Back
+
+        </button>
+
+    `;
+
+    typeSweetheartHeadingAndText(
+
+        document.getElementById(
+            "sweetheartIntroHeading"
+        ),
+
+        document.getElementById(
+            "sweetheartIntroTyping"
+        ),
+
+        "My Happiness 💕",
+
+        "First of all, you should verify that you are my special person.",
+
+        28
+
+    );
+
+}
+
+function sweetheartIntroNext(button){
+
+    if(!button || button.disabled){
+        return;
+    }
+
+    button.disabled=true;
+
+    button.innerText=
+        "OK, Decision Taking...";
+
+    setTimeout(function(){
+
+        showSweetheartColourStep();
+
+    },1000);
+
+}
+
+function showSweetheartColourStep(){
+
+    selectedSweetheartColors=[];
+
+    const shuffled=
+        shuffleSweetheartColors();
+
+    let html="";
+
+    shuffled.forEach(
+        (color,index)=>{
+
+            html+=`
+
+                <button
+                type="button"
+                class="color-option"
+                style="
+                animation-delay:${index*70}ms;
+                "
+                onclick="
+                selectSweetheartColor(
+                    this,
+                    '${color.value}'
+                )">
+
+                    <span
+                    class="color-dot"
+                    style="
+                    background:${color.color};
+                    ">
+                    </span>
+
+                    <span>
+                        ${color.name}
+                    </span>
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                </button>
+
+            `;
+
+        }
+    );
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div class="special-copy-area short">
+
+            <div
+            id="sweetheartColourHeading"
+            class="special-heading">
+            </div>
+
+            <div
+            id="sweetheartColourTyping"
+            class="special-description">
+            </div>
+
+        </div>
+
+        <div class="color-grid">
+            ${html}
+        </div>
+
+        <div
+        id="sweetheartColourMessage"
+        class="verification-message">
+        </div>
+
+        <button
+        id="sweetheartColourVerifyButton"
+        class="verify-button"
+        onclick="verifySweetheartColors()">
+
+            Verify
+
+        </button>
+
+        <button
+        class="verify-button back-button"
+        onclick="closeSweetheartVerification()">
+
+            Back
+
+        </button>
+
+    `;
+
+    typeSweetheartHeadingAndText(
+
+        document.getElementById(
+            "sweetheartColourHeading"
+        ),
+
+        document.getElementById(
+            "sweetheartColourTyping"
+        ),
+
+        "Step 1",
+
+        "Select Rifat's 2 favourite colours",
+
+        28
+
+    );
+
+}
+
+function selectSweetheartColor(
+    button,
+    value
+){
+
+    const index=
+        selectedSweetheartColors.indexOf(value);
+
+    if(index!==-1){
+
+        selectedSweetheartColors.splice(
+            index,
+            1
+        );
+
+        button.classList.remove(
+            "selected"
+        );
+
+        return;
+
+    }
+
+    if(selectedSweetheartColors.length>=2){
+
+        document.getElementById(
+            "sweetheartColourMessage"
+        ).innerText=
+            "Select only 2 colours.";
+
+        return;
+
+    }
+
+    selectedSweetheartColors.push(value);
+
+    button.classList.add("selected");
+
+    document.getElementById(
+        "sweetheartColourMessage"
+    ).innerText="";
+
+}
+
+function verifySweetheartColors(){
+
+    const message=
+        document.getElementById(
+            "sweetheartColourMessage"
+        );
+
+    const button=
+        document.getElementById(
+            "sweetheartColourVerifyButton"
+        );
+
+    if(selectedSweetheartColors.length!==2){
+
+        message.innerText=
+            "Select any 2 colours.";
+
+        return;
+
+    }
+
+    button.disabled=true;
+    button.innerText="Verifying...";
+
+    setTimeout(function(){
+
+        const correct=
+            selectedSweetheartColors.includes("white")
+            &&
+            selectedSweetheartColors.includes("black");
+
+        if(correct){
+
+            button.innerText=
+                "Decision Taken ✓";
+
+            button.style.background=
+                "#16a34a";
+
+            setTimeout(
+                showSweetheartCongratulations,
+                500
+            );
+
+        }else{
+
+            button.innerText=
+                "Decision Taken ✕";
+
+            button.style.background=
+                "#dc2626";
+
+            setTimeout(
+                showSweetheartWrongColour,
+                500
+            );
+
+        }
+
+    },1500);
+
+}
+
+function showSweetheartWrongColour(){
+
+    clearSweetheartTyping();
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div class="special-copy-area medium">
+
+            <div class="wrong-popup-heading">
+                WRONG SELECTION ❌
+            </div>
+
+            <div
+            id="sweetheartWrongColourTyping"
+            class="wrong-popup-text">
+            </div>
+
+        </div>
+
+        <button
+        class="verify-button back-button"
+        onclick="closeSweetheartVerification()">
+
+            Back
+
+        </button>
+
+    `;
+
+    typeSingleSweetheartText(
+
+        document.getElementById(
+            "sweetheartWrongColourTyping"
+        ),
+
+        "You selected the wrong colours.\n\nYou are not my special person.",
+
+        28
+
+    );
+
+}
+
+function showSweetheartCongratulations(){
+
+    clearSweetheartTyping();
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div style="
+        text-align:center;
+        padding:10px 5px;
+        ">
+
+            <div style="
+            font-size:48px;
+            height:60px;
+            margin-bottom:10px;
+            ">
+                🎉
+            </div>
+
+            <div class="special-copy-area medium">
+
+                <div
+                id="sweetheartSuccessHeading"
+                class="success-heading">
+                </div>
+
+                <div
+                id="sweetheartSuccessText"
+                class="success-description">
+                </div>
+
+            </div>
+
+            <button
+            class="verify-button"
+            onclick="enterSweetheartFinalStep(this)">
+
+                Yes, Ready ✅
+
+            </button>
+
+            <button
+            class="verify-button back-button"
+            onclick="goHomeFromSweetheart()">
+
+                No ❌
+
+            </button>
+
+        </div>
+
+    `;
+
+    typeSweetheartHeadingAndText(
+
+        document.getElementById(
+            "sweetheartSuccessHeading"
+        ),
+
+        document.getElementById(
+            "sweetheartSuccessText"
+        ),
+
+        "Congratulations! 🎉",
+
+        "Step 1 Completed Successfully! ✅\n\nNow the Final Step is coming.\nAre you ready?",
+
+        26
+
+    );
+
+}
+
+function enterSweetheartFinalStep(button){
+
+    if(!button || button.disabled){
+        return;
+    }
+
+    button.disabled=true;
+    button.innerText="Entering...";
+
+    setTimeout(
+        showSweetheartFinalStep,
+        1500
+    );
+
+}
+
+function showSweetheartFinalStep(){
+
+    clearSweetheartTyping();
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div class="special-copy-area medium">
+
+            <div
+            id="sweetheartFinalHeading"
+            class="success-heading">
+            </div>
+
+            <div
+            id="sweetheartFinalText"
+            class="success-description">
+            </div>
+
+        </div>
+
+        
+          
+        
+
+        <div class="date-title">
+    Enter your Relations start date
+</div>
+
+<div
+class="sweetheart-date-wrapper"
+id="sweetheartDateWrapper">
+
+    <span class="sweetheart-date-placeholder">
+       Click For Enter Date
+    </span>
+
+    <input
+    type="date"
+    id="sweetheartRelationDate"
+    class="date-input">
+
+</div>
+        
+        
+        
+
+        <div
+        id="sweetheartDateMessage"
+        class="verification-message">
+        </div>
+
+        <button
+        id="sweetheartDateVerifyButton"
+        class="verify-button"
+        onclick="verifySweetheartDate()">
+
+            Verify
+
+        </button>
+
+        <button
+        class="verify-button back-button"
+        onclick="closeSweetheartVerification()">
+
+            Back
+
+        </button>
+
+    `;
+
+    typeSweetheartHeadingAndText(
+
+        document.getElementById(
+            "sweetheartFinalHeading"
+        ),
+
+        document.getElementById(
+            "sweetheartFinalText"
+        ),
+
+        "Final Step ✨",
+
+        "Complete the final verification.",
+
+        28
+
+    );
+
+}
+
+function verifySweetheartDate(){
+
+    const input=
+        document.getElementById(
+            "sweetheartRelationDate"
+        );
+
+    const message=
+        document.getElementById(
+            "sweetheartDateMessage"
+        );
+
+    const button=
+        document.getElementById(
+            "sweetheartDateVerifyButton"
+        );
+
+    if(!input.value){
+
+        message.innerText="Enter a date.";
+
+        return;
+
+    }
+
+    button.disabled=true;
+    button.innerText="Verifying...";
+
+    setTimeout(function(){
+
+        if(input.value===SWEETHEART_RELATION_DATE){
+
+            button.innerText=
+                "Decision Taken ✓";
+
+            button.style.background=
+                "#16a34a";
+
+            setTimeout(
+                showSweetheartFinalSuccess,
+                500
+            );
+
+        }else{
+
+            button.innerText=
+                "Decision Taken ✕";
+
+            button.style.background=
+                "#dc2626";
+
+            setTimeout(
+                showSweetheartWrongDate,
+                500
+            );
+
+        }
+
+    },1500);
+
+}
+
+function showSweetheartWrongDate(){
+
+    clearSweetheartTyping();
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div class="special-copy-area medium">
+
+            <div class="wrong-popup-heading">
+                WRONG DATE ❌
+            </div>
+
+            <div
+            id="sweetheartWrongDateTyping"
+            class="wrong-popup-text">
+            </div>
+
+        </div>
+
+        <button
+        class="verify-button back-button"
+        onclick="closeSweetheartVerification()">
+
+            Back
+
+        </button>
+
+    `;
+
+    typeSingleSweetheartText(
+
+        document.getElementById(
+            "sweetheartWrongDateTyping"
+        ),
+
+        "The date you entered is incorrect.\n\nYou are not my special person.",
+
+        28
+
+    );
+
+}
+
+function showSweetheartFinalSuccess(){
+
+    clearSweetheartTyping();
+
+    document.getElementById(
+        "sweetheartPopup"
+    ).innerHTML=`
+
+        <div style="
+        text-align:center;
+        padding:10px 5px;
+        ">
+
+            <div style="
+            font-size:48px;
+            height:60px;
+            margin-bottom:10px;
+            ">
+                💕
+            </div>
+
+            <div class="special-copy-area long">
+
+                <div
+                id="sweetheartFinalSuccessHeading"
+                class="success-heading">
+                </div>
+
+                <div
+                id="sweetheartFinalSuccessText"
+                class="success-description">
+                </div>
+
+            </div>
+
+            <button
+            class="verify-button"
+            onclick="openSweetheartPage(this)">
+
+                Thank You Dear 💕
+
+            </button>
+
+        </div>
+
+    `;
+
+    typeSweetheartHeadingAndText(
+
+        document.getElementById(
+            "sweetheartFinalSuccessHeading"
+        ),
+
+        document.getElementById(
+            "sweetheartFinalSuccessText"
+        ),
+
+        "Congratulations! 💗",
+
+        "My Dear Sweetheart ❤️\n\nYou have successfully proven that you are my special person. .\nYou can do it! ✨",
+
+        26
+
+    );
+
+  
+}
+  
+  
+  function openSweetheartPage(button){
+
+    if(button && button.disabled){
+        return;
+    }
+
+    if(button){
+
+        button.disabled=true;
+
+        button.innerText="Opening...";
+
+    }
+
+    /* Save exact Home page position */
+    sessionStorage.setItem(
+        "sweetheartReturnScroll",
+        String(window.scrollY)
+    );
+
+    clearSweetheartTyping();
+
+    sweetheartHistoryActive=false;
+
+    history.back();
+
+    setTimeout(function(){
+
+        window.location.href="sh.html";
+
+    },150);
+
+}
+
+function goHomeFromSweetheart(){
+
+    clearSweetheartTyping();
+
+    const overlay=
+        document.getElementById(
+            "sweetheartOverlay"
+        );
+
+    if(overlay){
+        overlay.classList.remove("show");
+    }
+
+    if(sweetheartHistoryActive){
+
+        sweetheartHistoryActive=false;
+
+        history.back();
+
+    }
+
+}
+
+function closeSweetheartVerification(){
+
+    clearSweetheartTyping();
+
+    const overlay=
+        document.getElementById(
+            "sweetheartOverlay"
+        );
+
+    if(overlay){
+        overlay.classList.remove("show");
+    }
+
+    if(sweetheartHistoryActive){
+
+        sweetheartHistoryActive=false;
+
+        history.back();
+
+    }
+
+}
+
+window.addEventListener(
+    "popstate",
+    function(){
+
+        const overlay=
+            document.getElementById(
+                "sweetheartOverlay"
+            );
+
+        if(
+            overlay &&
+            overlay.classList.contains("show")
+        ){
+
+            clearSweetheartTyping();
+
+            overlay.classList.remove("show");
+
+            sweetheartHistoryActive=false;
+
+        }
+
+    }
+);
+
+document
+.getElementById(
+    "sweetheartOverlay"
+)
+.addEventListener(
+    "click",
+    function(event){
+
+        if(event.target===this){
+
+            event.stopPropagation();
+
+        }
+
+    }
+);
+/* =====================================================
+   SWEETHEART RELATIONSHIP DATE PLACEHOLDER
+===================================================== */
+
+document.addEventListener(
+    "change",
+    function(event){
+
+        if(
+            event.target &&
+            event.target.id ===
+            "sweetheartRelationDate"
+        ){
+
+            const wrapper =
+                document.getElementById(
+                    "sweetheartDateWrapper"
+                );
+
+            if(!wrapper) return;
+
+            if(event.target.value){
+
+                wrapper.classList.add(
+                    "has-date"
+                );
+
+            }else{
+
+                wrapper.classList.remove(
+                    "has-date"
+                );
+
+            }
+
+        }
+
+    }
+);
+  window.addEventListener("pageshow", function(){
+
+    const savedScroll =
+        sessionStorage.getItem(
+            "sweetheartReturnScroll"
+        );
+
+    if(savedScroll !== null){
+
+        setTimeout(function(){
+
+            window.scrollTo(
+                0,
+                parseInt(savedScroll,10) || 0
+            );
+
+            sessionStorage.removeItem(
+                "sweetheartReturnScroll"
+            );
+
+        },100);
+
+    }
+
+});
+</script>
+
+</body>
+
+</html>
